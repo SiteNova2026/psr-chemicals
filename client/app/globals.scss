@@ -1,0 +1,67 @@
+@import "tailwindcss";
+:root {
+  color-scheme: light;
+  --ink: #202642;
+  --brown: lab(58.42% 11.55 56.73);
+  --brown-pale: rgb(234, 215, 174);
+  --brown-hover: #9c6b1a;
+  --sand: #f8e8b8;
+  --font-body: "Outfit", sans-serif;
+  --font-body-size: 0.875rem;
+  --ink-strong: #202d50;
+  --white: #fff;
+  --black: #000000;
+  --paper: #faf8f3;
+  --cream: #f5f0e7;
+  --cream-accent: #fff1c7;
+  --muted-text: #626a7c;
+  --subtle-text: #8991a1;
+  --faint-text: #a1aabb;
+  --line: #e8e8e8;
+  --line-light: #edf0f2;
+  --line-warm: #e5d7bb;
+  --font6: 0.4875rem;
+  --font8: 0.5925rem;
+  --font9: 0.655rem;
+  --font10-5: 0.75875rem;
+  --font11: 0.8rem;
+  --font11-5: 0.78125rem;
+  --font12: 0.875rem --font13: 0.975rem;
+  --font14: 0.975rem;
+  --font15: 1.0375rem;
+  --font16: 1rem;
+  --font17: clamp(1.0375rem, 1.2vw, 1.0625rem);
+  --font20: clamp(1.25rem, 1.5vw, 1.3125rem);
+  --font24: clamp(1.375rem, 2vw, 1.5rem);
+  --font25: clamp(1.375rem, 2.2vw, 1.5625rem);
+  --font27: clamp(1.5rem, 2.4vw, 1.6875rem);
+  --font30: clamp(1.75rem, 2.5vw, 1.875rem);
+  --font31: clamp(1.75rem, 2.7vw, 1.9375rem);
+  --font32: clamp(1.75rem, 2.8vw, 2rem);
+  --font34: clamp(1.875rem, 3vw, 2.125rem);
+  --font36: clamp(2rem, 3.2vw, 2.25rem);
+  --font38: clamp(2.125rem, 3.5vw, 2.375rem);
+  --font40: clamp(2.25rem, 3.6vw, 2.5rem);
+  --font42: clamp(2.375rem, 4vw, 2.625rem);
+  --font64: clamp(4rem, 8vw, 4.875rem);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
