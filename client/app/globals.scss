@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #0F3D36;
-  --green: #F7F6F2;
+  --green: #0F3D36;
+  --primary: #F7F6F2;
   --white: #FFFFFF;
   --secondary: #D4A75A;
   --black: #181D1B;
   --bullet: #B383368C;
   --primary-light: #4E5854;
+  --primary-dark: #C7D3D0;
   --font17: clamp(1.0375rem, 1.2vw, 1.0625rem);
-  --font-family-text: Plus Jakarta Sans;
-  --font-family-heading: Manrope;
-  --font-family-sub-heading: JetBrains Mono;
+  --font-family-text: var(--font-plus-jakarta-sans);
+  --font-family-heading: var(--font-manrope);
+  --font-family-sub-heading: var(--font-jetbrains-mono);
+  --border-color: #E2DED5CC
 }
 
 body {
-  background: var(--background);
+  background: var(--primary);
   color: var(--foreground);
   font-family: var(--font-family-text);
 }

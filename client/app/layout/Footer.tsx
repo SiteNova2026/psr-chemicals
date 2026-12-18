@@ -1,28 +1,75 @@
+import Image from "next/image";
 import Link from "next/link";
+import "../styles/layout/Footer.scss";
 
 export default function Footer() {
   return (
     <footer className="site-footer" id="contact">
+      <hr className="footer-divider footer-divider-top" />
       <div className="footer-main">
-        <div className="footer-brand-block">
-          <span className="footer-eyebrow">PSR CHEMICALS</span>
-          <p>Reliable chemistry for the industries that keep us moving.</p>
+        <div className="footer-brand-column">
+          <Link aria-label="PSR Chemicals home" className="footer-brand" href="/">
+            <Image
+              alt="PSR Chemicals"
+              height={84}
+              priority
+              src="/images/logo.png"
+              width={126}
+            />
+          </Link>
+          <p className="footer-description">
+            PSR Chemicals provides industrial bulk chemicals and process treatment
+            chemicals to support diverse business and operational requirements.
+          </p>
+          <p className="footer-established">
+            Established 2022 · Your Complete Chemical Supply Partner.
+          </p>
         </div>
-        <div className="footer-navigation">
-          <span className="footer-label">Explore</span>
-          <Link href="#about">About us</Link>
-          <Link href="#products">Products</Link>
-          <Link href="#industries">Industries we serve</Link>
+
+        <div className="footer-column footer-navigation">
+          <h3>Navigation</h3>
+          <Link href="/">Home</Link>
+          <Link href="/about-us">About Us</Link>
+          <Link href="/products">All Products</Link>
+          <Link href="/industries-we-serve">Industries We Serve</Link>
+          <Link href="/water-treatment">Water Treatment</Link>
+          <Link href="/contact-us">Contact Us</Link>
         </div>
-        <div className="footer-navigation">
-          <span className="footer-label">Get in touch</span>
-          <Link href="mailto:info@psrchemicals.com">info@psrchemicals.com</Link>
-          <Link href="#contact">Contact our team</Link>
+
+        <div className="footer-column footer-products">
+          <h3>Product Categories</h3>
+          <Link href="/products#acids">Acids</Link>
+          <Link href="/products/alkalis-industrial-chemicals">Alkalis &amp; Industrial Chemicals</Link>
+          <Link href="/products/treatment-conditioning-chemicals">Treatment &amp; Conditioning Chemicals</Link>
+          <Link href="/products/speciality-supporting-chemicals">Speciality &amp; Supporting Chemicals</Link>
+          <h3 className="footer-subheading">Business Divisions</h3>
+          <Link href="/industries-we-serve">Industrial Chemicals</Link>
+          <Link href="/water-treatment">Water Treatment Chemicals</Link>
+        </div>
+
+        <div className="footer-column footer-office">
+          <h3>Office &amp; Enquiries</h3>
+          <div className="footer-address">
+            <span className="location-icon" aria-hidden="true" />
+            <address>
+              10/2, Nammalvar Nagar,<br />
+              Balaji Nagar Extn,<br />
+              North Korattur,<br />
+              Chennai - 600076.
+            </address>
+          </div>
+          <p>Business Phone: Available upon contact configuration</p>
+          <p>Email: Submit enquiries online via <Link href="/contact-us">Contact / Quote</Link></p>
+          <Link className="footer-quote-button" href="/get-quotes">
+            Request a Quote <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       </div>
+
+      <hr className="footer-divider footer-divider-bottom" />
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} PSR Chemicals</span>
-        <span>Quality in every solution.</span>
+        <span>© 2022–2026 PSR Chemicals. All rights reserved.</span>
+        <span>North Korattur, Chennai – 600076</span>
       </div>
     </footer>
   );
