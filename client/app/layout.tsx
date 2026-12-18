@@ -4,7 +4,7 @@ import {
   Manrope,
   Plus_Jakarta_Sans,
 } from "next/font/google";
-import "./globals.scss";
+import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",

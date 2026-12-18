@@ -61,7 +61,8 @@ export default function Footer() {
           <p>Business Phone: Available upon contact configuration</p>
           <p>Email: Submit enquiries online via <Link href="/contact-us">Contact / Quote</Link></p>
           <Link className="footer-quote-button" href="/get-quotes">
-            Request a Quote <span aria-hidden="true">↗</span>
+            Request a Quote
+            <Image alt="" aria-hidden="true" height={16} src="/svg/right-arrow.svg" width={16} />
           </Link>
         </div>
       </div>

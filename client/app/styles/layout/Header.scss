@@ -7,6 +7,9 @@
     gap: 28px;
     border-bottom: 1px solid var(--border-color);
     justify-content: space-around;
+    position: sticky;
+    top: 0;
+    background: var(--primary);
 
     .header-inner {
         width: min(1140px, calc(100% - 48px));

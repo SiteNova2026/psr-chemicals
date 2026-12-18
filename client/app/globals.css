@@ -13,7 +13,8 @@
   --font-family-text: var(--font-plus-jakarta-sans);
   --font-family-heading: var(--font-manrope);
   --font-family-sub-heading: var(--font-jetbrains-mono);
-  --border-color: #E2DED5CC
+  --border-color: #E2DED5CC;
+  --title:clamp(2rem, 5vw, 4rem)
 }
 
 body {

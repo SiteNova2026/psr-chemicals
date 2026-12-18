@@ -1,0 +1,452 @@
+.home-hero {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 64px 48px;
+    background: var(--primary);
+
+    .home-hero-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(420px, 0.92fr);
+        gap: 64px;
+        align-items: center;
+    }
+
+    .hero-copy {
+        min-width: 0;
+    }
+
+    .hero-eyebrow {
+        margin: 0 0 22px;
+        color: var(--primary-light);
+        font-family: var(--font-family-sub-heading);
+        font-size: clamp(0.75rem, 1vw, 0.875rem);
+        font-weight: 700;
+        letter-spacing: 0;
+        text-transform: uppercase;
+    }
+
+    .hero-copy h1 {
+        max-width: 660px;
+        margin: 0;
+        color: var(--black);
+        font-family: var(--font-family-heading);
+        font-size: var(--title);
+        line-height: 0.98;
+        letter-spacing: 0;
+        font-weight: 700;
+    }
+
+    .hero-description {
+        max-width: 620px;
+        margin: 32px 0 0;
+        color: var(--primary-light);
+        font-family: var(--font-family-text);
+        font-size: var(--font17);
+        line-height: 1.7;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 16px;
+        margin-top: 32px;
+    }
+
+    .hero-primary-button,
+    .hero-secondary-button {
+        min-height: 50px;
+        padding: 0 22px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 8px;
+        font-family: var(--font-family-text);
+        font-size: var(--font17);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .hero-primary-button {
+        background: var(--green);
+        color: var(--white);
+    }
+
+    .hero-primary-button img {
+        display: block;
+        object-fit: contain;
+    }
+
+    .hero-secondary-button {
+        border: 1px solid var(--border-color);
+        background: var(--white);
+        color: var(--black);
+    }
+
+    .hero-facts {
+        max-width: 620px;
+        margin-top: 28px;
+        padding-top: 18px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.9fr 1fr;
+        gap: 18px;
+        border-top: 1px solid var(--border-color);
+        color: var(--primary-light);
+        font-family: var(--font-family-text);
+        font-size: 0.82rem;
+    }
+
+    .hero-facts strong {
+        color: var(--black);
+    }
+
+    .hero-media {
+        position: relative;
+        min-height: 510px;
+        overflow: hidden;
+        border-radius: 2px;
+        background: #dce8e8;
+    }
+
+    .hero-media>img {
+        object-fit: cover;
+    }
+
+    .hero-product-card {
+        position: absolute;
+        right: 18px;
+        bottom: 18px;
+        left: 18px;
+        min-height: 126px;
+        padding: 14px;
+        overflow: hidden;
+        border-radius: 12px;
+        background: var(--white);
+        box-shadow: 0 14px 28px rgb(24 29 27 / 12%);
+    }
+
+    .hero-product-progress {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 3px;
+    }
+
+    .hero-product-progress span {
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: linear-gradient(90deg, #0F3D36 0%, #1B695D 50%, #2C6B5C 53.12%, #396D5A 56.25%, #4E7157 62.5%, #727850 75%, #937E45 87.5%, #B38336 100%);
+        transform-origin: left;
+        animation: hero-product-progress 3s linear forwards;
+    }
+
+    @keyframes hero-product-progress {
+        from {
+            transform: scaleX(0);
+        }
+
+        to {
+            transform: scaleX(1);
+        }
+    }
+
+    .hero-chemical-strip {
+        height: 34px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        overflow: hidden;
+        color: var(--primary-light);
+        font-family: var(--font-family-sub-heading);
+        font-size: 0.72rem;
+        white-space: nowrap;
+        margin-bottom: 14px;
+    }
+
+    .hero-chemical-tab {
+        min-height: 34px;
+        flex: 0 0 auto;
+        padding: 7px 12px;
+        border: 0;
+        border-radius: 6px;
+        background: #f2f5f4;
+        color: var(--primary-light);
+        font-family: var(--font-family-sub-heading);
+        font-size: 0.72rem;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .hero-chemical-tab[aria-selected="true"] {
+        background: var(--green);
+        color: var(--white);
+        font-weight: 700;
+    }
+
+    .hero-chemical-tab:focus-visible {
+        outline: 2px solid var(--secondary);
+        outline-offset: 2px;
+    }
+
+    .hero-product-body {
+        min-height: 66px;
+        display: grid;
+        grid-template-columns: 62px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .hero-product-image {
+        width: 62px;
+        height: 62px;
+        overflow: hidden;
+        border-radius: 8px;
+    }
+
+    .hero-product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .hero-product-copy {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .hero-product-copy span {
+        color: var(--primary-light);
+        font-family: var(--font-family-text);
+        font-size: 0.78rem;
+    }
+
+    .hero-product-copy strong {
+        color: var(--black);
+        font-family: var(--font-family-heading);
+        font-size: clamp(1rem, 1.4vw, 1.25rem);
+    }
+
+    .hero-product-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .hero-product-actions a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--black);
+        font-family: var(--font-family-text);
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .hero-product-actions a img {
+        display: block;
+        object-fit: contain;
+    }
+
+    .hero-product-actions .hero-product-quote {
+        min-height: 42px;
+        padding: 0 16px;
+        display: inline-flex;
+        align-items: center;
+        border-radius: 7px;
+        background: var(--green);
+        color: var(--white);
+    }
+
+    .hero-categories {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        background: var(--white);
+    }
+
+    .hero-category {
+        min-width: 0;
+        min-height: 82px;
+        padding: 18px 20px;
+        border-right: 1px solid var(--border-color);
+        color: var(--black);
+        text-decoration: none;
+    }
+
+    .hero-category:last-child {
+        border-right: 0;
+    }
+
+    .hero-category-meta {
+        display: flex;
+        align-items: center;
+        color: var(--primary-light);
+        font-family: var(--font-family-sub-heading);
+        font-size: 0.72rem;
+    }
+
+    .hero-category-meta i {
+        width: 4px;
+        height: 4px;
+        margin: 0 7px;
+        display: block;
+        border-radius: 50%;
+        background: var(--bullet);
+    }
+
+    .hero-category-meta b {
+        font-weight: 600;
+    }
+
+    .hero-category-meta em {
+        width: 14px;
+        height: 14px;
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-light);
+        font-family: var(--font-family-text);
+        font-size: 1rem;
+        font-style: normal;
+    }
+
+    .hero-category-meta em img {
+        display: block;
+        object-fit: contain;
+        transition: transform 180ms ease;
+    }
+
+    .hero-category:hover .hero-category-meta em img {
+        transform: translate(4px, -4px);
+    }
+
+    .hero-category strong {
+        display: block;
+        margin-top: 8px;
+        font-family: var(--font-family-heading);
+        font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+    }
+
+    .hero-category:hover {
+        background: var(--primary);
+    }
+    .hero-category:first-child, .hero-category:last-child {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+    }
+
+    @media (max-width: 1100px) {
+        .home-hero-inner {
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .hero-product-body {
+            grid-template-columns: 62px minmax(0, 1fr);
+        }
+
+        .hero-product-actions {
+            grid-column: 1 / -1;
+            justify-content: flex-end;
+        }
+
+        .hero-product-actions {
+            grid-column: 1 / -1;
+            justify-content: flex-end;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .home-hero {
+            padding: 42px 20px 0;
+        }
+
+        .home-hero-inner {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-media {
+            min-height: 420px;
+        }
+
+        .hero-categories {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .hero-category:nth-child(2) {
+            border-right: 0;
+        }
+
+        .hero-category:nth-child(-n + 2) {
+            border-bottom: 1px solid var(--border-color);
+        }
+    }
+
+    @media (max-width: 560px) {
+        .hero-actions {
+            flex-direction: column;
+        }
+
+        .hero-primary-button,
+        .hero-secondary-button {
+            width: 100%;
+        }
+
+        .hero-facts {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-media {
+            min-height: 360px;
+        }
+
+        .hero-product-card {
+            right: 10px;
+            bottom: 10px;
+            left: 10px;
+        }
+
+        .hero-chemical-strip {
+            gap: 6px;
+        }
+
+        .hero-chemical-tab:nth-last-child(-n + 2) {
+            display: none;
+        }
+
+        .hero-product-body {
+            grid-template-columns: 56px minmax(0, 1fr);
+        }
+
+        .hero-product-image {
+            width: 56px;
+            height: 56px;
+        }
+
+        .hero-product-actions {
+            display: none;
+        }
+
+        .hero-categories {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-category {
+            border-right: 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-category:last-child {
+            border-bottom: 0;
+        }
+    }
+
+}

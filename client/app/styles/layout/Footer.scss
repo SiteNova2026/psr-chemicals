@@ -157,8 +157,11 @@
         box-shadow: 0 10px 24px rgb(0 0 0 / 8%);
     }
 
-    .footer-quote-button span {
-        font-size: 20px;
+    .footer-quote-button img {
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
     }
 
     .footer-bottom {
