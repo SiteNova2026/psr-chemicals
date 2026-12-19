@@ -14,6 +14,7 @@ export type ContactContentData = {
     office: {
         heading: string;
         addressLines: string[];
+        mapAddress: string;
         phoneLabel: string;
         phoneValue: string;
         whatsappLabel: string;
@@ -142,7 +143,7 @@ export default function ContactContent({ data }: ContactContentProps) {
                         <button type="submit">{enquiry.submitText}</button>
                     </form>
                 </section>
-                < LocationMap />
+                <LocationMap address={office.mapAddress} />
             </div>
         </main>
     );
