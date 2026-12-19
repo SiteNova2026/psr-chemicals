@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import "../styles/layout/FooterCta.scss";
+import AtomPattern, { lightOnDark } from "../components/common/AtomPattern";
 
 export default function FooterCta() {
   return (
@@ -21,6 +22,9 @@ export default function FooterCta() {
             <Image alt="" aria-hidden="true" height={16} src="/svg/right-arrow.svg" width={16} />
           </Link>
         </div>
+      </div>
+      <div className="footer-cta-atom" aria-hidden="true">
+        <AtomPattern name="benzene" colors={lightOnDark}  />
       </div>
     </section>
   );

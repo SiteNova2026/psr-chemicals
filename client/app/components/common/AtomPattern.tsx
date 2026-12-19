@@ -54,7 +54,7 @@ type Props = {
     float?: boolean | FloatOptions;
 };
 
-export default function AtomPattern({ name, colors, float = false }: Props) {
+export default function AtomPattern({ name, colors, float = true }: Props) {
     const col = { ...DEFAULT_COLORS, ...colors };   
     const runnerColor = colors?.runner ?? col.accent;
     const floatAmp = float ? (typeof float === 'object' && float.amplitude != null ? float.amplitude : 6) : 0;

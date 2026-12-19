@@ -74,7 +74,7 @@ export default function Footer() {
         <span>North Korattur, Chennai – 600076</span>
       </div>
       <div className="footer-atoms" aria-hidden="true">
-        <AtomPattern name="naphthalene" colors={lightOnDark} float={true} />
+        <AtomPattern name="naphthalene" colors={lightOnDark} />
       </div>
   
     </footer>

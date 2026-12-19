@@ -1,6 +1,8 @@
 .footer-cta {
     border-bottom: 0.8px solid #184B42;
     background: var(--green);
+    position: relative;
+     z-index: 2;
 
     .footer-cta-inner {
         position: relative;
@@ -81,6 +83,15 @@
                 filter: brightness(0) invert(1);
             }
         }
+    }
+
+    .footer-cta-atom {
+        position: absolute;
+        right: max(24px, calc((70vw - 1250px) / 2));
+        z-index: 1;
+        width: 250px;
+        pointer-events: none;
+        top: 61px;
     }
 
     @media (max-width: 1100px) {

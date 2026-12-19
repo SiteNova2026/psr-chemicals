@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import InfoCard from "../../layouts/InfoCard";
 import "../../styles/home/HomeWhyUs.scss";
+import AtomPattern from "../../components/common/AtomPattern";
 
 type WhyUsItem = {
   number: string;
@@ -49,6 +50,9 @@ export default function HomeWhyUs() {
           <div>
             <p>{whyUs.eyebrow}</p>
             <h2>{whyUs.title}</h2>
+          </div>
+          <div className="home-why-us-atoms" aria-hidden="true">
+            <AtomPattern name="naphthalene" />
           </div>
 
         </header>

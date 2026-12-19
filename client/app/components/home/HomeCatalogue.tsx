@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import "../../styles/home/HomeCatalogue.scss";
+import AtomPattern from "../../components/common/AtomPattern";
 
 type CatalogueProduct = {
   number: string;
@@ -136,6 +137,10 @@ export default function HomeCatalogue() {
                 <span>{activeCategory.description}</span>
               </div>
             </div>
+            <div className="home-catalogue-atom" aria-hidden="true">
+              <AtomPattern name="benzene" />
+            </div>
+
 
             <div className="home-catalogue-products">
               {activeCategory.products.map((product) => (

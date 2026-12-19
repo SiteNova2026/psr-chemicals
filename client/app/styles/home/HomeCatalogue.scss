@@ -129,6 +129,17 @@
         flex-direction: column;
         padding: 32px;
         background: var(--primary);
+        position: relative;
+        z-index: 2;
+    }
+    .home-catalogue-atom{
+        position: absolute;
+        right: -25px;
+        z-index: 1;
+        width: 200px;
+        pointer-events: none;
+        top: -5px;
+        
     }
 
     .home-catalogue-feature-heading {
@@ -152,6 +163,7 @@
     }
 
     .home-catalogue-feature-copy {
+
         p {
             margin: 0 0 10px;
             color: var(--primary-light);
