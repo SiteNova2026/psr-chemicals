@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import "../styles/layout/Hero.scss";
+import AtomPattern, { type PatternName } from "../components/common/AtomPattern";
 
 type HeroData = {
   breadcrumbHome: string;
@@ -13,6 +14,7 @@ type HeroData = {
   description: string;
   moleculeIcon?: string;
   visualLabel?: string;
+  pattern?: PatternName;
 };
 
 type HeroProps = {
@@ -67,6 +69,12 @@ export default function Hero({ dataUrl = "/data/about-us.json" }: HeroProps) {
           )}
         </div>
       </div>
+      {/* atoms pattern – always running */}
+      {hero.pattern && (
+        <div className="hero-atoms" aria-hidden="true">
+          <AtomPattern name={hero.pattern} />
+        </div>
+      )}
     </section>
   );
 }

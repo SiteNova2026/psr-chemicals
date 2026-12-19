@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Footer from "../layout/Footer";
-import Header from "../layout/Header";
-
+import Footer from "../layouts/Footer";
+import Header from "../layouts/Header";
+import CommonLayout from "../components/common/CommonLayout"
+import Hero from "../../app/layouts/Hero"
 type PageData = { title: string };
 
 export default function ContactUs() {
@@ -20,7 +21,7 @@ export default function ContactUs() {
   return (
     <>
       <Header />
-      <main>{page.title}</main>
+      <Hero dataUrl="/data/contact-us.json" />  
       <Footer />
     </>
   );
