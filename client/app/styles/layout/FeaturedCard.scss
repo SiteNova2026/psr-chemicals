@@ -33,7 +33,7 @@
     margin: 0 0 10px;
     color: var(--primary-light);
     font-family: var(--font-family-sub-heading);
-    font-size: 0.64rem;
+    font-size: var(--font-tiny);
 
     span {
       min-width: 0;
@@ -46,7 +46,7 @@
       max-width: 48%;
       flex: 0 1 auto;
       color: var(--green);
-      font-size: 0.64rem;
+      font-size: var(--font-tiny);
 
       &::before {
         content: "·";
@@ -66,7 +66,7 @@
     margin: 0;
     color: var(--black);
     font-family: var(--font-family-heading);
-    font-size: 1.18rem;
+    font-size: var(--font-card);
     line-height: 1.25;
   }
 
@@ -75,7 +75,7 @@
     margin: 10px 0 16px;
     overflow-wrap: anywhere;
     color: var(--primary-light);
-    font-size: 0.86rem;
+    font-size: var(--font-card-copy);
     line-height: 1.5;
   }
 
@@ -93,7 +93,7 @@
       align-items: center;
       gap: 8px;
       color: var(--green);
-      font-size: 0.82rem;
+      font-size: var(--font-body);
       font-weight: 800;
       text-decoration: none;
 

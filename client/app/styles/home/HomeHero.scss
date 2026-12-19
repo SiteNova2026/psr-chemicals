@@ -19,7 +19,7 @@
         margin: 0 0 22px;
         color: var(--primary-light);
         font-family: var(--font-family-sub-heading);
-        font-size: clamp(0.75rem, 1vw, 0.875rem);
+        font-size: var(--font-hero-eyebrow);
         font-weight: 700;
         letter-spacing: 0;
         text-transform: uppercase;
@@ -92,7 +92,7 @@
         border-top: 1px solid var(--border-color);
         color: var(--primary-light);
         font-family: var(--font-family-text);
-        font-size: 0.82rem;
+        font-size: var(--font-body);
     }
 
     .hero-facts strong {
@@ -159,7 +159,7 @@
         overflow: hidden;
         color: var(--primary-light);
         font-family: var(--font-family-sub-heading);
-        font-size: 0.72rem;
+        font-size: var(--font-small);
         white-space: nowrap;
         margin-bottom: 14px;
     }
@@ -173,7 +173,7 @@
         background: #f2f5f4;
         color: var(--primary-light);
         font-family: var(--font-family-sub-heading);
-        font-size: 0.72rem;
+        font-size: var(--font-small);
         font-weight: 500;
         cursor: pointer;
     }
@@ -220,13 +220,13 @@
     .hero-product-copy span {
         color: var(--primary-light);
         font-family: var(--font-family-text);
-        font-size: 0.78rem;
+        font-size: var(--font-body-small);
     }
 
     .hero-product-copy strong {
         color: var(--black);
         font-family: var(--font-family-heading);
-        font-size: clamp(1rem, 1.4vw, 1.25rem);
+        font-size: var(--font-hero-card-title);
     }
 
     .hero-product-actions {
@@ -241,7 +241,7 @@
         gap: 6px;
         color: var(--green);
         font-family: var(--font-family-text);
-        font-size: 0.82rem;
+        font-size: var(--font-body);
         font-weight: 700;
         text-decoration: none;
         white-space: nowrap;
@@ -289,7 +289,7 @@
         align-items: center;
         color: var(--primary-light);
         font-family: var(--font-family-sub-heading);
-        font-size: 0.72rem;
+        font-size: var(--font-small);
     }
 
     .hero-category-meta i {
@@ -314,7 +314,7 @@
         justify-content: center;
         color: var(--primary-light);
         font-family: var(--font-family-text);
-        font-size: 1rem;
+        font-size: var(--font17);
         font-style: normal;
     }
 
@@ -332,7 +332,7 @@
         display: block;
         margin-top: 8px;
         font-family: var(--font-family-heading);
-        font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+        font-size: var(--font-hero-control);
     }
 
     .hero-category:hover {

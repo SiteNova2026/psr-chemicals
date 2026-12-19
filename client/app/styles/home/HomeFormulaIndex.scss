@@ -12,7 +12,7 @@
     margin: 0 0 14px;
     color: var(--primary-light);
     font-family: var(--font-family-sub-heading);
-    font-size: 0.68rem;
+    font-size: var(--font-caption);
     font-weight: 700;
     letter-spacing: 0;
     text-transform: uppercase;
@@ -54,7 +54,7 @@
   .home-formula-index-formula {
     color: var(--green);
     font-family: var(--font-family-sub-heading);
-    font-size: 0.64rem;
+    font-size: var(--font-tiny);
     font-weight: 800;
   }
 
@@ -62,7 +62,7 @@
     min-width: 0;
     overflow: hidden;
     color: var(--black);
-    font-size: 0.72rem;
+    font-size: var(--font-small);
     line-height: 1.25;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -74,7 +74,7 @@
     }
 
     .home-formula-index-list {
-      grid-template-columns: repeat(8, 150px);
+      grid-template-columns: repeat(4, 150px);
       overflow-x: auto;
       padding-bottom: 4px;
     }
@@ -86,7 +86,7 @@
     }
 
     .home-formula-index-list {
-      grid-template-columns: repeat(8, 150px);
+      grid-template-columns: repeat(2,160px);
     }
   }
 }

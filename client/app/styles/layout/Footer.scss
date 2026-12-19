@@ -70,7 +70,7 @@
         margin: 0 0 24px;
         color: var(--white);
         font-family: var(--font-family-heading);
-        font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+        font-size: var(--font-footer-title);
         line-height: 1.2;
     }
 
@@ -200,7 +200,7 @@
             }
 
             .footer-cta-copy h2 {
-                font-size: 1.9rem;
+                font-size: var(--font-mobile-footer);
             }
 
             .footer-cta-actions {
