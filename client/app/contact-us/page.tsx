@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Footer from "../layouts/Footer";
 import Header from "../layouts/Header";
-import CommonLayout from "../components/common/CommonLayout"
-import Hero from "../../app/layouts/Hero"
+import Hero from "../../app/layouts/Hero";
+import ContactContent from "../components/contact-us/ContactContent";
+
 type PageData = { title: string };
 
 export default function ContactUs() {
@@ -21,7 +22,9 @@ export default function ContactUs() {
   return (
     <>
       <Header />
-      <Hero dataUrl="/data/contact-us.json" />  
+      <Hero dataUrl="/data/contact-us.json" />
+      <ContactContent />
+   
       <Footer />
     </>
   );

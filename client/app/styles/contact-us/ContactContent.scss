@@ -1,0 +1,270 @@
+.contact-content {
+    padding: 48px 20px 56px;
+    background: #f4f7f6;
+
+    .contact-layout {
+        display: grid;
+        grid-template-columns: 380px minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .contact-left {
+        display: grid;
+        gap: 24px;
+    }
+
+    .contact-card {
+        border: 1px solid #e2e8e6;
+        border-radius: 8px;
+        background: var(--white);
+        box-shadow: 0 1px 2px rgb(15 61 54 / 3%);
+    }
+
+    .office-card {
+        padding: 26px 24px 22px;
+    }
+
+    h2 {
+        margin: 0 0 22px;
+        color: #0f574a;
+        font-family: var(--font-family-sub-heading);
+        font-size: 11px;
+        line-height: 1;
+        text-transform: uppercase;
+    }
+
+    .office-details {
+        display: grid;
+    }
+
+    .office-detail {
+        display: grid;
+        grid-template-columns: 20px 1fr;
+        gap: 12px;
+        margin-bottom: 18px;
+        color: #4c5d59;
+    }
+
+    .office-detail address,
+    .office-detail p,
+    .office-detail strong,
+    .office-detail span {
+        font-size: 12px;
+        line-height: 1.55;
+    }
+
+    .office-detail address {
+        font-style: normal;
+    }
+
+    .office-detail p {
+        margin: 0;
+    }
+
+    .office-detail strong {
+        display: block;
+        color: #0f574a;
+    }
+
+    .office-detail p span {
+        display: block;
+    }
+
+    .contact-icon {
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        color: #0f574a;
+    }
+
+    .pin-icon {
+        width: 12px;
+        height: 12px;
+        margin: 4px 0 0 2px;
+        border: 1.5px solid #0f574a;
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg);
+    }
+
+    .pin-icon::after {
+        content: "";
+        display: block;
+        width: 3px;
+        height: 3px;
+        margin: 3px;
+        border-radius: 50%;
+        background: #0f574a;
+    }
+
+    .phone-icon {
+        position: relative;
+    }
+
+    .phone-icon::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 1px;
+        width: 8px;
+        height: 12px;
+        border-left: 1.5px solid #0f574a;
+        border-radius: 4px;
+    }
+
+    .whatsapp-icon {
+        display: grid;
+        width: 15px;
+        height: 15px;
+        place-items: center;
+        border: 1.5px solid #0f574a;
+        border-radius: 50%;
+        font-size: 7px;
+        font-style: normal;
+        font-weight: 700;
+    }
+
+    .mail-icon {
+        position: relative;
+        width: 15px;
+        height: 11px;
+        margin-top: 4px;
+        border: 1.5px solid #0f574a;
+    }
+
+    .mail-icon::after {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        width: 8px;
+        height: 8px;
+        border-left: 1.5px solid #0f574a;
+        border-top: 1.5px solid #0f574a;
+        transform: rotate(45deg);
+    }
+
+    .availability {
+        margin: 4px 0 10px;
+        color: #6b7774;
+        font-size: 11px;
+    }
+
+    .quotation-link {
+        width: fit-content;
+        min-height: 34px;
+        padding: 8px 12px;
+        display: inline-flex;
+        align-items: center;
+        border-radius: 3px;
+        background: #087b68;
+        color: var(--white);
+        font-size: 10px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .enquiry-card {
+        padding: 24px;
+    }
+
+    form {
+        display: grid;
+        gap: 18px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    label {
+        display: grid;
+        gap: 7px;
+        color: #0f574a;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    sup {
+        color: #087b68;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid #dce4e1;
+        border-radius: 5px;
+        background: var(--white);
+        color: #45534f;
+        font-family: inherit;
+        font-size: 11px;
+        outline: none;
+    }
+
+    input,
+    select {
+        height: 38px;
+        padding: 0 12px;
+    }
+
+    textarea {
+        height: 108px;
+        padding: 12px;
+        resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: #087b68;
+        box-shadow: 0 0 0 3px rgb(8 123 104 / 8%);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: #a0aaa7;
+    }
+
+    button {
+        width: fit-content;
+        height: 38px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: 4px;
+        background: #087b68;
+        color: var(--white);
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+        .contact-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .enquiry-card {
+            min-height: auto;
+        }
+    }
+
+    @media (max-width: 620px) {
+        padding: 24px 16px 36px;
+
+        .office-card,
+        .map-card,
+        .enquiry-card {
+            padding: 20px 16px;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        textarea {
+            height: 140px;
+        }
+    }
+}
