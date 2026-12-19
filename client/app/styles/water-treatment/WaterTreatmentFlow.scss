@@ -1,0 +1,152 @@
+
+.water-treatment-flow {
+  background: var(--primary);
+
+  .water-treatment-flow-inner {
+    padding: 48px 0 52px;
+  }
+
+  .water-treatment-flow-eyebrow {
+    margin: 0 0 8px;
+    color: #b38336;
+    font-family: var(--font-family-sub-heading);
+    font-size: var(--font-xs);
+    font-weight: 700;
+  }
+
+  h2 {
+    margin: 0 0 24px;
+    color: var(--black);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-xl);
+    line-height: 1.25;
+  }
+
+  .water-treatment-flow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .water-treatment-stage-wrap {
+    position: relative;
+    min-width: 0;
+
+    .home-why-us-card {
+      min-height: 158px;
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+
+    .home-why-us-card p {
+      font-size: var(--font-xs);
+      line-height: 1.5;
+    }
+
+    .home-why-us-number {
+      margin-bottom: 10px;
+      color: #b38336;
+    }
+
+    .home-why-us-card h3 {
+      font-size: var(--font-md);
+    }
+  }
+
+  .water-treatment-stage-connector {
+    position: absolute;
+    z-index: 2;
+    top: 18px;
+    right: -17px;
+    width: 18px;
+    height: 1px;
+    background: #aab2af;
+  }
+
+  .water-treatment-stage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    p {
+      margin: 0;
+      color: #b38336;
+      font-family: var(--font-family-sub-heading);
+      font-size: 0.62rem;
+      font-weight: 700;
+    }
+
+    span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+  }
+
+  h3 {
+    margin: 10px 0 7px;
+    color: var(--black);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-md);
+    line-height: 1.25;
+  }
+
+  .water-treatment-stage-formula {
+    margin: 0 0 8px;
+    color: var(--green);
+    font-family: var(--font-family-sub-heading);
+    font-size: 0.62rem;
+  }
+
+  .water-treatment-stage-description {
+    min-height: 48px;
+    margin: 0 0 12px;
+    color: var(--primary-light);
+    font-size: var(--font-xs);
+    line-height: 1.5;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--green);
+    font-size: var(--font-xs);
+    font-weight: 700;
+    text-decoration: none;
+
+    span {
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .water-treatment-flow-inner {
+      padding: 40px 20px 44px;
+    }
+
+    .water-treatment-flow-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .water-treatment-stage-connector {
+      display: none;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .water-treatment-flow-inner {
+      padding: 32px 16px 36px;
+    }
+
+    .water-treatment-flow-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .water-treatment-stage {
+      min-height: 150px;
+    }
+  }
+}

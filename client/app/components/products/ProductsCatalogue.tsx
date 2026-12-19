@@ -113,7 +113,10 @@ export default function ProductsCatalogue() {
 
         <div className="products-grid">
           {filteredProducts.map((product) => {
-            const productId = product.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+            const productId = product.name
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/(^-|-$)/g, "");
             const card: FeaturedCardData = {
               category: product.category,
               formula: product.formula,

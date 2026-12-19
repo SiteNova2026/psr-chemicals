@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import InfoCard from "../../layouts/InfoCard";
 import "../../styles/home/HomeWhyUs.scss";
 import "../../styles/about-us/AboutBusinessFocus.scss";
 
@@ -53,11 +54,7 @@ export default function AboutBusinessFocus() {
 
         <div className="home-why-us-grid">
           {focus.items.map((item) => (
-            <article className="home-why-us-card" key={item.number}>
-              <span className="home-why-us-number">{item.number}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
+            <InfoCard item={item} key={item.number} />
           ))}
         </div>
       </div>

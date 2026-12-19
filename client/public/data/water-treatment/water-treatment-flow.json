@@ -1,0 +1,34 @@
+{
+  "eyebrow": "Chemical Treatment Flow",
+  "title": "Coordinated Dosing Across Treatment Stages",
+  "stages": [
+    {
+      "stage": "Stage 01",
+      "title": "Coagulation & Clarification",
+      "formula": "FeCl₃ · PAC · Al₂(SO₄)₃",
+      "description": "Destabilizing suspended solids and turbidity in raw stream and effluent intakes.",
+      "href": "/products/poly-aluminium-chloride"
+    },
+    {
+      "stage": "Stage 02",
+      "title": "Dechlorination",
+      "formula": "Na₂S₂O₃",
+      "description": "Neutralizing free chlorine ahead of polyamide reverse osmosis membranes.",
+      "href": "/products/sodium-metabisulphite"
+    },
+    {
+      "stage": "Stage 03",
+      "title": "Membrane Scale Control",
+      "formula": "RO Antiscalant",
+      "description": "Inhibiting carbonate, sulphate, and silica scaling across RO membrane arrays.",
+      "href": "/products/ro-antiscalant"
+    },
+    {
+      "stage": "Stage 04",
+      "title": "pH & Oxidation Balance",
+      "formula": "NaOH · HCl · H₂O₂",
+      "description": "Acid/alkali pH correction, CIP cleaning, and oxidative COD or odor conditioning.",
+      "href": "/products/hydrochloric-acid"
+    }
+  ]
+}

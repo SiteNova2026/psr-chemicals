@@ -1,26 +1,18 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Footer from "../layouts/Footer";
 import Header from "../layouts/Header";
-
-type PageData = { title: string };
+import WaterTreatmentFlow from "../components/water-treatment/WaterTreatmentFlow";
+import WaterTreatmentChemicals from "../components/water-treatment/WaterTreatmentChemicals";
+import SupportingChemicals from "../components/water-treatment/SupportingChemicals";
 
 export default function WaterTreatment() {
-  const [page, setPage] = useState<PageData | null>(null);
-
-  useEffect(() => {
-    fetch("/data/water-treatment.json")
-      .then((response) => response.json())
-      .then((data: PageData) => setPage(data));
-  }, []);
-
-  if (!page) return null;
-
   return (
     <>
       <Header />
-      <main>{page.title}</main>
+      <main>
+        <WaterTreatmentFlow />
+        <WaterTreatmentChemicals />
+        <SupportingChemicals />
+      </main>
       <Footer />
     </>
   );

@@ -1,0 +1,65 @@
+
+.home-why-us-card {
+  position: relative;
+  min-height: 230px;
+  padding: 32px 28px;
+  border: 1px solid var(--border-dark);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.home-why-us-number {
+  display: block;
+  margin-bottom: 20px;
+  color: #b89a67;
+  font-family: var(--font-family-sub-heading);
+  font-size: var(--font-xs);
+  font-weight: 700;
+}
+
+.home-why-us-card h3 {
+  margin: 0;
+  color: var(--black);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-lg);
+  line-height: 1.18;
+}
+
+.home-why-us-card p {
+  margin: 16px 0 0;
+  color: var(--primary-light);
+  font-size: var(--font-sm);
+  line-height: 1.65;
+}
+
+
+.home-why-us-card .home-why-us-formula {
+  margin: 8px 0 0;
+  color: var(--green);
+  font-family: var(--font-family-sub-heading);
+  font-size: 0.62rem;
+  line-height: 1.4;
+}
+
+.home-why-us-card .home-why-us-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: var(--green);
+  font-size: var(--font-xs);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-why-us-card .home-why-us-action span {
+  margin: 0;
+  color: var(--green);
+  font-size: 14px;
+}
+
+@media (max-width: 620px) {
+  .home-why-us-card {
+    min-height: 210px;
+  }
+}

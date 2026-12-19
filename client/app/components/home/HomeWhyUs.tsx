@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
+import InfoCard from "../../layouts/InfoCard";
 import "../../styles/home/HomeWhyUs.scss";
 
 type WhyUsItem = {
@@ -55,11 +55,7 @@ export default function HomeWhyUs() {
 
         <div className="home-why-us-grid">
           {whyUs.items.map((item) => (
-            <article className="home-why-us-card" key={item.number}>
-              <span className="home-why-us-number">{item.number}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
+            <InfoCard item={item} key={item.number} />
           ))}
         </div>
       </div>

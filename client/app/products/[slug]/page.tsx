@@ -1,7 +1,8 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { notFound, redirect } from "next/navigation";
+import productDetails from "../../../public/data/products/product-details.json";
+import productCatalogue from "../../../public/data/products/products-catalogue.json";
 import FeaturedCard, { FeaturedCardData } from "../../layouts/FeaturedCard";
 import Footer from "../../layouts/Footer";
 import Header from "../../layouts/Header";
@@ -31,26 +32,14 @@ type CatalogueProduct = {
   image: string;
 };
 
-async function getData(): Promise<{
+function getData(): {
   details: Record<string, ProductDetail>;
   products: CatalogueProduct[];
-}> {
-  const publicDirectory = path.join(
-    process.cwd(),
-    "public",
-    "data",
-    "products",
-  );
-  const [detailsJson, catalogueJson] = await Promise.all([
-    readFile(path.join(publicDirectory, "product-details.json"), "utf8"),
-    readFile(path.join(publicDirectory, "products-catalogue.json"), "utf8"),
-  ]);
-
-  const details = JSON.parse(detailsJson) as Record<string, ProductDetail>;
-  const catalogue = JSON.parse(catalogueJson) as {
-    products: CatalogueProduct[];
+} {
+  return {
+    details: productDetails as unknown as Record<string, ProductDetail>,
+    products: productCatalogue.products as CatalogueProduct[],
   };
-  return { details, products: catalogue.products };
 }
 
 function slugify(value: string) {
@@ -60,34 +49,37 @@ function slugify(value: string) {
     .replace(/(^-|-$)/g, "");
 }
 
-export async function generateStaticParams() {
-  const catalogueJson = await readFile(
-    path.join(
-      process.cwd(),
-      "public",
-      "data",
-      "products",
-      "products-catalogue.json",
-    ),
-    "utf8",
-  );
-  const catalogue = JSON.parse(catalogueJson) as {
-    products: CatalogueProduct[];
-  };
-  return catalogue.products.map((product) => ({ slug: slugify(product.name) }));
+export function generateStaticParams() {
+  const { products } = getData();
+  return products.map((product) => ({ slug: slugify(product.name) }));
 }
 
-export default async function ProductDetailPage({
+export default function ProductDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={null}>
+      <ProductDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const { details, products } = await getData();
+  const normalizedSlug = slug.replace(/-+$/g, "");
+  if (normalizedSlug !== slug) redirect(`/products/${normalizedSlug}`);
+
+  const { details, products } = getData();
   const catalogueProduct = products.find(
-    (product) => slugify(product.name) === slug,
+    (product) => slugify(product.name) === normalizedSlug,
   );
-  const detail = details[slug];
+  const detail = details[normalizedSlug];
 
   if (!catalogueProduct) notFound();
 
@@ -113,9 +105,9 @@ export default async function ProductDetailPage({
   };
 
   const sameCategory = products.filter(
-    (item) => item.category === product.category && slugify(item.name) !== slug,
+    (item) => item.category === product.category && slugify(item.name) !== normalizedSlug,
   );
-  const fallback = products.filter((item) => slugify(item.name) !== slug);
+  const fallback = products.filter((item) => slugify(item.name) !== normalizedSlug);
   const relevantProducts = [...sameCategory, ...fallback]
     .filter(
       (item, index, items) =>
