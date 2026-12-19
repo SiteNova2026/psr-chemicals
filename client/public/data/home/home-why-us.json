@@ -1,0 +1,27 @@
+{
+  "eyebrow": "WHY PSR CHEMICALS",
+  "title": "A Chemical Supply Partner for Your Business.",
+  "moleculeIcon": "/svg/Vector.svg",
+  "items": [
+    {
+      "number": "01.",
+      "title": "Diverse Chemical Portfolio",
+      "description": "An organized 18-product catalogue spanning mineral and organic acids, alkalis, coagulants, antiscalants, and supporting industrial reagents."
+    },
+    {
+      "number": "02.",
+      "title": "Bulk & Process Chemical Focus",
+      "description": "Supply workflows tailored to core industrial raw materials, pH balancing agents, and specialized process auxiliaries."
+    },
+    {
+      "number": "03.",
+      "title": "Structured B2B Quotation Flow",
+      "description": "Direct single-product and multi-product enquiry tools built for plant procurement teams and operational planning."
+    },
+    {
+      "number": "04.",
+      "title": "Chennai-Based Supply Presence",
+      "description": "Established in 2022 and operating from North Korattur, Chennai to serve commercial and industrial chemical enquiries."
+    }
+  ]
+}

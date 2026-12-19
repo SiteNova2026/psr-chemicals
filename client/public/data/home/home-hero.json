@@ -1,0 +1,38 @@
+{
+  "eyebrow": "YOUR COMPLETE CHEMICAL SUPPLY PARTNER",
+  "title": "Chemical Supply Solutions That Keep Industries Moving.",
+  "description": "From essential industrial chemicals to water treatment solutions, PSR Chemicals offers a range of products for diverse business requirements.",
+  "media": "/images/home-hero.jpg",
+  "mediaAlt": "Industrial chemical processing facility",
+  "productsHref": "/products",
+  "productsButton": "Explore Our Products",
+  "quoteHref": "/get-quotes",
+  "quoteButton": "Request a Quote",
+  "arrowIcon": "/svg/right-arrow.svg",
+  "detailsButton": "Details",
+  "quoteCardButton": "Get Quote",
+  "chemicalTabLabel": "Chemical products",
+  "facts": [
+    { "value": "18", "label": "Industrial & Water Chemicals" },
+    { "label": "Established 2022" },
+    { "label": "North Korattur, Chennai" }
+  ],
+  "chemicals": [
+    { "label": "HCl", "value": "HCl", "category": "Acids · Liquid", "name": "Hydrochloric Acid", "image": "/images/chemical.jpg", "href": "/products/acids" },
+    { "label": "NaOH", "value": "NaOH", "category": "Alkalis & Industrial Chemicals · Solid Flakes", "name": "Caustic Soda Flakes", "image": "/images/flakes.jpg", "href": "/products/alkalis-industrial-chemicals" },
+    { "label": "FeCl₃", "value": "FeCl₃", "category": "Treatment & Conditioning Chemicals · Dark Liquid", "name": "Ferric Chloride", "image": "/images/division-02.jpg", "href": "/products/treatment-conditioning-chemicals" },
+    { "label": "Al₂(OH)nCl₃n", "value": "Al₂(OH)nCl₃n", "category": "Treatment & Conditioning Chemicals · Powder", "name": "Poly Aluminium Chloride", "image": "/images/chemical.jpg", "href": "/products/treatment-conditioning-chemicals" },
+    { "label": "RO Blend", "value": "RO Blend", "category": "Treatment & Conditioning Chemicals · Liquid", "name": "RO Antiscalant", "image": "/images/solution.jpg", "href": "/products/treatment-conditioning-chemicals" },
+    { "label": "H₂O₂", "value": "H₂O₂", "category": "Speciality & Supporting Chemicals · Clear Liquid", "name": "Hydrogen Peroxide", "image": "/images/solution.jpg", "href": "/products/speciality-supporting-chemicals" }
+  ],
+  "initialChemical": "Al₂(OH)nCl₃n",
+  "rotationInterval": 3000,
+  "categories": [
+    { "number": "01", "count": "5", "name": "Acids", "href": "/products#acids" },
+    { "number": "02", "count": "5", "name": "Alkalis & Industrial", "href": "/products/alkalis-industrial-chemicals" },
+    { "number": "03", "count": "5", "name": "Treatment Chemicals", "href": "/products/treatment-conditioning-chemicals" },
+    { "number": "04", "count": "3", "name": "Speciality & Supporting", "href": "/products/speciality-supporting-chemicals" }
+  ],
+  "categoryIcon": "/svg/Vector.svg",
+  "productsLabel": "Products"
+}

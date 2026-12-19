@@ -2,6 +2,7 @@
 
 :root {
   --green: #0F3D36;
+  --dark-green: #0A2A25;
   --primary: #F7F6F2;
   --white: #FFFFFF;
   --secondary: #D4A75A;
@@ -14,7 +15,9 @@
   --font-family-heading: var(--font-manrope);
   --font-family-sub-heading: var(--font-jetbrains-mono);
   --border-color: #E2DED5CC;
-  --title:clamp(2rem, 5vw, 4rem)
+  --title: clamp(2rem, 5vw, 4rem);
+  --border-dark: #EFECE6;
+  --footer-cta: #D3DFDC;
 }
 
 body {

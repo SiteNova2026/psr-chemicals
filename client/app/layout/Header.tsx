@@ -87,7 +87,7 @@ export default function Header() {
         ))}
       </nav>
 
-      <Link className="quote-button quote-button-desktop" href="/get-quotes">
+      <Link className="button button-primary quote-button quote-button-desktop" href="/get-quotes">
         Request a Quote
       </Link>
 
@@ -171,7 +171,7 @@ export default function Header() {
         </nav>
 
         <Link
-          className="quote-button quote-button-mobile"
+          className="button button-primary quote-button quote-button-mobile"
           href="/get-quotes"
           onClick={() => setMenuOpen(false)}
         >

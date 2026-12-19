@@ -104,7 +104,7 @@
         min-height: 510px;
         overflow: hidden;
         border-radius: 2px;
-        background: #dce8e8;
+        background: var(--primary);
     }
 
     .hero-media>img {
@@ -239,7 +239,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: var(--black);
+        color: var(--green);
         font-family: var(--font-family-text);
         font-size: 0.82rem;
         font-weight: 700;

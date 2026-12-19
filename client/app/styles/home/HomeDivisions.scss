@@ -1,0 +1,221 @@
+.home-divisions {
+    background: var(--primary);
+
+    .home-divisions-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 64px 48px 72px;
+    }
+
+    .home-divisions-heading {
+        margin-bottom: 36px;
+
+        p {
+            margin: 0 0 16px;
+            color: var(--green);
+            font-family: var(--font-family-text);
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            max-width: 620px;
+            margin: 0;
+            color: var(--black);
+            font-family: var(--font-family-heading);
+            font-size: clamp(2rem, 3.2vw, 3.15rem);
+            line-height: 1.05;
+            letter-spacing: 0;
+        }
+    }
+
+    .home-divisions-list {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .home-division {
+        min-height: 420px;
+        display: grid;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        background: var(--white);
+    }
+
+    .home-division-content-left {
+        grid-template-columns: minmax(0, 1fr) minmax(420px, 1.02fr);
+    }
+
+    .home-division-image-left {
+        grid-template-columns: minmax(420px, 1.28fr) minmax(360px, 0.72fr);
+    }
+
+    .home-division-content {
+        min-width: 0;
+        min-height: 420px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 64px 48px;
+    }
+
+    .home-division-content-left .home-division-content {
+        background: var(--green);
+        color: var(--white);
+    }
+
+    .home-division-eyebrow {
+        margin: 0 0 18px;
+        font-family: var(--font-family-sub-heading);
+        font-size: 0.74rem;
+        font-weight: 700;
+    }
+
+    .home-division-content-left .home-division-eyebrow {
+        color: var(--secondary);
+    }
+
+    .home-division-image-left .home-division-eyebrow {
+        color: var(--primary-light);
+    }
+
+    .home-division h3 {
+        margin: 0;
+        font-family: var(--font-family-heading);
+        font-size: clamp(1.65rem, 2.5vw, 2.55rem);
+        line-height: 1.08;
+        letter-spacing: 0;
+    }
+
+    .home-division-description {
+        max-width: 620px;
+        margin: 22px 0 0;
+        color: var(--primary-light);
+        font-family: var(--font-family-text);
+        font-size: var(--font17);
+        line-height: 1.65;
+    }
+
+    .home-division-content-left .home-division-description {
+        color: var(--primary-dark);
+    }
+
+    .home-division-chemicals {
+        margin: 30px 0 0;
+        color: var(--primary-light);
+        font-family: var(--font-family-sub-heading);
+        font-size: 0.72rem;
+        line-height: 1.6;
+    }
+
+    .home-division-content-left .home-division-chemicals {
+        color: var(--primary-dark);
+    }
+
+    .home-division-link {
+        min-height: 48px;
+        margin-top: 20px;
+        padding: 0 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 8px;
+        background: var(--white);
+        color: var(--green);
+        font-family: var(--font-family-text);
+        font-size: 0.95rem;
+        font-weight: 800;
+        text-decoration: none;
+
+        @media screen and (min-width: 900px) {
+            margin-top: 30px;
+        }
+    }
+
+    .home-division-image-left .home-division-link {
+        background: var(--green);
+        color: var(--white);
+    }
+
+    .home-division-link img {
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
+        filter: brightness(0) saturate(100%) invert(18%) sepia(17%) saturate(1827%) hue-rotate(124deg) brightness(91%) contrast(94%);
+    }
+
+    .home-division-image-left .home-division-link img {
+        filter: brightness(0) invert(1);
+    }
+
+    .home-division-image {
+        position: relative;
+        min-height: 420px;
+        background: var(--primary);
+
+        img {
+            object-fit: cover;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .home-divisions-inner {
+            padding: 48px 20px;
+        }
+
+        .home-division-content-left,
+        .home-division-image-left {
+            grid-template-columns: 1fr;
+        }
+
+        .home-division-image-left .home-division-image {
+            order: 2;
+        }
+
+        .home-division-content {
+            min-height: 380px;
+            padding: 42px 32px;
+        }
+
+        .home-division-image {
+            min-height: 360px;
+        }
+    }
+
+    @media (max-width: 560px) {
+        .home-divisions-inner {
+            padding: 36px 16px;
+        }
+
+        .home-divisions-heading h2 {
+            font-size: clamp(2rem, 10vw, 2.75rem);
+        }
+
+        .home-division {
+            min-height: 0;
+        }
+
+        .home-division-content {
+            min-height: 390px;
+            padding: 32px 24px;
+        }
+
+        .home-division h3 {
+            font-size: clamp(1.65rem, 8vw, 2.15rem);
+        }
+
+        .home-division-image {
+            min-height: 280px;
+        }
+
+        .home-division-link {
+            width: 100%;
+            text-align: center;
+        }
+    }
+}

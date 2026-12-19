@@ -16,7 +16,7 @@
         min-height: 320px;
         overflow: hidden;
         border-radius: 14px;
-        background: #dce8e8;
+        background: var(--primary);
     }
 
     .home-about-image img {
@@ -74,7 +74,7 @@
     }
 
     .home-about-facts span {
-        color: #899a96;
+        color: var(--primary-light);
         font-family: var(--font-family-sub-heading);
         font-size: 0.68rem;
     }

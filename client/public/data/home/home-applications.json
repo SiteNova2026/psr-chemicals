@@ -1,0 +1,100 @@
+{
+  "eyebrow": "INDUSTRIAL APPLICATIONS",
+  "title": "Supporting Diverse Industrial Requirements.",
+  "description": "Select an industry sector to inspect relevant chemicals from our catalogue.",
+  "browseLabel": "Explore All Industries",
+  "browseHref": "/industries-we-serve",
+  "arrowIcon": "/svg/right-arrow.svg",
+  "items": [
+    {
+      "number": "01",
+      "name": "Manufacturing",
+      "description": "Manufacturing operations require consistent access to fundamental acids, alkalis, and mineral fillers for surface treatment, pH adjustment, cleaning, and formulation workflows.",
+      "image": "/images/chemical.jpg",
+      "imageAlt": "Manufacturing and chemical processing facility",
+      "href": "/industries-we-serve",
+      "products": [
+        { "name": "Hydrochloric Acid", "formula": "HCl" },
+        { "name": "Caustic Soda Flakes", "formula": "NaOH" },
+        { "name": "Caustic Soda Lye", "formula": "NaOH (aq)" },
+        { "name": "Soda Ash", "formula": "Na₂CO₃" },
+        { "name": "Dolomite Powder", "formula": "CaMg(CO₃)₂" }
+      ]
+    },
+    {
+      "number": "02",
+      "name": "Chemical Processing",
+      "description": "Chemical processing plants rely on high-purity acids, alkalis, oxidizers, and treatment chemicals for synthesis, neutralization, and process control.",
+      "image": "/images/solution.jpg",
+      "imageAlt": "Chemical processing laboratory solutions",
+      "href": "/industries-we-serve",
+      "products": [
+        { "name": "Sulphuric Acid", "formula": "H₂SO₄" },
+        { "name": "Nitric Acid", "formula": "HNO₃" },
+        { "name": "Hydrogen Peroxide", "formula": "H₂O₂" },
+        { "name": "Ferric Chloride", "formula": "FeCl₃" },
+        { "name": "Soda Ash", "formula": "Na₂CO₃" }
+      ]
+    },
+    {
+      "number": "03",
+      "name": "Industrial Processing",
+      "description": "Industrial processing applications use mineral acids, alkalis, coagulants, and speciality chemicals for production, cleaning, and quality control.",
+      "image": "/images/flakes.jpg",
+      "imageAlt": "Industrial processing chemical materials",
+      "href": "/industries-we-serve",
+      "products": [
+        { "name": "Phosphoric Acid", "formula": "H₃PO₄" },
+        { "name": "Hydrated Lime", "formula": "Ca(OH)₂" },
+        { "name": "Aluminium Sulphate", "formula": "Al₂(SO₄)₃" },
+        { "name": "Poly Aluminium Chloride", "formula": "PAC" },
+        { "name": "Citric Acid", "formula": "C₆H₈O₇" }
+      ]
+    },
+    {
+      "number": "04",
+      "name": "Textile Industry",
+      "description": "Textile operations use process chemicals for scouring, dyeing, pH correction, finishing, and wastewater conditioning.",
+      "image": "/images/sodium-tank.jpg",
+      "imageAlt": "Textile industry process tanks",
+      "href": "/industries-we-serve",
+      "products": [
+        { "name": "Caustic Soda Flakes", "formula": "NaOH" },
+        { "name": "Soda Ash", "formula": "Na₂CO₃" },
+        { "name": "Hydrogen Peroxide", "formula": "H₂O₂" },
+        { "name": "Acetic Acid", "formula": "CH₃COOH" },
+        { "name": "Process Antifoam", "formula": "Silicone" }
+      ]
+    },
+    {
+      "number": "05",
+      "name": "Effluent & Process Conditioning",
+      "description": "Effluent and process conditioning systems use coagulants, antiscalants, dechlorination agents, and pH-control chemicals for reliable treatment.",
+      "image": "/images/division-02.jpg",
+      "imageAlt": "Effluent and water treatment facility",
+      "href": "/industries-we-serve",
+      "products": [
+        { "name": "Ferric Chloride", "formula": "FeCl₃" },
+        { "name": "Sodium Thiosulfate", "formula": "Na₂S₂O₃" },
+        { "name": "Poly Aluminium Chloride", "formula": "PAC" },
+        { "name": "RO Antiscalant", "formula": "RO Blend" },
+        { "name": "Aluminium Sulphate", "formula": "Al₂(SO₄)₃" }
+      ]
+    },
+    {
+      "number": "06",
+      "name": "RO & Membrane Systems",
+      "description": "Reverse osmosis and membrane systems require controlled antiscalant dosing, dechlorination, membrane cleaning, and pH adjustment for stable performance.",
+      "image": "/images/division-02.jpg",
+      "imageAlt": "RO and membrane water treatment systems",
+      "href": "/water-treatment",
+      "products": [
+        { "name": "Sodium Thiosulfate", "formula": "Na₂S₂O₃" },
+        { "name": "RO Antiscalant", "formula": "RO Blend" },
+        { "name": "Hydrochloric Acid", "formula": "HCl" },
+        { "name": "Caustic Soda Lye", "formula": "NaOH (aq)" },
+        { "name": "Citric Acid", "formula": "C₆H₈O₇" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "eyebrow": "CATALOGUE ARCHITECTURE",
+  "title": "Explore Our Chemical Products.",
+  "description": "Find the products you need through our organized chemical catalogue.",
+  "browseLabel": "Browse All 18 Products",
+  "browseHref": "/products",
+  "arrowIcon": "/svg/right-arrow.svg",
+  "moleculeIcon": "/svg/Vector.svg",
+  "exploreLabel": "Explore Category",
+  "categories": [
+    {
+      "number": "01", "count": 5, "name": "Acids",
+      "description": "Mineral and organic acids supplied for industrial processing, surface preparation, pH adjustment, and cleaning operations.",
+      "image": "/images/chemical.jpg", "imageAlt": "Acid chemical products in a laboratory", "href": "/products/acids",
+      "products": [
+        { "number": "01", "name": "Hydrochloric Acid", "formula": "HCl", "form": "Liquid", "href": "/products/acids" },
+        { "number": "02", "name": "Nitric Acid", "formula": "HNO₃", "form": "Liquid", "href": "/products/acids" },
+        { "number": "03", "name": "Phosphoric Acid", "formula": "H₃PO₄", "form": "Viscous Liquid", "href": "/products/acids" },
+        { "number": "04", "name": "Sulphuric Acid", "formula": "H₂SO₄", "form": "Dense Liquid", "href": "/products/acids" },
+        { "number": "05", "name": "Citric Acid", "formula": "C₆H₈O₇", "form": "Crystalline Powder", "href": "/products/acids" }
+      ]
+    },
+    {
+      "number": "02", "count": 5, "name": "Alkalis & Industrial Chemicals",
+      "description": "Essential alkaline solids, lye solutions, and technical-grade industrial chemicals supporting manufacturing and process neutralization.",
+      "image": "/images/flakes.jpg", "imageAlt": "Alkali and industrial chemical products", "href": "/products/alkalis-industrial-chemicals",
+      "products": [
+        { "number": "01", "name": "Caustic Soda Flakes", "formula": "NaOH", "form": "Solid Flakes", "href": "/products/alkalis-industrial-chemicals" },
+        { "number": "02", "name": "Sodium Carbonate", "formula": "Na₂CO₃", "form": "Powder", "href": "/products/alkalis-industrial-chemicals" },
+        { "number": "03", "name": "Hydrated Lime", "formula": "Ca(OH)₂", "form": "Powder", "href": "/products/alkalis-industrial-chemicals" },
+        { "number": "04", "name": "Sodium Hypochlorite", "formula": "NaOCl", "form": "Liquid", "href": "/products/alkalis-industrial-chemicals" },
+        { "number": "05", "name": "Potassium Hydroxide", "formula": "KOH", "form": "Flakes", "href": "/products/alkalis-industrial-chemicals" }
+      ]
+    },
+    {
+      "number": "03", "count": 5, "name": "Treatment & Conditioning Chemicals",
+      "description": "Coagulants, flocculants, dechlorinating agents, and membrane antiscalants for reliability and conditioning.",
+      "image": "/images/division-02.jpg", "imageAlt": "Water treatment chemical equipment", "href": "/products/treatment-conditioning-chemicals",
+      "products": [
+        { "number": "01", "name": "Ferric Chloride", "formula": "FeCl₃", "form": "Liquid", "href": "/products/treatment-conditioning-chemicals" },
+        { "number": "02", "name": "Poly Aluminium Chloride", "formula": "PAC", "form": "Liquid", "href": "/products/treatment-conditioning-chemicals" },
+        { "number": "03", "name": "RO Antiscalant", "formula": "RO Blend", "form": "Liquid", "href": "/products/treatment-conditioning-chemicals" },
+        { "number": "04", "name": "Sodium Thiosulfate", "formula": "Na₂S₂O₃", "form": "Crystalline", "href": "/products/treatment-conditioning-chemicals" },
+        { "number": "05", "name": "Aluminium Sulphate", "formula": "Al₂(SO₄)₃", "form": "Solid", "href": "/products/treatment-conditioning-chemicals" }
+      ]
+    },
+    {
+      "number": "04", "count": 3, "name": "Speciality & Supporting Chemicals",
+      "description": "Process auxiliaries, mineral powders, and oxidizing agents tailored to supporting industrial operations.",
+      "image": "/images/solution.jpg", "imageAlt": "Speciality chemical solutions", "href": "/products/speciality-supporting-chemicals",
+      "products": [
+        { "number": "01", "name": "Hydrogen Peroxide", "formula": "H₂O₂", "form": "Clear Liquid", "href": "/products/speciality-supporting-chemicals" },
+        { "number": "02", "name": "Activated Carbon", "formula": "C", "form": "Granular", "href": "/products/speciality-supporting-chemicals" },
+        { "number": "03", "name": "Process Antifoam", "formula": "Silicone", "form": "Liquid", "href": "/products/speciality-supporting-chemicals" }
+      ]
+    }
+  ]
+}

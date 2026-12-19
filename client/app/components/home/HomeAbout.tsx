@@ -1,52 +1,79 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import "../../styles/home/HomeAbout.scss";
 
+type AboutData = {
+  image: string;
+  imageAlt: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  facts: Array<{ label: string; value: string }>;
+  href: string;
+  button: string;
+  arrowIcon: string;
+};
+
 export default function HomeAbout() {
+  const [about, setAbout] = useState<AboutData | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    fetch("/data/home/home-about.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("Unable to load home about");
+        return response.json();
+      })
+      .then((data: AboutData) => {
+        if (active) setAbout(data);
+      })
+      .catch(() => {
+        if (active) setAbout(null);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (!about) return null;
   return (
     <section className="home-about" id="about">
       <div className="home-about-inner">
         <div className="home-about-image">
           <Image
-            alt="PSR Chemicals warehouse and industrial supply facility"
+            alt={about.imageAlt}
             fill
             sizes="(max-width: 900px) 100vw, 44vw"
-            src="/images/about-us.jpg"
+            src={about.image}
           />
         </div>
 
         <div className="home-about-copy">
-          <p className="home-about-eyebrow">ABOUT PSR CHEMICALS</p>
-          <h2>Supporting Industry Through Reliable Chemical Supply.</h2>
-          <p className="home-about-description">
-            Established in 2022, PSR Chemicals is a Chennai-based chemical
-            supplier focused on industrial bulk chemicals and water treatment
-            chemicals. We offer a diverse product range to support different
-            industrial and operational requirements.
-          </p>
+          <p className="home-about-eyebrow">{about.eyebrow}</p>
+          <h2>{about.title}</h2>
+          <p className="home-about-description">{about.description}</p>
 
           <div className="home-about-facts">
-            <div>
-              <span>Founded</span>
-              <strong>Established in 2022</strong>
-            </div>
-            <div>
-              <span>Core Focus</span>
-              <strong>Industrial Chemical Supply</strong>
-            </div>
-            <div>
-              <span>Specialized Range</span>
-              <strong>Water Treatment Chemicals</strong>
-            </div>
+            {about.facts.map((fact) => (
+              <div key={fact.label}>
+                <span>{fact.label}</span>
+                <strong>{fact.value}</strong>
+              </div>
+            ))}
           </div>
 
-          <Link className="home-about-link" href="/about-us">
-            Discover PSR Chemicals
+          <Link className="home-about-link" href={about.href}>
+            {about.button}
             <Image
               alt=""
               aria-hidden="true"
               height={14}
-              src="/svg/right-arrow.svg"
+              src={about.arrowIcon}
               width={14}
               
             />

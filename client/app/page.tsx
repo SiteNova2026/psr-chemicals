@@ -1,7 +1,14 @@
 import HomeAbout from "./components/home/HomeAbout";
+import HomeDivisions from "./components/home/HomeDivisions";
+import HomeApplications from "./components/home/HomeApplications";
+import HomeCatalogue from "./components/home/HomeCatalogue";
+import HomeFormulaIndex from "./components/home/HomeFormulaIndex";
+import HomeFeatured from "./components/home/HomeFeatured";
+import HomeWhyUs from "./components/home/HomeWhyUs";
 import HomeHero from "./components/home/HomeHero";
 import Footer from "./layout/Footer";
 import Header from "./layout/Header";
+import FooterCta from "./layout/FooterCta";
 
 export default function Home() {
   return (
@@ -10,7 +17,14 @@ export default function Home() {
       <main>
         <HomeHero />
         <HomeAbout />
+        <HomeDivisions />
+        <HomeCatalogue />
+        <HomeFeatured />
+        <HomeFormulaIndex />
+        <HomeApplications />
+        <HomeWhyUs />
       </main>
+      <FooterCta/>
       <Footer />
     </>
   );

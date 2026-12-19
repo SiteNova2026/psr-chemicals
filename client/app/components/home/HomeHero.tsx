@@ -5,137 +5,124 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import "../../styles/home/HomeHero.scss";
 
-const chemicals = [
-  {
-    label: "HCl",
-    value: "HCl",
-    category: "Acids · Liquid",
-    name: "Hydrochloric Acid",
-    image: "/images/chemical.jpg",
-    href: "/products/acids",
-  },
-  {
-    label: "NaOH",
-    value: "NaOH",
-    category: "Alkalis & Industrial Chemicals · Solid Flakes",
-    name: "Caustic Soda Flakes",
-    image: "/images/flakes.jpg",
-    href: "/products/alkalis-industrial-chemicals",
-  },
-  {
-    label: "FeCl₃",
-    value: "FeCl₃",
-    category: "Treatment & Conditioning Chemicals · Dark Liquid",
-    name: "Ferric Chloride",
-    image: "/images/division-02.jpg",
-    href: "/products/treatment-conditioning-chemicals",
-  },
-  {
-    label: "Al₂(OH)nCl₃n",
-    value: "Al₂(OH)nCl₃n",
-    category: "Treatment & Conditioning Chemicals · Powder",
-    name: "Poly Aluminium Chloride",
-    image: "/images/chemical.jpg",
-    href: "/products/treatment-conditioning-chemicals",
-  },
-  {
-    label: "RO Blend",
-    value: "RO Blend",
-    category: "Treatment & Conditioning Chemicals · Liquid",
-    name: "RO Antiscalant",
-    image: "/images/solution.jpg",
-    href: "/products/treatment-conditioning-chemicals",
-  },
-  {
-    label: "H₂O₂",
-    value: "H₂O₂",
-    category: "Speciality & Supporting Chemicals · Clear Liquid",
-    name: "Hydrogen Peroxide",
-    image: "/images/solution.jpg",
-    href: "/products/speciality-supporting-chemicals",
-  },
-];
+type HeroChemical = {
+  label: string;
+  value: string;
+  category: string;
+  name: string;
+  image: string;
+  href: string;
+};
 
-const categories = [
-  { number: "01", count: "5", name: "Acids", href: "/products#acids" },
-  {
-    number: "02",
-    count: "5",
-    name: "Alkalis & Industrial",
-    href: "/products/alkalis-industrial-chemicals",
-  },
-  {
-    number: "03",
-    count: "5",
-    name: "Treatment Chemicals",
-    href: "/products/treatment-conditioning-chemicals",
-  },
-  {
-    number: "04",
-    count: "3",
-    name: "Speciality & Supporting",
-    href: "/products/speciality-supporting-chemicals",
-  },
-];
+type HeroData = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  media: string;
+  mediaAlt: string;
+  productsHref: string;
+  productsButton: string;
+  quoteHref: string;
+  quoteButton: string;
+  arrowIcon: string;
+  detailsButton: string;
+  quoteCardButton: string;
+  chemicalTabLabel: string;
+  facts: Array<{ value?: string; label: string }>;
+  chemicals: HeroChemical[];
+  initialChemical: string;
+  rotationInterval: number;
+  categories: Array<{ number: string; count: string; name: string; href: string }>;
+  categoryIcon: string;
+  productsLabel: string;
+};
 
 export default function HomeHero() {
-  const [activeChemical, setActiveChemical] = useState("Al₂(OH)nCl₃n");
-  const activeProduct = chemicals.find((chemical) => chemical.value === activeChemical) ?? chemicals[3];
+  const [hero, setHero] = useState<HeroData | null>(null);
+  const [activeChemical, setActiveChemical] = useState("");
 
   useEffect(() => {
+    let active = true;
+
+    fetch("/data/home/home-hero.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("Unable to load home hero");
+        return response.json();
+      })
+      .then((data: HeroData) => {
+        if (active) {
+          setHero(data);
+          setActiveChemical(data.initialChemical);
+        }
+      })
+      .catch(() => {
+        if (active) setHero(null);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!hero) return;
+
     const timer = window.setTimeout(() => {
-      const activeIndex = chemicals.findIndex((chemical) => chemical.value === activeChemical);
-      const nextIndex = (activeIndex + 1) % chemicals.length;
-      setActiveChemical(chemicals[nextIndex].value);
-    }, 3000);
+      const activeIndex = hero.chemicals.findIndex((chemical) => chemical.value === activeChemical);
+      const nextIndex = activeIndex >= 0 ? (activeIndex + 1) % hero.chemicals.length : 0;
+      setActiveChemical(hero.chemicals[nextIndex]?.value ?? "");
+    }, hero.rotationInterval);
 
     return () => window.clearTimeout(timer);
-  }, [activeChemical]);
+  }, [activeChemical, hero]);
+
+  if (!hero) return null;
+
+  const activeProduct = hero.chemicals.find((chemical) => chemical.value === activeChemical) ?? hero.chemicals[0];
 
   return (
     <section className="home-hero" id="home">
       <div className="home-hero-inner">
         <div className="hero-copy">
-          <p className="hero-eyebrow">YOUR COMPLETE CHEMICAL SUPPLY PARTNER</p>
-          <h1>Chemical Supply Solutions That Keep Industries Moving.</h1>
-          <p className="hero-description">
-            From essential industrial chemicals to water treatment solutions,
-            PSR Chemicals offers a range of products for diverse business
-            requirements.
-          </p>
+          <p className="hero-eyebrow">{hero.eyebrow}</p>
+          <h1>{hero.title}</h1>
+          <p className="hero-description">{hero.description}</p>
 
           <div className="hero-actions">
-            <Link className="hero-primary-button" href="/products">
-              Explore Our Products
-              <Image alt="" aria-hidden="true" height={16} src="/svg/right-arrow.svg" width={16} />
+            <Link className="button button-primary hero-primary-button" href={hero.productsHref}>
+              {hero.productsButton}
+              <Image alt="" aria-hidden="true" height={16} src={hero.arrowIcon} width={16} />
             </Link>
-            <Link className="hero-secondary-button" href="/get-quotes">
-              Request a Quote
+            <Link className="button button-secondary hero-secondary-button" href={hero.quoteHref}>
+              {hero.quoteButton}
             </Link>
           </div>
 
           <div className="hero-facts">
-            <span><strong>18</strong> Industrial &amp; Water Chemicals</span>
-            <span>Established 2022</span>
-            <span>North Korattur, Chennai</span>
+            {hero.facts.map((fact) => (
+              <span key={fact.label}>
+                {fact.value ? <><strong>{fact.value}</strong> </> : null}
+                {fact.label}
+              </span>
+            ))}
           </div>
         </div>
 
         <div className="hero-media">
           <Image
-            alt="Industrial chemical processing facility"
+            alt={hero.mediaAlt}
             fill
             priority
             sizes="(max-width: 900px) 100vw, 50vw"
-            src="/images/home-hero.jpg"
+            src={hero.media}
           />
 
           <div className="hero-product-card">
             <div className="hero-product-progress" aria-hidden="true">
               <span key={activeChemical} />
             </div>
-            <div className="hero-chemical-strip" role="tablist" aria-label="Chemical products">
-              {chemicals.map((chemical) => (
+            <div className="hero-chemical-strip" role="tablist" aria-label={hero.chemicalTabLabel}>
+              {hero.chemicals.map((chemical) => (
                 <button
                   aria-selected={activeChemical === chemical.value}
                   className="hero-chemical-tab"
@@ -161,12 +148,12 @@ export default function HomeHero() {
                 <span>{activeProduct.category}</span>
                 <strong>{activeProduct.name}</strong>
               </div>
-              <div className="hero-product-actions">
+              <div className="hero-product-actions button-secondary">
                 <Link href={activeProduct.href}>
-                  Details
-                  <Image alt="" aria-hidden="true" height={14} src="/svg/right-arrow.svg" width={14} />
+                  {hero.detailsButton}
+                  <Image alt="" aria-hidden="true" height={14} src={hero.arrowIcon} width={14} />
                 </Link>
-                <Link className="hero-product-quote" href="/get-quotes">Get Quote</Link>
+                <Link className="hero-product-quote" href={hero.quoteHref}>{hero.quoteCardButton}</Link>
               </div>
             </div>
           </div>
@@ -174,12 +161,12 @@ export default function HomeHero() {
       </div>
 
       <div className="hero-categories">
-        {categories.map((category) => (
+        {hero.categories.map((category) => (
           <Link className="hero-category" href={category.href} key={category.number}>
             <span className="hero-category-meta">
-              {category.number} <i /> <b>{category.count} Products</b>
+              {category.number} <i /> <b>{category.count} {hero.productsLabel}</b>
               <em aria-hidden="true">
-                <Image alt="" height={14} src="/svg/Vector.svg" width={14} />
+                <Image alt="" height={14} src={hero.categoryIcon} width={14} />
               </em>
             </span>
             <strong>{category.name}</strong>

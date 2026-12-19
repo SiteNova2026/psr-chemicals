@@ -1,0 +1,117 @@
+.footer-cta {
+    border-bottom: 0.8px solid #184B42;
+    background: var(--green);
+
+    .footer-cta-inner {
+        position: relative;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        overflow: hidden;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 64px 48px 72px;
+    }
+
+    .footer-cta-copy {
+        position: relative;
+        z-index: 1;
+
+        h2 {
+            margin: 0;
+            color: var(--white);
+            font-family: var(--font-family-heading);
+            font-size: clamp(1.8rem, 2.5vw, 2.55rem);
+            line-height: 1.08;
+            letter-spacing: 0;
+        }
+
+        p {
+            margin: 14px 0 0;
+            color: var(--footer-cta);
+            font-family: var(--font-family-text);
+            font-size: var(--font17);
+            line-height: 1.55;
+        }
+    }
+
+    .footer-cta-actions {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: auto;
+        flex: 0 0 auto;
+
+        a {
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 18px;
+            border-radius: 8px;
+            font-family: var(--font-family-text);
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-decoration: none;
+
+            img {
+                width: 16px;
+                height: 16px;
+            }
+        }
+
+        .footer-cta-primary {
+            background: var(--white);
+            color: var(--green);
+
+            img {
+                filter: brightness(0) saturate(100%) invert(18%) sepia(17%) saturate(1827%) hue-rotate(124deg) brightness(91%) contrast(94%);
+            }
+        }
+
+        .footer-cta-secondary {
+            border: 1px solid rgb(255 255 255 / 12%);
+            background: rgb(255 255 255 / 6%);
+            color: var(--white);
+
+            img {
+                filter: brightness(0) invert(1);
+            }
+        }
+    }
+
+    @media (max-width: 1100px) {
+        .footer-cta-inner {
+            align-items: flex-start;
+            flex-direction: column;
+            padding: 42px 48px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .footer-cta-inner {
+            min-height: 260px;
+            padding: 36px 20px 150px;
+        }
+
+        .footer-cta-copy h2 {
+            font-size: 1.9rem;
+        }
+
+        .footer-cta-actions {
+            width: 100%;
+            margin: 0;
+            flex-direction: column;
+            align-items: stretch;
+
+            a {
+                width: 100%;
+            }
+        }
+    }
+}

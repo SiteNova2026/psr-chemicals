@@ -1,11 +1,26 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Footer from "../layout/Footer";
 import Header from "../layout/Header";
 
+type PageData = { title: string };
+
 export default function WaterTreatment() {
+  const [page, setPage] = useState<PageData | null>(null);
+
+  useEffect(() => {
+    fetch("/data/water-treatment.json")
+      .then((response) => response.json())
+      .then((data: PageData) => setPage(data));
+  }, []);
+
+  if (!page) return null;
+
   return (
     <>
       <Header />
-      <main>Water Treatment</main>
+      <main>{page.title}</main>
       <Footer />
     </>
   );

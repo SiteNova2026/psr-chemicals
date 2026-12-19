@@ -1,0 +1,121 @@
+.featured-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--white);
+
+  .featured-card-image {
+    position: relative;
+    height: 230px;
+    background: var(--primary-light);
+
+    img {
+      object-fit: cover;
+    }
+  }
+
+  .featured-card-content {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .featured-card-meta {
+    min-width: 0;
+    min-height: 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    column-gap: 7px;
+    margin: 0 0 10px;
+    color: var(--primary-light);
+    font-family: var(--font-family-sub-heading);
+    font-size: 0.64rem;
+
+    span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    b {
+      max-width: 48%;
+      flex: 0 1 auto;
+      color: var(--green);
+      font-size: 0.64rem;
+
+      &::before {
+        content: "·";
+        margin-right: 7px;
+        color: var(--primary-light);
+      }
+    }
+
+    span:last-child:not(:first-child)::before {
+      content: "·";
+      margin-right: 7px;
+      color: var(--primary-light);
+    }
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--black);
+    font-family: var(--font-family-heading);
+    font-size: 1.18rem;
+    line-height: 1.25;
+  }
+
+  .featured-card-description {
+    min-height: 44px;
+    margin: 10px 0 16px;
+    overflow-wrap: anywhere;
+    color: var(--primary-light);
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .featured-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+
+    > a:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+
+      img {
+        filter: brightness(0) saturate(100%) invert(18%) sepia(17%) saturate(1827%) hue-rotate(124deg) brightness(91%) contrast(94%);
+      }
+    }
+  }
+
+  .featured-card-quote {
+    min-width: 92px;
+    min-height: 40px;
+    padding: 0 14px;
+  }
+
+  @media (max-width: 620px) {
+    .featured-card-image {
+      height: 220px;
+    }
+
+    .featured-card-content {
+      min-height: 210px;
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "eyebrow": "CHEMICAL FORMULA QUICK INDEX",
+  "items": [
+    { "formula": "HCl", "name": "Hydrochloric Acid", "href": "/products/acids" },
+    { "formula": "HNO₃", "name": "Nitric Acid", "href": "/products/acids" },
+    { "formula": "H₃PO₄", "name": "Phosphoric Acid", "href": "/products/acids" },
+    { "formula": "H₂SO₄", "name": "Sulphuric Acid", "href": "/products/acids" },
+    { "formula": "C₆H₈O₇", "name": "Citric Acid", "href": "/products/acids" },
+    { "formula": "CH₄N₂O", "name": "Urea (Technical Grade)", "href": "/products/speciality-supporting-chemicals" },
+    { "formula": "NaOH", "name": "Caustic Soda Flakes", "href": "/products/alkalis-industrial-chemicals" },
+    { "formula": "NaOH", "name": "Caustic Soda Lye", "href": "/products/alkalis-industrial-chemicals" }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "eyebrow": "BUSINESS DIVISIONS",
+  "title": "Chemical Solutions for Different Industrial Needs.",
+  "arrowIcon": "/svg/right-arrow.svg",
+  "items": [
+    {
+      "eyebrow": "Division 01",
+      "title": "Industrial Chemicals",
+      "description": "Explore our range of industrial chemicals and raw materials for diverse manufacturing and processing requirements.",
+      "chemicals": "HCl · HNO₃ · H₂PO₄ · H₂SO₄ · NaOH · Na₂CO₃ · Ca(OH)₂",
+      "image": "/images/chemical.jpg",
+      "imageAlt": "Industrial chemical laboratory containers",
+      "href": "/industries-we-serve",
+      "button": "Explore Industrial Chemicals",
+      "layout": "content-left"
+    },
+    {
+      "eyebrow": "Division 02",
+      "title": "Water Treatment Chemicals",
+      "description": "Discover chemicals used in water treatment processes and related industrial water management applications.",
+      "chemicals": "Na₂S₂O₃ · FeCl₃ · PAC · Al₂(SO₄)₃ · RO Antiscalant",
+      "image": "/images/division-02.jpg",
+      "imageAlt": "Industrial water treatment plant",
+      "href": "/water-treatment",
+      "button": "Explore Water Treatment Chemicals",
+      "layout": "image-left"
+    }
+  ]
+}
