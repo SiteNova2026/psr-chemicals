@@ -1,0 +1,29 @@
+{
+  "categories": [
+    "All Products",
+    "Acids",
+    "Alkalis & Industrial Chemicals",
+    "Treatment & Conditioning Chemicals",
+    "Speciality & Supporting Chemicals"
+  ],
+  "products": [
+    { "name": "Hydrochloric Acid", "category": "Acids", "formula": "HCl", "form": "Liquid", "description": "Strong inorganic acid widely used for industrial pH reduction, metal pickling, and RO regeneration.", "image": "/images/chemical.jpg" },
+    { "name": "Nitric Acid", "category": "Acids", "formula": "HNO₃", "form": "Liquid", "description": "Oxidizing mineral acid utilized in chemical processing, stainless steel passivation, and laboratory applications.", "image": "/images/chemical.jpg" },
+    { "name": "Phosphoric Acid", "category": "Acids", "formula": "H₃PO₄", "form": "Viscous Liquid", "description": "Inorganic acid applied in industrial surface treatment, nutrient dosing for biological effluent systems.", "image": "/images/solution.jpg" },
+    { "name": "Sulphuric Acid", "category": "Acids", "formula": "H₂SO₄", "form": "Dense Liquid", "description": "Core bulk industrial mineral acid for pH neutralization, chemical manufacturing, and process applications.", "image": "/images/division-02.jpg" },
+    { "name": "Citric Acid", "category": "Acids", "formula": "C₆H₈O₇", "form": "Crystalline Powder", "description": "Organic acid used for RO membrane cleaning, descaling, and chelation in textile and industrial systems.", "image": "/images/flakes.jpg" },
+    { "name": "Urea (Technical Grade)", "category": "Alkalis & Industrial Chemicals", "formula": "CO(NH₂)₂", "form": "Pills / Granules", "description": "Technical-grade nitrogen compound for industrial chemical processing, resin manufacture, and water treatment.", "image": "/images/flakes.jpg" },
+    { "name": "Caustic Soda Flakes", "category": "Alkalis & Industrial Chemicals", "formula": "NaOH", "form": "Solid Flakes", "description": "Solid sodium hydroxide flakes for industrial cleaning, pH adjustment, textile processing, and chemical manufacture.", "image": "/images/flakes.jpg" },
+    { "name": "Caustic Soda", "category": "Alkalis & Industrial Chemicals", "formula": "NaOH (aq)", "form": "Aqueous Solution", "description": "Caustic soda solution for industrial dosing, pH control, degreasing, and neutralization applications.", "image": "/images/solution.jpg" },
+    { "name": "Hydrated Lime Powder", "category": "Alkalis & Industrial Chemicals", "formula": "Ca(OH)₂", "form": "Fine Powder", "description": "Calcium hydroxide powder used in water softening, effluent treatment, and pH correction systems.", "image": "/images/sodium-tank.jpg" },
+    { "name": "Poly Aluminium Chloride", "category": "Treatment & Conditioning Chemicals", "formula": "Alₙ(OH)ₘCl₃ₙ₋ₘ", "form": "Powder / Liquid", "description": "High-efficiency coagulant supporting rapid floc formation in industrial and effluent treatment plants.", "image": "/images/solution.jpg" },
+    { "name": "Alum Powder (Non Ferric)", "category": "Treatment & Conditioning Chemicals", "formula": "Al₂(SO₄)₃", "form": "Fine Powder", "description": "Non-ferric aluminium sulphate powder for clarification, pH control, and low-turbidity wastewater treatment.", "image": "/images/sodium-tank.jpg" },
+    { "name": "RO Antiscalant", "category": "Treatment & Conditioning Chemicals", "formula": "Custom", "form": "Liquid Formulation", "description": "Scale-inhibiting liquid formulation designed to prevent mineral fouling and improve reverse osmosis performance.", "image": "/images/division-02.jpg" },
+    { "name": "Sodium Hypochlorite", "category": "Speciality & Supporting Chemicals", "formula": "NaOCl", "form": "Liquid", "description": "Chlorine-based oxidizer for disinfection, bleaching, algae control, and wastewater sanitation.", "image": "/images/chemical.jpg" },
+    { "name": "Activated Carbon", "category": "Speciality & Supporting Chemicals", "formula": "C", "form": "Granular", "description": "High-surface-area carbon media for adsorption of color, odor, chlorine, and organic contaminants.", "image": "/images/flakes.jpg" },
+    { "name": "Sodium Metabisulphite", "category": "Speciality & Supporting Chemicals", "formula": "Na₂S₂O₅", "form": "Crystalline Powder", "description": "Dechlorinating and reducing agent used in RO systems, wastewater treatment, and industrial processing.", "image": "/images/sodium-tank.jpg" },
+    { "name": "Hydrogen Peroxide", "category": "Speciality & Supporting Chemicals", "formula": "H₂O₂", "form": "Liquid", "description": "Oxidizing specialty chemical for process bleaching, disinfection, and advanced wastewater treatment.", "image": "/images/solution.jpg" },
+    { "name": "Calcium Chloride", "category": "Alkalis & Industrial Chemicals", "formula": "CaCl₂", "form": "Solid / Liquid", "description": "Industrial calcium salt for dewatering, dust control, process conditioning, and brine applications.", "image": "/images/flakes.jpg" },
+    { "name": "Sodium Bisulphite", "category": "Speciality & Supporting Chemicals", "formula": "NaHSO₃", "form": "Liquid / Powder", "description": "Reducing agent used for dechlorination and oxygen scavenging in water treatment systems.", "image": "/images/chemical.jpg" }
+  ]
+}
