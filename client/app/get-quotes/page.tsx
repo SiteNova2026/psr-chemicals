@@ -1,26 +1,20 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import { Suspense } from "react";
 import Footer from "../layouts/Footer";
 import Header from "../layouts/Header";
-
-type PageData = { title: string };
+import Hero from "../layouts/Hero";
+import QuoteRequestForm, { type QuoteCopy } from "../components/get-quotes/QuoteRequestForm";
+import quoteData from "../../public/data/get-quotes/get-quotes.json";
 
 export default function GetQuotes() {
-  const [page, setPage] = useState<PageData | null>(null);
-
-  useEffect(() => {
-    fetch("/data/get-quotes.json")
-      .then((response) => response.json())
-      .then((data: PageData) => setPage(data));
-  }, []);
-
-  if (!page) return null;
-
   return (
     <>
       <Header />
-      <main>{page.title}</main>
+      <main>
+        <Hero dataUrl="/data/get-quotes/get-quotes.json" />
+        <Suspense fallback={null}>
+          <QuoteRequestForm copy={quoteData.quotation as QuoteCopy} />
+        </Suspense>
+      </main>
       <Footer />
     </>
   );

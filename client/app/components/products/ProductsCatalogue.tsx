@@ -43,25 +43,25 @@ export default function ProductsCatalogue() {
     );
   }, [catalogue, searchParams]);
 
-    useEffect(() => {
-      setQuery(searchParams.get("search") ?? "");
-    }, [searchParams]);
+  useEffect(() => {
+    setQuery(searchParams.get("search") ?? "");
+  }, [searchParams]);
 
   const filteredProducts = useMemo(() => {
     if (!catalogue) return [];
 
     const normalizedQuery = query.trim().toLowerCase();
-      const requestedProducts = searchParams.get("products")?.split("|").filter(Boolean) ?? [];
+    const requestedProducts = searchParams.get("products")?.split("|").filter(Boolean) ?? [];
     const filtered = catalogue.products.filter((product) => {
       const matchesCategory = category === "All Products" || product.category === category;
-        const matchesIndustry = requestedProducts.length === 0 || requestedProducts.includes(product.name);
+      const matchesIndustry = requestedProducts.length === 0 || requestedProducts.includes(product.name);
       const matchesQuery =
         !normalizedQuery ||
         [product.name, product.category, product.formula, product.form, product.description]
           .join(" ")
           .toLowerCase()
           .includes(normalizedQuery);
-        return matchesCategory && matchesIndustry && matchesQuery;
+      return matchesCategory && matchesIndustry && matchesQuery;
     });
 
     if (sort === "name") return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
@@ -142,7 +142,7 @@ export default function ProductsCatalogue() {
                 card={card}
                 detailsLabel="View Details"
                 key={product.name}
-                quoteHref="/get-quotes"
+                quoteHref={`/get-quotes?product=${encodeURIComponent(product.name)}`}
                 quoteLabel="Get Quote"
               />
             );

@@ -2,14 +2,36 @@
 // Coordinates live in a 265 x 150 box. c: 'd' = dark green, 'g' = gold.
 export type Atom = { x: number; y: number; r: number; c: 'd' | 'g'; halo?: boolean };
 // runner = the small gold atom that travels along these atom indices (loops back to the first)
-// start = the first stem (bond) that gets drawn; the rest is built outward from it, one stem at a time
-export type Pattern = { atoms: Atom[]; bonds: [number, number][]; runner: number[]; start: [number, number] };
-export type PatternName = 'benzene' | 'naphthalene' | 'chain' | 'branch';
+// (start is no longer used – stems are built inner-first, right to left)
+export type Pattern = { atoms: Atom[]; bonds: [number, number][]; runner: number[]; start?: [number, number] };
+export type PatternName = 'benzene' | 'naphthalene' | 'chain' | 'branch' | 'hexagon';
 
 // map screenshot coordinates into the 265 x 150 box
 const P = (x: number, y: number) => ({ x: +((x - 1539) * 0.905).toFixed(1), y: +((y - 154) * 0.905 + 6).toFixed(1) });
 
+// map footer-screenshot coordinates into the 265 x 150 box
+const Q = (x: number, y: number) => ({ x: x - 92 + 8, y: y - 56 + 14 });
+
 export const patterns: Record<PatternName, Pattern> = {
+    // single ring, ring highlight at the bottom, 3 branches (Footer)
+    hexagon: {
+        atoms: [
+            { ...Q(204, 56), r: 5.5, c: 'g' },               // 0 top
+            { ...Q(153, 85), r: 4.5, c: 'd' },               // 1 upper-left
+            { ...Q(255, 85), r: 4.5, c: 'd' },               // 2 upper-right
+            { ...Q(153, 143), r: 4.5, c: 'd' },               // 3 lower-left
+            { ...Q(255, 143), r: 4.5, c: 'd' },               // 4 lower-right
+            { ...Q(204, 172), r: 5.5, c: 'g', halo: true },   // 5 bottom (ring around it)
+            { ...Q(92, 174), r: 3.5, c: 'd' },               // 6 left branch
+            { ...Q(313, 65), r: 4, c: 'g' },               // 7 upper-right branch
+            { ...Q(340, 91), r: 3.5, c: 'd' },               // 8 end of upper-right branch
+            { ...Q(306, 179), r: 4, c: 'g' },               // 9 lower-right branch
+        ],
+        bonds: [[0, 1], [1, 3], [3, 5], [5, 4], [4, 2], [2, 0], [6, 3], [2, 7], [7, 8], [4, 9]],
+        runner: [0, 1, 3, 5, 4, 2],
+    },
+
+
     // single ring with side groups (Contact Us)
     benzene: {
         atoms: [

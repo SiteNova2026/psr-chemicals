@@ -1,0 +1,87 @@
+{
+  "breadcrumbHome": "Home",
+  "breadcrumbCurrent": "Request a Quote",
+  "eyebrow": "Quotation Enquiry",
+  "title": "Request a Chemical Supply Quote.",
+  "description": "Specify one or multiple chemical products, required quantities, and delivery details.",
+  "moleculeIcon": "/svg/Vector.svg",
+  "pattern": "naphthalene",
+  "quotation": {
+    "steps": [
+      "Product Requirements",
+      "Customer & Delivery"
+    ],
+    "selectedProduct": "Selected Product",
+    "selectedProducts": "Selected Products",
+    "itemLabel": "Item",
+    "productLabel": "Product Name",
+    "quantityLabel": "Required Quantity",
+    "unitLabel": "Unit",
+    "quantityPlaceholder": "e.g. 500",
+    "units": [
+      "Kilograms",
+      "Litres",
+      "Metric Tons",
+      "Drums",
+      "Bags",
+      "Units"
+    ],
+    "addProduct": "Add Another Product",
+    "continueLabel": "Continue to Delivery Details",
+    "editProducts": "Edit Products",
+    "customerFields": {
+      "name": {
+        "label": "Full Name",
+        "placeholder": "Your full name"
+      },
+      "company": {
+        "label": "Company Name",
+        "placeholder": "Organization or plant name"
+      },
+      "email": {
+        "label": "Email Address",
+        "placeholder": "procurement@company.com"
+      },
+      "phone": {
+        "label": "Phone Number",
+        "placeholder": "+91 ..."
+      },
+      "location": {
+        "label": "Delivery Location",
+        "placeholder": "City, Industrial Estate, or State"
+      },
+      "requirements": {
+        "label": "Additional Requirements",
+        "placeholder": "Share preferred packaging, required delivery schedule, or specification enquiries..."
+      }
+    },
+    "backLabel": "Back to Products",
+    "submitLabel": "Submit Enquiry",
+    "guidelinesTitle": "Enquiry Guidelines",
+    "guidelines": [
+      {
+        "title": "Multi-Product Support",
+        "description": "Use Add Another Product to combine bulk acids, alkalis, and water treatment chemicals in a single request."
+      },
+      {
+        "title": "Specification & Availability",
+        "description": "Include target grade, concentration, or packaging preferences in Additional Requirements if applicable."
+      },
+      {
+        "title": "Delivery Location",
+        "description": "Indicate your plant city or industrial zone so our team can review logistics."
+      }
+    ],
+    "addressKicker": "PSR Chemicals · Chennai",
+    "addressLines": [
+      "10/2, Nammalvar Nagar, Balaji Nagar Extn,",
+      "North Korattur, Chennai - 600076."
+    ],
+    "successTitle": "Enquiry Submitted",
+    "successMessage": "Thank you for your enquiry. Your request has been submitted.",
+    "referenceLabel": "Reference ID",
+    "summaryLabel": "Requested Products Summary",
+    "anotherLabel": "Submit Another Quotation",
+    "catalogueLabel": "Return to Catalogue"
+  }
+}
