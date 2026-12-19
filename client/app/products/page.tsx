@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Footer from "../layouts/Footer";
 import Header from "../layouts/Header";
 import Hero from "../layouts/Hero";
@@ -9,7 +10,9 @@ export default function Products() {
       <Header />
       <main>
         <Hero dataUrl="/data/products/products.json" />
-        <ProductsCatalogue />
+        <Suspense fallback={null}>
+          <ProductsCatalogue />
+        </Suspense>
       </main>
       <Footer />
     </>

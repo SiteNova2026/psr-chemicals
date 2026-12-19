@@ -15,25 +15,67 @@ type FeaturedData = {
   detailsLabel: string;
   quoteLabel: string;
   quoteHref: string;
-  cards: FeaturedCardData[];
 };
+
+type CatalogueProduct = {
+  name: string;
+  category: string;
+  formula: string;
+  form: string;
+  description: string;
+  image: string;
+};
+
+type CatalogueData = {
+  products: CatalogueProduct[];
+};
+
+function slugify(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
 
 export default function HomeFeatured() {
   const [featured, setFeatured] = useState<FeaturedData | null>(null);
+  const [cards, setCards] = useState<FeaturedCardData[]>([]);
 
   useEffect(() => {
     let active = true;
 
-    fetch("/data/home/home-featured.json")
-      .then((response) => {
-        if (!response.ok) throw new Error("Unable to load featured chemicals");
-        return response.json();
-      })
-      .then((data: FeaturedData) => {
-        if (active) setFeatured(data);
+    Promise.all([
+      fetch("/data/home/home-featured.json"),
+      fetch("/data/products/products-catalogue.json"),
+    ])
+      .then(async ([featuredResponse, catalogueResponse]) => {
+        if (!featuredResponse.ok || !catalogueResponse.ok) {
+          throw new Error("Unable to load featured chemicals");
+        }
+
+        const [featuredData, catalogueData] = await Promise.all([
+          featuredResponse.json() as Promise<FeaturedData>,
+          catalogueResponse.json() as Promise<CatalogueData>,
+        ]);
+
+        if (active) {
+          setFeatured(featuredData);
+          setCards(
+            catalogueData.products.slice(0, 6).map((product) => ({
+              category: product.category,
+              formula: product.formula,
+              name: product.name,
+              type: product.form,
+              description: product.description,
+              image: product.image,
+              imageAlt: product.name,
+              href: `/products/${slugify(product.name)}`,
+            })),
+          );
+        }
       })
       .catch(() => {
-        if (active) setFeatured(null);
+        if (active) {
+          setFeatured(null);
+          setCards([]);
+        }
       });
 
     return () => {
@@ -67,7 +109,7 @@ export default function HomeFeatured() {
         </header>
 
         <div className="home-featured-grid">
-          {featured.cards.map((card) => (
+          {cards.map((card) => (
             <FeaturedCard
               arrowIcon={featured.arrowIcon}
               card={card}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import FeaturedCard, { FeaturedCardData } from "../../layouts/FeaturedCard";
 import "../../styles/products/Products-catalogue.scss";
 
@@ -19,6 +20,7 @@ type CatalogueData = {
 };
 
 export default function ProductsCatalogue() {
+  const searchParams = useSearchParams();
   const [catalogue, setCatalogue] = useState<CatalogueData | null>(null);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All Products");
@@ -29,6 +31,17 @@ export default function ProductsCatalogue() {
       .then((response) => response.json())
       .then((data: CatalogueData) => setCatalogue(data));
   }, []);
+
+  useEffect(() => {
+    if (!catalogue) return;
+
+    const requestedCategory = searchParams.get("category");
+    setCategory(
+      requestedCategory && catalogue.categories.includes(requestedCategory)
+        ? requestedCategory
+        : "All Products",
+    );
+  }, [catalogue, searchParams]);
 
   const filteredProducts = useMemo(() => {
     if (!catalogue) return [];
@@ -81,7 +94,7 @@ export default function ProductsCatalogue() {
           </div>
 
           <div className="products-toolbar">
-            <span className="products-filter">All Industrial Applications</span>
+            <span className="products-filter">{category === "All Products" ? "All Industrial Applications" : category}</span>
             <select
               aria-label="Sort products"
               className="products-sort"
@@ -109,7 +122,7 @@ export default function ProductsCatalogue() {
               description: product.description,
               image: product.image,
               imageAlt: product.name,
-              href: `#${productId}`,
+              href: `/products/${productId}`,
             };
 
             return (

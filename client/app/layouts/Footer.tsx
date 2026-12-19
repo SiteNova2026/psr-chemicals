@@ -38,10 +38,10 @@ export default function Footer() {
 
         <div className="footer-column footer-products">
           <h3>Product Categories</h3>
-          <Link href="/products#acids">Acids</Link>
-          <Link href="/products/alkalis-industrial-chemicals">Alkalis &amp; Industrial Chemicals</Link>
-          <Link href="/products/treatment-conditioning-chemicals">Treatment &amp; Conditioning Chemicals</Link>
-          <Link href="/products/speciality-supporting-chemicals">Speciality &amp; Supporting Chemicals</Link>
+          <Link href="/products?category=Acids">Acids</Link>
+          <Link href="/products?category=Alkalis%20%26%20Industrial%20Chemicals">Alkalis &amp; Industrial Chemicals</Link>
+          <Link href="/products?category=Treatment%20%26%20Conditioning%20Chemicals">Treatment &amp; Conditioning Chemicals</Link>
+          <Link href="/products?category=Speciality%20%26%20Supporting%20Chemicals">Speciality &amp; Supporting Chemicals</Link>
           <h3 className="footer-subheading">Business Divisions</h3>
           <Link href="/industries-we-serve">Industrial Chemicals</Link>
           <Link href="/water-treatment">Water Treatment Chemicals</Link>

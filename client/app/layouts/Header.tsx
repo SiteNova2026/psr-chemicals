@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../styles/layout/Header.scss";
 
 const navigation = [
@@ -16,24 +16,57 @@ const navigation = [
 
 const products = [
   { label: "All Products", href: "/products" },
-  { label: "Acids", href: "/products#acids" },
+  { label: "Acids", href: "/products?category=Acids" },
   {
     label: "Alkalis & Industrial Chemicals",
-    href: "/products/alkalis-industrial-chemicals",
+    href: "/products?category=Alkalis%20%26%20Industrial%20Chemicals",
   },
   {
     label: "Treatment & Conditioning Chemicals",
-    href: "/products/treatment-conditioning-chemicals",
+    href: "/products?category=Treatment%20%26%20Conditioning%20Chemicals",
   },
   {
     label: "Speciality & Supporting Chemicals",
-    href: "/products/speciality-supporting-chemicals",
+    href: "/products?category=Speciality%20%26%20Supporting%20Chemicals",
   },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const desktopProductsRef = useRef<HTMLDetailsElement>(null);
+  const mobileProductsRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const closeProductsDropdowns = (event: PointerEvent) => {
+      const target = event.target as Node;
+
+      if (
+        desktopProductsRef.current &&
+        !desktopProductsRef.current.contains(target)
+      ) {
+        desktopProductsRef.current.open = false;
+      }
+
+      if (
+        mobileProductsRef.current &&
+        !mobileProductsRef.current.contains(target)
+      ) {
+        mobileProductsRef.current.open = false;
+      }
+    };
+
+    document.addEventListener("pointerdown", closeProductsDropdowns);
+    return () => document.removeEventListener("pointerdown", closeProductsDropdowns);
+  }, []);
+
+  const closeDesktopProducts = () => {
+    if (desktopProductsRef.current) desktopProductsRef.current.open = false;
+  };
+
+  const closeMobileProducts = () => {
+    if (mobileProductsRef.current) mobileProductsRef.current.open = false;
+  };
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -61,7 +94,7 @@ export default function Header() {
             {item.label}
           </Link>
         ))}
-        <details className="products-menu">
+        <details className="products-menu" ref={desktopProductsRef}>
           <summary className={`navigation-link has-chevron${pathname.startsWith("/products") ? " is-active" : ""}`}>
             Products
             <Image
@@ -79,6 +112,7 @@ export default function Header() {
                 className="products-dropdown-link"
                 href={item.href}
                 key={item.label}
+                onClick={closeDesktopProducts}
               >
                 {item.label}
               </Link>
@@ -153,7 +187,7 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <details className="mobile-products-menu">
+          <details className="mobile-products-menu" ref={mobileProductsRef}>
             <summary className={`mobile-navigation-link has-chevron${pathname.startsWith("/products") ? " is-active" : ""}`}>
               Products
               <Image
@@ -170,7 +204,10 @@ export default function Header() {
                 <Link
                   href={item.href}
                   key={item.label}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    closeMobileProducts();
+                    setMenuOpen(false);
+                  }}
                 >
                   {item.label}
                 </Link>

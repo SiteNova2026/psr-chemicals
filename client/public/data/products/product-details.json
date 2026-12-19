@@ -1,0 +1,44 @@
+{
+  "hydrochloric-acid": {
+    "name": "Hydrochloric Acid",
+    "category": "Acids",
+    "formula": "HCl",
+    "form": "Liquid",
+    "description": "Hydrochloric Acid (HCl) is a fundamental industrial acid used for operational pH control, scale removal, ion-exchange resin regeneration, and across industrial facilities.",
+    "image": "/images/chemical.jpg",
+    "casRegistry": "7647-01-0",
+    "packaging": "Contact us for product specifications and availability",
+    "applications": ["Manufacturing", "Effluent Conditioning", "RO & Membrane Systems", "Industrial Processing"],
+    "productApplications": "Contact us for product specifications and availability",
+    "notice": "Contact us for product specifications and availability. Bulk supply quantities and packaging options can be requested via the quotation form.",
+    "quoteLabel": "Get a Quote for Hydrochloric Acid"
+  },
+  "nitric-acid": {
+    "name": "Nitric Acid",
+    "category": "Acids",
+    "formula": "HNO₃",
+    "form": "Liquid",
+    "description": "Oxidizing mineral acid utilized in chemical processing, stainless steel passivation, and laboratory applications.",
+    "image": "/images/chemical.jpg",
+    "casRegistry": "7697-37-2",
+    "packaging": "Contact us for product specifications and availability",
+    "applications": ["Chemical Processing", "Metal Treatment", "Laboratory Use", "Industrial Processing"],
+    "productApplications": "Contact us for product specifications and availability",
+    "notice": "Contact us for product specifications and availability. Bulk supply quantities and packaging options can be requested via the quotation form.",
+    "quoteLabel": "Get a Quote for Nitric Acid"
+  },
+  "phosphoric-acid": {
+    "name": "Phosphoric Acid",
+    "category": "Acids",
+    "formula": "H₃PO₄",
+    "form": "Viscous Liquid",
+    "description": "Inorganic acid applied in industrial surface treatment, nutrient dosing for biological effluent systems.",
+    "image": "/images/solution.jpg",
+    "casRegistry": "7664-38-2",
+    "packaging": "Contact us for product specifications and availability",
+    "applications": ["Surface Treatment", "Effluent Treatment", "Nutrient Dosing", "Industrial Processing"],
+    "productApplications": "Contact us for product specifications and availability",
+    "notice": "Contact us for product specifications and availability. Bulk supply quantities and packaging options can be requested via the quotation form.",
+    "quoteLabel": "Get a Quote for Phosphoric Acid"
+  }
+}
