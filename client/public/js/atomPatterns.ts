@@ -2,7 +2,8 @@
 // Coordinates live in a 265 x 150 box. c: 'd' = dark green, 'g' = gold.
 export type Atom = { x: number; y: number; r: number; c: 'd' | 'g'; halo?: boolean };
 // runner = the small gold atom that travels along these atom indices (loops back to the first)
-export type Pattern = { atoms: Atom[]; bonds: [number, number][]; runner: number[] };
+// start = the first stem (bond) that gets drawn; the rest is built outward from it, one stem at a time
+export type Pattern = { atoms: Atom[]; bonds: [number, number][]; runner: number[]; start: [number, number] };
 export type PatternName = 'benzene' | 'naphthalene' | 'chain' | 'branch';
 
 // map screenshot coordinates into the 265 x 150 box
@@ -19,6 +20,7 @@ export const patterns: Record<PatternName, Pattern> = {
         ],
         bonds: [[0, 1], [1, 3], [3, 5], [5, 4], [4, 2], [2, 0], [6, 1], [7, 3], [2, 8], [8, 9], [4, 10]],
         runner: [0, 1, 3, 5, 4, 2],
+        start: [1, 3],
     },
 
     // two fused rings (About Us)
@@ -41,6 +43,7 @@ export const patterns: Record<PatternName, Pattern> = {
         ],
         bonds: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [5, 6], [6, 7], [7, 8], [8, 9], [9, 4], [2, 10], [7, 11], [8, 12], [9, 13]],
         runner: [1, 0, 5, 6, 7, 8, 9, 4, 3, 2],   // small gold atom runs around the outside of both rings
+        start: [1, 2],                   // the left stem is drawn first, the rest grows out from it
     },
 
     // zig-zag chain with branches
@@ -52,6 +55,7 @@ export const patterns: Record<PatternName, Pattern> = {
         ],
         bonds: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6], [3, 7], [1, 8]],
         runner: [0, 1, 2, 3, 4, 5, 4, 3, 2, 1],
+        start: [0, 1],
     },
 
     // central atom with radiating branches
@@ -63,5 +67,6 @@ export const patterns: Record<PatternName, Pattern> = {
         ],
         bonds: [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [1, 6], [2, 7], [4, 8], [3, 9]],
         runner: [0, 1, 6, 1, 0, 2, 7, 2, 0, 4, 8, 4, 0, 3, 9, 3, 0, 5],
+        start: [0, 1],
     },
 };
