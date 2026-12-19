@@ -10,103 +10,139 @@ import {
     MailIcon,
 } from "../../../public/svg/Icons";
 
-export default function ContactContent() {
+export type ContactContentData = {
+    office: {
+        heading: string;
+        addressLines: string[];
+        phoneLabel: string;
+        phoneValue: string;
+        whatsappLabel: string;
+        whatsappValue: string;
+        emailLabel: string;
+        emailValue: string;
+    };
+    availabilityText: string;
+    quotationLinkText: string;
+    enquiry: {
+        ariaLabel: string;
+        nameLabel: string;
+        namePlaceholder: string;
+        companyLabel: string;
+        companyPlaceholder: string;
+        emailLabel: string;
+        emailPlaceholder: string;
+        phoneLabel: string;
+        phonePlaceholder: string;
+        enquiryTypeLabel: string;
+        enquiryTypes: string[];
+        messageLabel: string;
+        messagePlaceholder: string;
+        submitText: string;
+    };
+};
+
+type ContactContentProps = {
+    data: ContactContentData;
+};
+
+export default function ContactContent({ data }: ContactContentProps) {
+    const { office, enquiry } = data;
+
     return (
         <main className="contact-content">
             <div className="contact-layout max-w-screen">
                 <div className="contact-left">
                     <section className="contact-card office-card" aria-labelledby="office-heading">
-                        <h2 id="office-heading">Office Address</h2>
+                        <h2 id="office-heading">{office.heading}</h2>
                         <div className="office-details">
                             <div className="office-detail">
                                 <LocationIcon className="contact-icon" />
                                 <address>
-                                    10/2, Nammalvar Nagar,<br />
-                                    Balaji Nagar Extn,<br />
-                                    North Korattur,<br />
-                                    Chennai - 600076.
+                                    {office.addressLines.map((line, index) => (
+                                        <span key={line}>
+                                            {index > 0 && <br />}
+                                            {line}
+                                        </span>
+                                    ))}
                                 </address>
                             </div>
 
                             <div className="office-detail">
                                 <PhoneIcon className="contact-icon " />
                                 <p>
-                                    <strong>Business Phone</strong>
-                                    <span>Placeholder - Official business phone number to be updated</span>
+                                    <strong>{office.phoneLabel}</strong>
+                                    <span>{office.phoneValue}</span>
                                 </p>
                             </div>
 
                             <div className="office-detail">
                                 <MessageIcon className="contact-icon " />
                                 <p>
-                                    <strong>WhatsApp</strong>
-                                    <span>Placeholder - Official WhatsApp contact number to be updated</span>
+                                    <strong>{office.whatsappLabel}</strong>
+                                    <span>{office.whatsappValue}</span>
                                 </p>
                             </div>
 
                             <div className="office-detail">
                                 <MailIcon className="contact-icon " />
                                 <p>
-                                    <strong>Official Email</strong>
-                                    <span>Placeholder - Official business email address to be updated</span>
+                                    <strong>{office.emailLabel}</strong>
+                                    <span>{office.emailValue}</span>
                                 </p>
                             </div>
 
-                            <p className="availability">Need urgent or availability for specific chemical quantities?</p>
-                            <Link className="quotation-link" href="/get-quotes">Open Quotation Request Form</Link>
+                            <p className="availability">{data.availabilityText}</p>
+                            <Link className="quotation-link" href="/get-quotes">{data.quotationLinkText}</Link>
                         </div>
                     </section>
 
-                    
+
                 </div>
 
-                <section className="contact-card enquiry-card" aria-label="Send an enquiry">
+                <section className="contact-card enquiry-card" aria-label={enquiry.ariaLabel}>
                     <form onSubmit={(event) => event.preventDefault()}>
                         <div className="form-row">
                             <label>
-                                <span>Name<sup>*</sup></span>
-                                <input name="name" placeholder="Your full name" required />
+                                <span>{enquiry.nameLabel}<sup>*</sup></span>
+                                <input name="name" placeholder={enquiry.namePlaceholder} required />
                             </label>
                             <label>
-                                <span>Company<sup>*</sup></span>
-                                <input name="company" placeholder="Company name" required />
+                                <span>{enquiry.companyLabel}<sup>*</sup></span>
+                                <input name="company" placeholder={enquiry.companyPlaceholder} required />
                             </label>
                         </div>
 
                         <div className="form-row">
                             <label>
-                                <span>Email<sup>*</sup></span>
-                                <input name="email" type="email" placeholder="name@company.com" required />
+                                <span>{enquiry.emailLabel}<sup>*</sup></span>
+                                <input name="email" type="email" placeholder={enquiry.emailPlaceholder} required />
                             </label>
                             <label>
-                                <span>Phone<sup>*</sup></span>
-                                <input name="phone" type="tel" placeholder="+91  ..." required />
+                                <span>{enquiry.phoneLabel}<sup>*</sup></span>
+                                <input name="phone" type="tel" placeholder={enquiry.phonePlaceholder} required />
                             </label>
                         </div>
 
                         <label>
-                            <span>Enquiry Type</span>
-                            <select name="enquiryType" defaultValue="Industrial Bulk Chemicals">
-                                <option>Industrial Bulk Chemicals</option>
-                                <option>Water Treatment Chemicals</option>
-                                <option>Speciality Chemicals</option>
-                                <option>Quotation Request</option>
+                            <span>{enquiry.enquiryTypeLabel}</span>
+                            <select name="enquiryType" defaultValue={enquiry.enquiryTypes[0]}>
+                                {enquiry.enquiryTypes.map((type) => <option key={type}>{type}</option>)}
                             </select>
                         </label>
 
                         <label>
-                            <span>Message<sup>*</sup></span>
+                            <span>{enquiry.messageLabel}<sup>*</sup></span>
                             <textarea
                                 name="message"
-                                placeholder="Tell us about the chemicals, quantities, or specifications you are looking for..."
+                                placeholder={enquiry.messagePlaceholder}
                                 required
                             />
                         </label>
 
-                        <button type="submit">Send Enquiry</button>
+                        <button type="submit">{enquiry.submitText}</button>
                     </form>
                 </section>
-               < LocationMap/>
+                < LocationMap />
             </div>
         </main>
     );

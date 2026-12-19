@@ -4,5 +4,43 @@
   "eyebrow": "Contact Us",
   "title": "Let's Discuss Your Chemical Requirements.",
   "description": "Have a product requirement or business enquiry? Get in touch with PSR Chemicals.",
-  "pattern": "benzene"
+  "pattern": "benzene",
+  "office": {
+    "heading": "Office Address",
+    "addressLines": [
+      "10/2, Nammalvar Nagar,",
+      "Balaji Nagar Extn,",
+      "North Korattur,",
+      "Chennai - 600076."
+    ],
+    "phoneLabel": "Business Phone",
+    "phoneValue": "Placeholder - Official business phone number to be updated",
+    "whatsappLabel": "WhatsApp",
+    "whatsappValue": "Placeholder - Official WhatsApp contact number to be updated",
+    "emailLabel": "Official Email",
+    "emailValue": "Placeholder - Official business email address to be updated"
+  },
+  "availabilityText": "Need urgent or availability for specific chemical quantities?",
+  "quotationLinkText": "Open Quotation Request Form",
+  "enquiry": {
+    "ariaLabel": "Send an enquiry",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your full name",
+    "companyLabel": "Company",
+    "companyPlaceholder": "Company name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@company.com",
+    "phoneLabel": "Phone",
+    "phonePlaceholder": "+91  ...",
+    "enquiryTypeLabel": "Enquiry Type",
+    "enquiryTypes": [
+      "Industrial Bulk Chemicals",
+      "Water Treatment Chemicals",
+      "Speciality Chemicals",
+      "Quotation Request"
+    ],
+    "messageLabel": "Message",
+    "messagePlaceholder": "Tell us about the chemicals, quantities, or specifications you are looking for...",
+    "submitText": "Send Enquiry"
+  }
 }
