@@ -72,7 +72,7 @@ export default function Hero({ dataUrl = "/data/about-us/about-us.json" }: HeroP
       {/* atoms pattern – always running */}
       {hero.pattern && (
         <div className="hero-atoms" aria-hidden="true">
-          <AtomPattern name={hero.pattern} />
+          <AtomPattern name={hero.pattern} float={true} />
         </div>
       )}
     </section>

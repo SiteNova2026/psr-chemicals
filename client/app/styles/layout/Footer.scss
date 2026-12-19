@@ -1,6 +1,8 @@
 .site-footer {
     background: var(--dark-green);
     color: var(--white);
+    position: relative;
+        z-index: 2;
 
   .footer-divider {
         border: 0;
@@ -163,6 +165,16 @@
         display: flex;
         justify-content: space-between;
     }
+
+     .footer-atoms {
+        position: absolute;
+        right: max(24px, calc((70vw - 1250px) / 2));
+        z-index: 1;
+        width: 250px;
+        pointer-events: none;
+        bottom: 5px;
+        }
+
 
     @media (max-width: 1100px) {
         .footer-cta {

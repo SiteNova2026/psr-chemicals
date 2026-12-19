@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import "../styles/layout/Footer.scss";
+import AtomPattern, { lightOnDark } from "../components/common/AtomPattern";
 
 export default function Footer() {
   return (
@@ -72,6 +73,10 @@ export default function Footer() {
         <span>© 2022–2026 PSR Chemicals. All rights reserved.</span>
         <span>North Korattur, Chennai – 600076</span>
       </div>
+      <div className="footer-atoms" aria-hidden="true">
+        <AtomPattern name="naphthalene" colors={lightOnDark} float={true} />
+      </div>
+  
     </footer>
   );
 }

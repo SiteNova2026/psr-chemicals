@@ -5,9 +5,34 @@ import { patterns, type PatternName } from '../../../public/js/atomPatterns';
 
 export type { PatternName } from '../../../public/js/atomPatterns';
 
-const GREEN = '#0f3d36';
-const GOLD = '#b07d2b';
-const BOND = '#b9c3bf';
+export type AtomColors = {
+    atom?: string;      // the dark atoms
+    accent?: string;    // the gold atoms
+    bond?: string;      // the stems (lines)
+    ring?: string;      // thin ring around highlighted atoms
+    ringFill?: string;  // fill inside that ring
+    runner?: string;    // the small running atom (default = accent)
+};
+
+// default = light page (Contact / About hero)
+const DEFAULT_COLORS: Required<Omit<AtomColors, 'runner'>> = {
+    atom: '#0f3d36',
+    accent: '#b07d2b',
+    bond: '#b9c3bf',
+    ring: '#e6cf99',
+    ringFill: 'rgba(255,248,232,.6)',
+};
+
+// ready-made colours for a DARK background (footer)
+export const lightOnDark: AtomColors = {
+    atom: '#ffffff',
+    accent: '#d9a84f',
+    bond: 'rgba(255,255,255,.85)',
+    ring: 'rgba(217,168,79,.55)',
+    ringFill: 'rgba(217,168,79,.12)',
+};
+
+export type FloatOptions = { amplitude?: number; period?: number };
 
 const SPEED = 28;        // how fast the small atom runs (units/second). Lower = slower.
 const BUILD_DELAY = 150; // ms before the first stem starts
@@ -21,7 +46,19 @@ const BUILD_DUR = 220;   // ms each stem takes to draw
  * When all stems are drawn, the small gold atom fades in and runs forever.
  * The runner follows the page clock, so it never restarts from the beginning.
  */
-export default function AtomPattern({ name }: { name: PatternName }) {
+type Props = {
+    name: PatternName;
+    /** change any colour: colors={{ atom: '#fff', accent: '#d9a84f' }} or colors={lightOnDark} */
+    colors?: AtomColors;
+    /** gentle floating up/down. true = default, or { amplitude: 6, period: 5200 } */
+    float?: boolean | FloatOptions;
+};
+
+export default function AtomPattern({ name, colors, float = false }: Props) {
+    const col = { ...DEFAULT_COLORS, ...colors };   
+    const runnerColor = colors?.runner ?? col.accent;
+    const floatAmp = float ? (typeof float === 'object' && float.amplitude != null ? float.amplitude : 6) : 0;
+    const floatPeriod = typeof float === 'object' && float.period != null ? float.period : 12000;
     const { atoms, bonds, runner } = patterns[name];
 
     // path of the running atom
@@ -55,6 +92,7 @@ export default function AtomPattern({ name }: { name: PatternName }) {
 
     const runnerRef = useRef<SVGGElement>(null);
     const glowRef = useRef<SVGCircleElement>(null);
+    const floatRef = useRef<SVGGElement>(null);
     const lineRefs = useRef<(SVGLineElement | null)[]>([]);
     const haloRefs = useRef<(SVGCircleElement | null)[]>([]);
 
@@ -66,6 +104,13 @@ export default function AtomPattern({ name }: { name: PatternName }) {
 
         const tick = (now: number) => {
             const el = now - t0;
+
+            // floating in the air (slow up/down with a little sideways drift)
+            if (floatAmp) {
+                const fy = floatAmp * Math.sin((now / floatPeriod) * 2 * Math.PI);
+                const fx = floatAmp * 0.35 * Math.sin((now / (floatPeriod * 1.37)) * 2 * Math.PI + 1);
+                floatRef.current?.setAttribute('transform', `translate(${fx.toFixed(2)} ${fy.toFixed(2)})`);
+            }
 
             // 1) stems draw one by one
             build.timed.forEach((e, i) => {
@@ -100,38 +145,40 @@ export default function AtomPattern({ name }: { name: PatternName }) {
         };
         raf = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(raf);
-    }, [route, build, atoms]);
+    }, [route, build, atoms, floatAmp, floatPeriod]);
 
     return (
         <svg viewBox="-5 -5 275 160" width="100%" style={{ display: 'block', height: 'auto', overflow: 'visible' }} aria-hidden="true">
-            {/* stems – start with zero length and grow one by one */}
-            <g stroke={BOND} strokeWidth="1.5" strokeLinecap="round">
-                {build.timed.map((e, i) => (
-                    <line
-                        key={i}
-                        ref={(el) => { lineRefs.current[i] = el; }}
-                        x1={atoms[e.from].x} y1={atoms[e.from].y}
-                        x2={atoms[e.from].x} y2={atoms[e.from].y}
-                    />
-                ))}
-            </g>
-
-            {atoms.map((a, i) => (
-                <g key={i} transform={`translate(${a.x} ${a.y})`}>
-                    {a.halo && (
-                        <circle
-                            ref={(el) => { haloRefs.current[i] = el; }}
-                            r={a.r + 5} fill="#fff8e8" fillOpacity=".6" stroke="#e6cf99" strokeWidth="1"
+            <g ref={floatRef}>
+                {/* stems – start with zero length and grow one by one */}
+                <g stroke={col.bond} strokeWidth="1.5" strokeLinecap="round">
+                    {build.timed.map((e, i) => (
+                        <line
+                            key={i}
+                            ref={(el) => { lineRefs.current[i] = el; }}
+                            x1={atoms[e.from].x} y1={atoms[e.from].y}
+                            x2={atoms[e.from].x} y2={atoms[e.from].y}
                         />
-                    )}
-                    <circle r={a.r} fill={a.c === 'g' ? GOLD : GREEN} />
+                    ))}
                 </g>
-            ))}
 
-            {/* the small gold atom that keeps running along the bonds */}
-            <g ref={runnerRef} opacity="0" transform={`translate(${route.first.x} ${route.first.y})`}>
-                <circle ref={glowRef} r="6.5" fill={GOLD} opacity=".18" />
-                <circle r="2.8" fill={GOLD} />
+                {atoms.map((a, i) => (
+                    <g key={i} transform={`translate(${a.x} ${a.y})`}>
+                        {a.halo && (
+                            <circle
+                                ref={(el) => { haloRefs.current[i] = el; }}
+                                r={a.r + 5} fill={col.ringFill} stroke={col.ring} strokeWidth="1"
+                            />
+                        )}
+                        <circle r={a.r} fill={a.c === 'g' ? col.accent : col.atom} />
+                    </g>
+                ))}
+
+                {/* the small gold atom that keeps running along the bonds */}
+                <g ref={runnerRef} opacity="0" transform={`translate(${route.first.x} ${route.first.y})`}>
+                    <circle ref={glowRef} r="6.5" fill={runnerColor} opacity=".18" />
+                    <circle r="2.8" fill={runnerColor} />
+                </g>
             </g>
         </svg>
     );
