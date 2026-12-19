@@ -21,7 +21,7 @@ type HeroProps = {
   dataUrl?: string;
 };
 
-export default function Hero({ dataUrl = "/data/about-us.json" }: HeroProps) {
+export default function Hero({ dataUrl = "/data/about-us/about-us.json" }: HeroProps) {
   const [hero, setHero] = useState<HeroData | null>(null);
 
   useEffect(() => {
