@@ -62,7 +62,17 @@ export default function Header() {
           </Link>
         ))}
         <details className="products-menu">
-          <summary className={`navigation-link has-chevron${pathname.startsWith("/products") ? " is-active" : ""}`}>Products</summary>
+          <summary className={`navigation-link has-chevron${pathname.startsWith("/products") ? " is-active" : ""}`}>
+            Products
+            <Image
+              alt=""
+              aria-hidden="true"
+              className="products-chevron"
+              height={5}
+              src="/svg/down-arrow.svg"
+              width={9}
+            />
+          </summary>
           <div className="products-dropdown">
             {products.map((item) => (
               <Link
@@ -144,7 +154,17 @@ export default function Header() {
             </Link>
           ))}
           <details className="mobile-products-menu">
-            <summary className={`mobile-navigation-link has-chevron${pathname.startsWith("/products") ? " is-active" : ""}`}>Products</summary>
+            <summary className={`mobile-navigation-link has-chevron${pathname.startsWith("/products") ? " is-active" : ""}`}>
+              Products
+              <Image
+                alt=""
+                aria-hidden="true"
+                className="mobile-products-chevron"
+                height={5}
+                src="/svg/down-arrow.svg"
+                width={9}
+              />
+            </summary>
             <div className="mobile-products-dropdown">
               {products.map((item) => (
                 <Link

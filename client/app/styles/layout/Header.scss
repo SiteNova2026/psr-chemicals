@@ -64,14 +64,9 @@
         background: var(--green);
     }
 
-    .navigation-link.has-chevron::after {
-        content: "";
-        width: 7px;
-        height: 7px;
-        margin: 0 0 4px 9px;
-        border-right: 1.5px solid currentColor;
-        border-bottom: 1.5px solid currentColor;
-        transform: rotate(45deg);
+    .navigation-link.has-chevron .products-chevron {
+        margin-left: 9px;
+        transition: transform 180ms ease;
     }
 
     .products-menu {
@@ -88,9 +83,8 @@
         display: none;
     }
 
-    .products-menu[open] .navigation-link.has-chevron::after {
-        margin-bottom: 0;
-        transform: rotate(225deg);
+    .products-menu[open] .navigation-link.has-chevron .products-chevron {
+        transform: rotate(180deg);
     }
 
     .products-dropdown {
@@ -268,14 +262,9 @@
             color: var(--black);
         }
 
-        .mobile-navigation-link.has-chevron::after {
-            content: "";
-            width: 9px;
-            height: 9px;
+        .mobile-navigation-link.has-chevron .mobile-products-chevron {
             margin-left: auto;
-            border-right: 2px solid var(--black);
-            border-bottom: 2px solid var(--black);
-            transform: rotate(45deg);
+            transition: transform 180ms ease;
         }
 
         .mobile-products-menu {
@@ -291,9 +280,8 @@
             display: none;
         }
 
-        .mobile-products-menu[open] summary.has-chevron::after {
-            margin-bottom: 4px;
-            transform: rotate(225deg);
+        .mobile-products-menu[open] summary.has-chevron .mobile-products-chevron {
+            transform: rotate(180deg);
         }
 
         .mobile-products-dropdown {

@@ -1,12 +1,12 @@
-.about-hero {
+.hero {
   background: var(--primary);
 
-  .about-hero-inner {
+  .hero-inner {
     min-height: 320px;
     padding: 48px 0 52px;
   }
 
-  .about-hero-breadcrumb {
+  .hero-breadcrumb {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -29,7 +29,7 @@
     }
   }
 
-  .about-hero-layout {
+  .hero-layout {
     display: grid;
     grid-template-columns: minmax(0, 760px) 260px;
     align-items: center;
@@ -37,11 +37,11 @@
     gap: 48px;
   }
 
-  .about-hero-copy {
+  .hero-copy {
     min-width: 0;
   }
 
-  .about-hero-eyebrow {
+  .hero-eyebrow {
     margin: 0 0 14px;
     color: var(--green);
     font-family: var(--font-family-sub-heading);
@@ -61,7 +61,7 @@
     letter-spacing: 0;
   }
 
-  .about-hero-description {
+  .hero-description {
     max-width: 760px;
     margin: 24px 0 0;
     color: var(--primary-light);
@@ -69,38 +69,72 @@
     line-height: 1.55;
   }
 
+  .hero-visual {
+    position: relative;
+    width: 260px;
+    height: 176px;
+  }
+
+
+  .hero-visual-card {
+    position: absolute;
+    right: 5px;
+    bottom: 0;
+    z-index: 3;
+    width: 200px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 7px;
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: 0 12px 20px rgb(24 29 27 / 10%);
+    font-family: var(--font-family-text);
+    font-size: var(--font-xs);
+  }
+
 
   @media (max-width: 980px) {
-    .about-hero-inner {
+    .hero-inner {
       padding: 40px 20px 44px;
     }
 
-    .about-hero-layout {
+    .hero-layout {
       grid-template-columns: minmax(0, 1fr) 220px;
+    }
+
+    .hero-visual {
+      width: 220px;
     }
 
   }
 
   @media (max-width: 620px) {
-    .about-hero-inner {
+    .hero-inner {
       min-height: 300px;
       padding: 32px 16px 36px;
     }
 
-    .about-hero-breadcrumb {
+    .hero-breadcrumb {
       margin-bottom: 24px;
     }
 
-    .about-hero-layout {
+    .hero-layout {
       grid-template-columns: 1fr;
       gap: 16px;
+    }
+
+    .hero-visual {
+      display: none;
     }
 
     h1 {
       font-size: var(--font-mobile-heading);
     }
 
-    .about-hero-description {
+    .hero-description {
       margin-top: 18px;
     }
 
