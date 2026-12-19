@@ -5,15 +5,8 @@ export type Atom = { x: number; y: number; r: number; c: 'd' | 'g'; halo?: boole
 export type Pattern = { atoms: Atom[]; bonds: [number, number][]; runner: number[] };
 export type PatternName = 'benzene' | 'naphthalene' | 'chain' | 'branch';
 
-const hex = (cx: number, cy: number, R: number) =>
-    [0, 1, 2, 3, 4, 5].map((k) => {
-        const a = ((30 + 60 * k) * Math.PI) / 180;
-        return { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) };
-    });
-
-const R = 34;
-const A = hex(88, 75, R);
-const B = hex(88 + R * Math.sqrt(3), 75, R);
+// map screenshot coordinates into the 265 x 150 box
+const P = (x: number, y: number) => ({ x: +((x - 1539) * 0.905).toFixed(1), y: +((y - 154) * 0.905 + 6).toFixed(1) });
 
 export const patterns: Record<PatternName, Pattern> = {
     // single ring with side groups (Contact Us)
@@ -28,16 +21,26 @@ export const patterns: Record<PatternName, Pattern> = {
         runner: [0, 1, 3, 5, 4, 2],
     },
 
-    // two fused rings
+    // two fused rings (About Us)
     naphthalene: {
         atoms: [
-            { ...A[0], r: 4.5, c: 'd' }, { ...A[1], r: 5.5, c: 'g' }, { ...A[2], r: 4.5, c: 'd' },
-            { ...A[3], r: 4.5, c: 'd' }, { ...A[4], r: 4.5, c: 'd' }, { ...A[5], r: 4.5, c: 'd' },
-            { ...B[0], r: 4.5, c: 'd' }, { ...B[1], r: 4.5, c: 'd' }, { ...B[4], r: 5.5, c: 'g', halo: true }, { ...B[5], r: 4.5, c: 'd' },
-            { x: 30, y: 40, r: 4, c: 'g' }, { x: 228, y: 118, r: 4.5, c: 'd' }, { x: 218, y: 28, r: 4.5, c: 'g' }, { x: 28, y: 120, r: 3.5, c: 'd' },
+            { ...P(1637, 154), r: 5.5, c: 'g', halo: true },  // 0  ring 1 top
+            { ...P(1590, 181), r: 4.5, c: 'd' },              // 1
+            { ...P(1590, 237), r: 4.5, c: 'd' },              // 2
+            { ...P(1637, 265), r: 5.5, c: 'g' },              // 3  ring 1 bottom
+            { ...P(1684, 237), r: 4.5, c: 'd' },              // 4  shared
+            { ...P(1684, 181), r: 4.5, c: 'd' },              // 5  shared
+            { ...P(1732, 154), r: 5.5, c: 'g', halo: true },  // 6  ring 2 top
+            { ...P(1779, 181), r: 4.5, c: 'd' },              // 7
+            { ...P(1779, 237), r: 4.5, c: 'd' },              // 8
+            { ...P(1732, 264), r: 4.5, c: 'd' },              // 9  ring 2 bottom
+            { ...P(1539, 262), r: 3.5, c: 'd' },              // 10 left branch
+            { ...P(1832, 163), r: 4, c: 'g' },              // 11 upper-right branch
+            { ...P(1827, 273), r: 4, c: 'g' },              // 12 lower-right branch
+            { ...P(1732, 306), r: 3.5, c: 'd' },              // 13 bottom branch
         ],
-        bonds: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [6, 7], [7, 0], [5, 8], [8, 9], [9, 6], [3, 10], [6, 11], [9, 12], [2, 13]],
-        runner: [3, 4, 5, 8, 9, 6, 7, 0, 1, 2],
+        bonds: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [5, 6], [6, 7], [7, 8], [8, 9], [9, 4], [2, 10], [7, 11], [8, 12], [9, 13]],
+        runner: [1, 0, 5, 6, 7, 8, 9, 4, 3, 2],   // small gold atom runs around the outside of both rings
     },
 
     // zig-zag chain with branches
