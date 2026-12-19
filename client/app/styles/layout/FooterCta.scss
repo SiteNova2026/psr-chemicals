@@ -10,9 +10,7 @@
         justify-content: space-between;
         gap: 32px;
         overflow: hidden;
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 64px 48px 72px;
+        padding: 64px 0 72px;
     }
 
     .footer-cta-copy {
@@ -23,7 +21,7 @@
             margin: 0;
             color: var(--white);
             font-family: var(--font-family-heading);
-            font-size: var(--font-cta-title);
+            font-size: var(--font-heading);
             line-height: 1.08;
             letter-spacing: 0;
         }
@@ -32,7 +30,7 @@
             margin: 14px 0 0;
             color: var(--footer-cta);
             font-family: var(--font-family-text);
-            font-size: var(--font17);
+            font-size: var(--font-sm);
             line-height: 1.55;
         }
     }
@@ -55,7 +53,7 @@
             padding: 0 18px;
             border-radius: 8px;
             font-family: var(--font-family-text);
-            font-size: var(--font-cta-small);
+            font-size: var(--font-md);
             font-weight: 700;
             text-decoration: none;
 
@@ -100,7 +98,7 @@
         }
 
         .footer-cta-copy h2 {
-            font-size: var(--font-mobile-footer);
+            font-size: var(--font-mobile-heading);
         }
 
         .footer-cta-actions {

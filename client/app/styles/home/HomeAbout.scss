@@ -2,9 +2,7 @@
     background: var(--white);
 
     .home-about-inner {
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 64px 48px;
+        padding: 64px 0;
         display: grid;
         grid-template-columns: minmax(340px, 0.82fr) minmax(480px, 1.18fr);
         align-items: center;
@@ -31,7 +29,7 @@
         margin: 0 0 14px;
         color: var(--primary-light);
         font-family: var(--font-family-sub-heading);
-        font-size: var(--font-label);
+        font-size: var(--font-xs);
         font-weight: 700;
         letter-spacing: 0;
         text-transform: uppercase;
@@ -42,7 +40,7 @@
         margin: 0;
         color: var(--black);
         font-family: var(--font-family-heading);
-        font-size: var(--font-section-title-sm);
+        font-size: var(--font-heading);
         line-height: 1.05;
         letter-spacing: 0;
     }
@@ -53,7 +51,7 @@
         padding-bottom: 28px;
         color: var(--primary-light);
         font-family: var(--font-family-text);
-        font-size: var(--font17);
+        font-size: var(--font-sm);
         line-height: 1.72;
     }
 
@@ -76,13 +74,13 @@
     .home-about-facts span {
         color: var(--primary-light);
         font-family: var(--font-family-sub-heading);
-        font-size: var(--font-caption);
+        font-size: var(--font-xs);
     }
 
     .home-about-facts strong {
         color: var(--black);
         font-family: var(--font-family-text);
-        font-size: var(--font-body-lg);
+        font-size: var(--font-md);
         line-height: 1.35;
     }
 
@@ -92,7 +90,7 @@
         gap: 8px;
         color: var(--green);
         font-family: var(--font-family-text);
-        font-size: var(--font17);
+        font-size: var(--font-sm);
         font-weight: 700;
         text-decoration: none;
         margin-top: 28px;
@@ -127,7 +125,7 @@
         }
 
         .home-about-copy h2 {
-            font-size: var(--font-mobile-title);
+            font-size: var(--font-mobile-heading);
         }
 
         .home-about-facts {

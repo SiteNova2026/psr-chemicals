@@ -1,26 +1,20 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import AboutHero from "../components/about-us/AboutHero";
+import AboutOverview from "../components/about-us/AboutOverview";
+import AboutBusinessFocus from "../components/about-us/AboutBusinessFocus";
+import AboutOperations from "../components/about-us/AboutOperations";
 import Footer from "../layout/Footer";
 import Header from "../layout/Header";
 
-type PageData = { title: string };
-
 export default function AboutUs() {
-  const [page, setPage] = useState<PageData | null>(null);
-
-  useEffect(() => {
-    fetch("/data/about-us.json")
-      .then((response) => response.json())
-      .then((data: PageData) => setPage(data));
-  }, []);
-
-  if (!page) return null;
-
   return (
     <>
       <Header />
-      <main>{page.title}</main>
+      <main>
+        <AboutHero />
+        <AboutOverview />
+        <AboutBusinessFocus />
+        <AboutOperations />
+      </main>
       <Footer />
     </>
   );

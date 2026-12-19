@@ -51,7 +51,7 @@ export default function HomeDivisions() {
 
   return (
     <section className="home-divisions" id="business-divisions">
-      <div className="home-divisions-inner">
+      <div className="home-divisions-inner max-w-screen">
         <div className="home-divisions-heading">
           <p>{divisions.eyebrow}</p>
           <h2>{divisions.title}</h2>

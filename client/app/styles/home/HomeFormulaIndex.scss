@@ -3,16 +3,14 @@
   background: var(--white);
 
   .home-formula-index-inner {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 22px 48px 30px;
+    padding: 22px 0 30px;
   }
 
   .home-formula-index-eyebrow {
     margin: 0 0 14px;
     color: var(--primary-light);
     font-family: var(--font-family-sub-heading);
-    font-size: var(--font-caption);
+    font-size: var(--font-xs);
     font-weight: 700;
     letter-spacing: 0;
     text-transform: uppercase;
@@ -54,7 +52,7 @@
   .home-formula-index-formula {
     color: var(--green);
     font-family: var(--font-family-sub-heading);
-    font-size: var(--font-tiny);
+    font-size: var(--font-xs);
     font-weight: 800;
   }
 
@@ -62,7 +60,7 @@
     min-width: 0;
     overflow: hidden;
     color: var(--black);
-    font-size: var(--font-small);
+    font-size: var(--font-xs);
     line-height: 1.25;
     text-overflow: ellipsis;
     white-space: nowrap;

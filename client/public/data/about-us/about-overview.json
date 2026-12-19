@@ -1,0 +1,17 @@
+{
+  "eyebrow": "01. Company Overview",
+  "title": "A Complete Chemical Supply Partner Based in Chennai.",
+  "description": "PSR Chemicals provides industrial bulk chemicals and process treatment chemicals to support diverse business and operational requirements. Operating as an industrial bulk chemical supplier and water treatment chemical supplier, PSR Chemicals aligns product availability and customer enquiry handling with practical operational demands.",
+  "facts": [
+    {
+      "label": "Established",
+      "value": "2022"
+    },
+    {
+      "label": "Location",
+      "value": "North Korattur, Chennai"
+    }
+  ],
+  "image": "/images/chemical.jpg",
+  "imageAlt": "PSR Chemicals warehouse and industrial supply facility"
+}

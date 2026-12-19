@@ -3,8 +3,6 @@
     color: var(--white);
 
   .footer-divider {
-        max-width: 1820px;
-        margin: 0;
         border: 0;
         border-top: 0.8px solid #184B42;
     }
@@ -14,15 +12,9 @@
         max-width: none;
     }
 
-    .footer-divider-bottom {
-        width: calc(100% - 96px);
-        margin: 0 auto;
-    }
-
     .footer-main {
-        max-width: 1820px;
         margin: 0 auto;
-        padding: 88px 48px 64px;
+        padding: 88px 0 64px;
         display: grid;
         grid-template-columns: 1.25fr 0.72fr 1.12fr 0.82fr;
         gap: 48px;
@@ -48,7 +40,7 @@
         margin: 42px 0 0;
         color: var(--primary-dark);
         font-family: var(--font-family-text);
-        font-size: var(--font17);
+        font-size: var(--font-sm);
         line-height: 1.7;
     }
 
@@ -56,7 +48,7 @@
         margin: 28px 0 0;
         color: var(--secondary);
         font-family: var(--font-family-text);
-        font-size: var(--font17);
+        font-size: var(--font-sm);
         font-weight: 600;
     }
 
@@ -70,7 +62,7 @@
         margin: 0 0 24px;
         color: var(--white);
         font-family: var(--font-family-heading);
-        font-size: var(--font-footer-title);
+        font-size: var(--font-lg);
         line-height: 1.2;
     }
 
@@ -78,7 +70,7 @@
     .footer-column p {
         color: var(--primary-dark);
         font-family: var(--font-family-text);
-        font-size: var(--font17);
+        font-size: var(--font-sm);
         line-height: 1.55;
         text-decoration: none;
     }
@@ -107,7 +99,7 @@
 
     .footer-address address {
         font-family: var(--font-family-text);
-        font-size: var(--font17);
+        font-size: var(--font-sm);
         font-style: normal;
         line-height: 1.55;
     }
@@ -164,12 +156,10 @@
     }
 
     .footer-bottom {
-        max-width: 1820px;
-        margin: 0 auto;
-        padding: 18px 48px 30px;
+        padding: 18px 0 30px;
         color: var(--primary-dark);
         font-family: var(--font-family-text);
-        font-size: var(--font17);
+        font-size: var(--font-sm);
         display: flex;
         justify-content: space-between;
     }
@@ -200,7 +190,7 @@
             }
 
             .footer-cta-copy h2 {
-                font-size: var(--font-mobile-footer);
+                font-size: var(--font-mobile-heading);
             }
 
             .footer-cta-actions {

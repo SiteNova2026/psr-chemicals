@@ -1,6 +1,4 @@
 .home-hero {
-    max-width: 1440px;
-    margin: 0 auto;
     padding: 64px 48px;
     background: var(--primary);
 
@@ -19,7 +17,7 @@
         margin: 0 0 22px;
         color: var(--primary-light);
         font-family: var(--font-family-sub-heading);
-        font-size: var(--font-hero-eyebrow);
+        font-size: var(--font-xs);
         font-weight: 700;
         letter-spacing: 0;
         text-transform: uppercase;
@@ -30,7 +28,7 @@
         margin: 0;
         color: var(--black);
         font-family: var(--font-family-heading);
-        font-size: var(--title);
+        font-size: var(--font-heading);
         line-height: 0.98;
         letter-spacing: 0;
         font-weight: 700;
@@ -41,7 +39,7 @@
         margin: 32px 0 0;
         color: var(--primary-light);
         font-family: var(--font-family-text);
-        font-size: var(--font17);
+        font-size: var(--font-sm);
         line-height: 1.7;
     }
 
@@ -61,7 +59,7 @@
         gap: 10px;
         border-radius: 8px;
         font-family: var(--font-family-text);
-        font-size: var(--font17);
+        font-size: var(--font-sm);
         font-weight: 700;
         text-decoration: none;
     }
@@ -92,7 +90,7 @@
         border-top: 1px solid var(--border-color);
         color: var(--primary-light);
         font-family: var(--font-family-text);
-        font-size: var(--font-body);
+        font-size: var(--font-sm);
     }
 
     .hero-facts strong {
@@ -159,7 +157,7 @@
         overflow: hidden;
         color: var(--primary-light);
         font-family: var(--font-family-sub-heading);
-        font-size: var(--font-small);
+        font-size: var(--font-xs);
         white-space: nowrap;
         margin-bottom: 14px;
     }
@@ -173,7 +171,7 @@
         background: #f2f5f4;
         color: var(--primary-light);
         font-family: var(--font-family-sub-heading);
-        font-size: var(--font-small);
+        font-size: var(--font-xs);
         font-weight: 500;
         cursor: pointer;
     }
@@ -220,13 +218,13 @@
     .hero-product-copy span {
         color: var(--primary-light);
         font-family: var(--font-family-text);
-        font-size: var(--font-body-small);
+        font-size: var(--font-sm);
     }
 
     .hero-product-copy strong {
         color: var(--black);
         font-family: var(--font-family-heading);
-        font-size: var(--font-hero-card-title);
+        font-size: var(--font-lg);
     }
 
     .hero-product-actions {
@@ -241,7 +239,7 @@
         gap: 6px;
         color: var(--green);
         font-family: var(--font-family-text);
-        font-size: var(--font-body);
+        font-size: var(--font-sm);
         font-weight: 700;
         text-decoration: none;
         white-space: nowrap;
@@ -289,7 +287,7 @@
         align-items: center;
         color: var(--primary-light);
         font-family: var(--font-family-sub-heading);
-        font-size: var(--font-small);
+        font-size: var(--font-xs);
     }
 
     .hero-category-meta i {
@@ -314,7 +312,7 @@
         justify-content: center;
         color: var(--primary-light);
         font-family: var(--font-family-text);
-        font-size: var(--font17);
+        font-size: var(--font-sm);
         font-style: normal;
     }
 
@@ -332,7 +330,7 @@
         display: block;
         margin-top: 8px;
         font-family: var(--font-family-heading);
-        font-size: var(--font-hero-control);
+        font-size: var(--font-md);
     }
 
     .hero-category:hover {

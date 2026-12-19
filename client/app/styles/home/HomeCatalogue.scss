@@ -2,9 +2,7 @@
     background: var(--white);
 
     .home-catalogue-inner {
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 64px 48px 72px;
+        padding: 64px 0 72px;
     }
 
     .home-catalogue-header {
@@ -18,7 +16,7 @@
             margin: 0 0 16px;
             color: var(--primary-light);
             font-family: var(--font-family-sub-heading);
-            font-size: var(--font-label);
+            font-size: var(--font-xs);
             font-weight: 700;
             letter-spacing: 0;
             text-transform: uppercase;
@@ -28,7 +26,7 @@
             margin: 0;
             color: var(--black);
             font-family: var(--font-family-heading);
-            font-size: var(--font-section-title);
+            font-size: var(--font-heading);
             line-height: 1.05;
         }
 
@@ -36,7 +34,7 @@
             display: block;
             margin-top: 12px;
             color: var(--primary-light);
-            font-size: var(--font-button);
+            font-size: var(--font-md);
         }
     }
 
@@ -87,7 +85,7 @@
             margin-bottom: 10px;
             color: var(--primary-light);
             font-family: var(--font-family-sub-heading);
-            font-size: var(--font-small);
+            font-size: var(--font-xs);
         }
 
         &.is-active span {
@@ -97,7 +95,7 @@
         strong {
             display: block;
             font-family: var(--font-family-heading);
-            font-size: var(--font-card-heading);
+            font-size: var(--font-lg);
         }
 
         small {
@@ -105,7 +103,7 @@
             display: block;
             margin-top: 10px;
             color: var(--primary-light);
-            font-size: var(--font-body-alt);
+            font-size: var(--font-sm);
             line-height: 1.55;
         }
 
@@ -158,14 +156,14 @@
             margin: 0 0 10px;
             color: var(--primary-light);
             font-family: var(--font-family-sub-heading);
-            font-size: var(--font-small);
+            font-size: var(--font-xs);
         }
 
         h3 {
             margin: 0;
             color: var(--black);
             font-family: var(--font-family-heading);
-            font-size: var(--font-catalogue-title);
+            font-size: var(--font-xl);
             line-height: 1.15;
         }
 
@@ -174,7 +172,7 @@
             display: block;
             margin-top: 12px;
             color: var(--primary-light);
-            font-size: var(--font-body);
+            font-size: var(--font-sm);
             line-height: 1.55;
         }
     }
@@ -219,7 +217,7 @@
         padding-left: 10px;
         color: var(--secondary);
         font-family: var(--font-family-sub-heading);
-        font-size: var(--font-tiny);
+        font-size: var(--font-xs);
 
         &::before {
             content: "";
@@ -237,7 +235,7 @@
     .home-catalogue-product strong {
         min-width: 0;
         overflow: hidden;
-        font-size: var(--font-body-small);
+        font-size: var(--font-sm);
         text-overflow: ellipsis;
         white-space: nowrap;
     }
@@ -245,19 +243,19 @@
     .home-catalogue-product small {
         color: var(--green);
         font-family: var(--font-family-sub-heading);
-        font-size: var(--font-tiny);
+        font-size: var(--font-xs);
         margin-left: 8px;
     }
 
     .home-catalogue-product-form {
         color:var(--primary-light);
-        font-size: var(--font-caption);
+        font-size: var(--font-xs);
         text-align: right;
     }
 
     .home-catalogue-product b {
         color: var(--green);
-        font-size: var(--font-caption);
+        font-size: var(--font-xs);
         text-align: right;
     }
 

@@ -82,7 +82,7 @@ export default function HomeHero() {
 
   return (
     <section className="home-hero" id="home">
-      <div className="home-hero-inner">
+      <div className="home-hero-inner max-w-screen">
         <div className="hero-copy">
           <p className="hero-eyebrow">{hero.eyebrow}</p>
           <h1>{hero.title}</h1>
@@ -160,7 +160,7 @@ export default function HomeHero() {
         </div>
       </div>
 
-      <div className="hero-categories">
+      <div className="hero-categories max-w-screen">
         {hero.categories.map((category) => (
           <Link className="hero-category" href={category.href} key={category.number}>
             <span className="hero-category-meta">

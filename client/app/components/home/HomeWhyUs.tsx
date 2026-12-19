@@ -44,7 +44,7 @@ export default function HomeWhyUs() {
 
   return (
     <section className="home-why-us" id="why-psr-chemicals">
-      <div className="home-why-us-inner">
+      <div className="home-why-us-inner max-w-screen">
         <header className="home-why-us-header">
           <div>
             <p>{whyUs.eyebrow}</p>
@@ -57,7 +57,6 @@ export default function HomeWhyUs() {
           {whyUs.items.map((item) => (
             <article className="home-why-us-card" key={item.number}>
               <span className="home-why-us-number">{item.number}</span>
-              <span className="home-why-us-dot" aria-hidden="true" />
               <h3>{item.title}</h3>
               <p>{item.description}</p>
             </article>

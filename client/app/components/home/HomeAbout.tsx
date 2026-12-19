@@ -43,7 +43,7 @@ export default function HomeAbout() {
   if (!about) return null;
   return (
     <section className="home-about" id="about">
-      <div className="home-about-inner">
+      <div className="home-about-inner max-w-screen">
         <div className="home-about-image">
           <Image
             alt={about.imageAlt}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "number": "03. Industrial Chemicals",
+      "title": "Bulk Acids, Alkalis & Supporting Raw Materials",
+      "description": "Our industrial supply range includes Hydrochloric Acid, Nitric Acid, Phosphoric Acid, Sulphuric Acid, Citric Acid, Technical Grade Urea, Caustic Soda Flakes, Caustic Soda Lye, Hydrated Lime Powder, Soda Ash, Defoamer, Dolomite Powder, and Hydrogen Peroxide.",
+      "image": "/images/chemical.jpg",
+      "imageAlt": "Industrial chemical containers and laboratory supplies",
+      "linkLabel": "Browse Full Product Catalogue",
+      "linkHref": "/products",
+      "layout": "image-left"
+    },
+    {
+      "number": "04. Water Treatment Chemicals",
+      "title": "Clarification, Dechlorination & RO Conditioning",
+      "description": "We supply key water treatment chemicals including Sodium Metabisulphite, Ferric Chloride, Poly Aluminium Chloride, Non-Ferric Alum Powder, and RO Antiscalant, alongside pH correction reagents used in industrial water management.",
+      "image": "/images/division-02.jpg",
+      "imageAlt": "Industrial water treatment reverse osmosis system",
+      "linkLabel": "Explore Water Treatment Solutions",
+      "linkHref": "/water-treatment",
+      "layout": "content-left"
+    }
+  ]
+}

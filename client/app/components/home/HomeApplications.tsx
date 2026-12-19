@@ -58,7 +58,7 @@ export default function HomeApplications() {
 
   return (
     <section className="home-applications" id="industrial-applications">
-      <div className="home-applications-inner">
+      <div className="home-applications-inner max-w-screen">
         <header className="home-applications-header">
           <div>
             <p>{applications.eyebrow}</p>

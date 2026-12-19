@@ -4,9 +4,9 @@ import "../styles/layout/Footer.scss";
 
 export default function Footer() {
   return (
-    <footer className="site-footer" id="contact">
-      <hr className="footer-divider footer-divider-top" />
-      <div className="footer-main">
+    <footer className="site-footer " id="contact">
+      <hr className="footer-divider footer-divider-top max-w-screen" />
+      <div className="footer-main max-w-screen">
         <div className="footer-brand-column">
           <Link aria-label="PSR Chemicals home" className="footer-brand" href="/">
             <Image
@@ -67,8 +67,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <hr className="footer-divider footer-divider-bottom" />
-      <div className="footer-bottom">
+      <hr className="footer-divider footer-divider-bottom max-w-screen" />
+      <div className="footer-bottom max-w-screen">
         <span>© 2022–2026 PSR Chemicals. All rights reserved.</span>
         <span>North Korattur, Chennai – 600076</span>
       </div>

@@ -2,9 +2,7 @@
   background: var(--white);
 
   .home-applications-inner {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 64px 48px 72px;
+    padding: 64px 0 72px;
   }
 
   .home-applications-header {
@@ -18,7 +16,7 @@
       margin: 0 0 12px;
       color: var(--green);
       font-family: var(--font-family-sub-heading);
-      font-size: var(--font-caption);
+      font-size: var(--font-xs);
       font-weight: 700;
       letter-spacing: 0;
       text-transform: uppercase;
@@ -28,7 +26,7 @@
       margin: 0;
       color: var(--black);
       font-family: var(--font-family-heading);
-      font-size: var(--font-section-title);
+      font-size: var(--font-heading);
       line-height: 1.05;
     }
 
@@ -36,7 +34,7 @@
       display: block;
       margin-top: 10px;
       color: var(--primary-light);
-      font-size: var(--font-body-lg);
+      font-size: var(--font-md);
     }
   }
 
@@ -46,7 +44,7 @@
     align-items: center;
     gap: 8px;
     color: var(--green);
-    font-size: var(--font-body);
+    font-size: var(--font-sm);
     font-weight: 800;
     text-decoration: none;
 
@@ -101,7 +99,7 @@
       grid-row: 1;
       color: var(--primary-light);
       font-family: var(--font-family-sub-heading);
-      font-size: var(--font-micro);
+      font-size: var(--font-xs);
       font-weight: 700;
     }
 
@@ -113,7 +111,7 @@
       grid-column: 1;
       grid-row: 2;
       font-family: var(--font-family-heading);
-      font-size: var(--font-card-copy);
+      font-size: var(--font-md);
     }
 
     img {
@@ -154,14 +152,14 @@
       margin: 0;
       color: var(--black);
       font-family: var(--font-family-heading);
-      font-size: var(--font-feature);
+      font-size: var(--font-lg);
       line-height: 1.2;
     }
 
     > p {
       margin: 10px 0 16px;
       color: var(--primary-light);
-      font-size: var(--font-body-small);
+      font-size: var(--font-sm);
       line-height: 1.65;
     }
   }
@@ -174,7 +172,7 @@
       margin: 0 0 10px;
       padding: 0;
       font-family: var(--font-family-heading);
-      font-size: var(--font-subheading-sm);
+      font-size: var(--font-sm);
       line-height: 1.2;
       font-weight: 700;
     }
@@ -196,7 +194,7 @@
       strong {
         min-width: 0;
         overflow: hidden;
-        font-size: var(--font-body);
+        font-size: var(--font-sm);
         text-overflow: ellipsis;
         white-space: nowrap;
       }
@@ -205,7 +203,7 @@
         flex: 0 0 auto;
         color: var(--green);
         font-family: var(--font-family-sub-heading);
-        font-size: var(--font-caption);
+        font-size: var(--font-xs);
       }
     }
   }
@@ -215,7 +213,7 @@
     min-height: 40px;
     margin-top: 12px;
     padding: 0 14px;
-    font-size: var(--font-kicker);
+    font-size: var(--font-xs);
 
     img {
       filter: brightness(0) invert(1);

@@ -45,7 +45,7 @@ export default function HomeFeatured() {
 
   return (
     <section className="home-featured" id="featured-chemicals">
-      <div className="home-featured-inner">
+      <div className="home-featured-inner max-w-screen">
         <header className="home-featured-header">
           <div>
             <p>{featured.eyebrow}</p>

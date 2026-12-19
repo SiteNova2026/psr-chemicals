@@ -42,7 +42,7 @@ export default function HomeFormulaIndex() {
 
   return (
     <section className="home-formula-index" aria-label={index.eyebrow}>
-      <div className="home-formula-index-inner">
+      <div className="home-formula-index-inner max-w-screen">
         <p className="home-formula-index-eyebrow">{index.eyebrow}</p>
         <div className="home-formula-index-list">
           {index.items.map((item) => (

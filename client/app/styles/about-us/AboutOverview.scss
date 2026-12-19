@@ -1,0 +1,118 @@
+.about-overview {
+  background: var(--white);
+
+  .about-overview-inner {
+    min-height: 480px;
+    margin: 0 auto;
+    padding: 64px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 510px;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .about-overview-copy {
+    min-width: 0;
+  }
+
+  .about-overview-eyebrow {
+    margin: 0 0 18px;
+    color: var(--primary-light);
+    font-family: var(--font-family-sub-heading);
+    font-size: var(--font-xs);
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  h2 {
+    max-width: 620px;
+    margin: 0;
+    color: var(--black);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-heading);
+    line-height: 1.08;
+    letter-spacing: 0;
+  }
+
+  .about-overview-description {
+    max-width: 620px;
+    margin: 18px 0 28px;
+    color: var(--primary-light);
+    font-size: var(--font-sm);
+    line-height: 1.7;
+  }
+
+  .about-overview-facts {
+    max-width: 620px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .about-overview-fact {
+    min-height: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    padding: 14px 18px;
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+    background: var(--white);
+
+    span {
+      color: var(--primary-light);
+      font-family: var(--font-family-sub-heading);
+      font-size: var(--font-xs);
+    }
+
+    strong {
+      color: var(--black);
+      font-family: var(--font-family-heading);
+      font-size: var(--font-lg);
+      line-height: 1.25;
+    }
+  }
+
+  .about-overview-image {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #dce8e8;
+
+    img {
+      object-fit: cover;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .about-overview-inner {
+      padding: 48px 20px;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .about-overview-image {
+      height: 380px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .about-overview-inner {
+      padding: 36px 16px;
+    }
+
+    h2 {
+      font-size: var(--font-mobile-heading);
+    }
+
+    .about-overview-facts {
+      grid-template-columns: 1fr;
+    }
+
+    .about-overview-image {
+      height: 280px;
+    }
+  }
+}

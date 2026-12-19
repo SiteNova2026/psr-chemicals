@@ -5,7 +5,7 @@ import "../styles/layout/FooterCta.scss";
 export default function FooterCta() {
   return (
     <section className="footer-cta" aria-labelledby="footer-cta-title">
-      <div className="footer-cta-inner">
+      <div className="footer-cta-inner max-w-screen">
         <div className="footer-cta-copy">
           <h2 id="footer-cta-title">Looking for the Right Chemical Supply?</h2>
           <p>Share your product requirements with us. Our team can assist with your enquiry.</p>
