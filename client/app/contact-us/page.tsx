@@ -12,7 +12,7 @@ export default function ContactUs() {
   const [page, setPage] = useState<PageData | null>(null);
 
   useEffect(() => {
-    fetch("/data/contact-us.json")
+    fetch("/data/contact/contact-us.json")
       .then((response) => response.json())
       .then((data: PageData) => setPage(data));
   }, []);
@@ -22,7 +22,7 @@ export default function ContactUs() {
   return (
     <>
       <Header />
-      <Hero dataUrl="/data/contact-us.json" />
+      <Hero dataUrl="/data/contact/contact-us.json" />
       <ContactContent data={page} />
 
       <Footer />

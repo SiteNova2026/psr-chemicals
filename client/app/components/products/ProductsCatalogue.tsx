@@ -43,25 +43,31 @@ export default function ProductsCatalogue() {
     );
   }, [catalogue, searchParams]);
 
+    useEffect(() => {
+      setQuery(searchParams.get("search") ?? "");
+    }, [searchParams]);
+
   const filteredProducts = useMemo(() => {
     if (!catalogue) return [];
 
     const normalizedQuery = query.trim().toLowerCase();
+      const requestedProducts = searchParams.get("products")?.split("|").filter(Boolean) ?? [];
     const filtered = catalogue.products.filter((product) => {
       const matchesCategory = category === "All Products" || product.category === category;
+        const matchesIndustry = requestedProducts.length === 0 || requestedProducts.includes(product.name);
       const matchesQuery =
         !normalizedQuery ||
         [product.name, product.category, product.formula, product.form, product.description]
           .join(" ")
           .toLowerCase()
           .includes(normalizedQuery);
-      return matchesCategory && matchesQuery;
+        return matchesCategory && matchesIndustry && matchesQuery;
     });
 
     if (sort === "name") return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
     if (sort === "category") return [...filtered].sort((a, b) => a.category.localeCompare(b.category));
     return filtered;
-  }, [catalogue, query, category, sort]);
+  }, [catalogue, query, category, sort, searchParams]);
 
   if (!catalogue) return null;
 
@@ -94,7 +100,9 @@ export default function ProductsCatalogue() {
           </div>
 
           <div className="products-toolbar">
-            <span className="products-filter">{category === "All Products" ? "All Industrial Applications" : category}</span>
+            <span className="products-filter">
+              {searchParams.get("industry") ?? (category === "All Products" ? "All Industrial Applications" : category)}
+            </span>
             <select
               aria-label="Sort products"
               className="products-sort"

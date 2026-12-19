@@ -1,26 +1,21 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Footer from "../layouts/Footer";
 import Header from "../layouts/Header";
+import Hero from "../../app/layouts/Hero";
+import IndustriesContent, { type IndustriesPageData } from "../components/industries-we-serve/IndustriesContent";
+import industriesData from "../../public/data/industries/industries-we-serve.json";
 
-type PageData = { title: string };
+type PageData = IndustriesPageData & { title: string };
 
 export default function IndustriesWeServe() {
-  const [page, setPage] = useState<PageData | null>(null);
-
-  useEffect(() => {
-    fetch("/data/industries-we-serve.json")
-      .then((response) => response.json())
-      .then((data: PageData) => setPage(data));
-  }, []);
-
-  if (!page) return null;
+  const page: PageData = industriesData;
 
   return (
     <>
       <Header />
-      <main>{page.title}</main>
+      <main>
+        <Hero dataUrl="/data/industries/industries-we-serve.json" />
+        <IndustriesContent data={page} />
+      </main>
       <Footer />
     </>
   );

@@ -1,0 +1,180 @@
+{
+  "breadcrumbHome": "Home",
+  "breadcrumbCurrent": "Industries We Serve",
+  "eyebrow": "Industries We Serve",
+  "title": "Chemical Supply Solutions for Industrial Requirements.",
+  "description": "Explore chemical products relevant to different industrial applications.",
+  "moleculeIcon": "/svg/Vector.svg",
+  "pattern": "naphthalene",
+  "applications": [
+    {
+      "number": "01",
+      "name": "Manufacturing",
+      "description": "Manufacturing operations require consistent access to fundamental acids, alkalis, and mineral fillers for surface treatment, pH adjustment, cleaning, and formulation workflows.",
+      "image": "/images/about-us.jpg",
+      "imageAlt": "Chemical drums and packaged products in a manufacturing warehouse",
+      "products": [
+        {
+          "name": "Hydrochloric Acid",
+          "catalogueName": "Hydrochloric Acid"
+        },
+        {
+          "name": "Caustic Soda Flakes",
+          "catalogueName": "Caustic Soda Flakes"
+        },
+        {
+          "name": "Caustic Soda Lye",
+          "catalogueName": "Caustic Soda"
+        },
+        {
+          "name": "Soda Ash"
+        },
+        {
+          "name": "Dolomite Powder"
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "name": "Chemical Processing",
+      "description": "Chemical processing and blending operations rely on consistent bulk acids, caustic alkalis, nitrogen sources, and oxidizing agents.",
+      "image": "/images/solution.jpg",
+      "imageAlt": "Chemical containers and sample bottles in a processing laboratory",
+      "products": [
+        {
+          "name": "Nitric Acid",
+          "catalogueName": "Nitric Acid"
+        },
+        {
+          "name": "Sulphuric Acid",
+          "catalogueName": "Sulphuric Acid"
+        },
+        {
+          "name": "Phosphoric Acid",
+          "catalogueName": "Phosphoric Acid"
+        },
+        {
+          "name": "Urea (Technical Grade)",
+          "catalogueName": "Urea (Technical Grade)"
+        },
+        {
+          "name": "Hydrogen Peroxide",
+          "catalogueName": "Hydrogen Peroxide"
+        }
+      ]
+    },
+    {
+      "number": "03",
+      "name": "Industrial Processing",
+      "description": "Continuous and batch industrial processing facilities utilize neutralizing agents, defoaming auxiliaries, and oxidizers across varied process lines.",
+      "image": "/images/home-hero.jpg",
+      "imageAlt": "Large industrial processing tanks and pipework",
+      "products": [
+        {
+          "name": "Defoamer"
+        },
+        {
+          "name": "Sulphuric Acid",
+          "catalogueName": "Sulphuric Acid"
+        },
+        {
+          "name": "Phosphoric Acid",
+          "catalogueName": "Phosphoric Acid"
+        },
+        {
+          "name": "Caustic Soda Lye",
+          "catalogueName": "Caustic Soda"
+        },
+        {
+          "name": "Hydrated Lime Powder",
+          "catalogueName": "Hydrated Lime Powder"
+        }
+      ]
+    },
+    {
+      "number": "04",
+      "name": "Textile Industry",
+      "description": "Textile wet-processing stages, including scouring, bleaching, dyeing bath pH regulation, and process conditioning, utilize alkalis, peroxides, acids, and defoamers.",
+      "image": "/images/industry_textile.jpg",
+      "imageAlt": "Industrial chemical dosing equipment and storage tanks",
+      "products": [
+        {
+          "name": "Hydrogen Peroxide",
+          "catalogueName": "Hydrogen Peroxide"
+        },
+        {
+          "name": "Caustic Soda Flakes",
+          "catalogueName": "Caustic Soda Flakes"
+        },
+        {
+          "name": "Soda Ash"
+        },
+        {
+          "name": "Defoamer"
+        },
+        {
+          "name": "Citric Acid",
+          "catalogueName": "Citric Acid"
+        }
+      ]
+    },
+    {
+      "number": "05",
+      "name": "Effluent & Process Conditioning",
+      "description": "Industrial utility circuits and effluent equalization systems use ferric and aluminium coagulants, hydrated lime, and reducing agents for solids separation and pH control.",
+      "image": "/images/chemical.jpg",
+      "imageAlt": "Laboratory sample cylinders used for process and effluent testing",
+      "products": [
+        {
+          "name": "Poly Aluminium Chloride",
+          "catalogueName": "Poly Aluminium Chloride"
+        },
+        {
+          "name": "Ferric Chloride",
+          "catalogueName": "Ferric Chloride"
+        },
+        {
+          "name": "Alum Powder (Non Ferric)",
+          "catalogueName": "Alum Powder (Non Ferric)"
+        },
+        {
+          "name": "Hydrated Lime Powder",
+          "catalogueName": "Hydrated Lime Powder"
+        },
+        {
+          "name": "Sodium Metabisulphite",
+          "catalogueName": "Sodium Metabisulphite"
+        }
+      ]
+    },
+    {
+      "number": "06",
+      "name": "RO & Membrane Systems",
+      "description": "Industrial reverse osmosis installations utilize antiscalants, metabisulphite dechlorinators, and acidic or alkaline CIP cleaners to protect membrane performance.",
+      "image": "/images/sodium-tank.jpg",
+      "imageAlt": "Industrial reverse osmosis and membrane treatment equipment",
+      "products": [
+        {
+          "name": "RO Antiscalant",
+          "catalogueName": "RO Antiscalant"
+        },
+        {
+          "name": "Sodium Metabisulphite",
+          "catalogueName": "Sodium Metabisulphite"
+        },
+        {
+          "name": "Citric Acid",
+          "catalogueName": "Citric Acid"
+        },
+        {
+          "name": "Hydrochloric Acid",
+          "catalogueName": "Hydrochloric Acid"
+        },
+        {
+          "name": "Caustic Soda Lye",
+          "catalogueName": "Caustic Soda"
+        }
+      ]
+    }
+  ]
+}
