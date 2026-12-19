@@ -6,7 +6,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import "./styles/Button.scss";
-import PageLoader from "./layout/PageLoader";
+import PageLoader from "./layouts/PageLoader";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",

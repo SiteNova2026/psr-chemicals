@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import FeaturedCard, { FeaturedCardData } from "../../layout/FeaturedCard";
+import FeaturedCard, { FeaturedCardData } from "../../layouts/FeaturedCard";
 import "../../styles/home/HomeFeatured.scss";
 
 type FeaturedData = {

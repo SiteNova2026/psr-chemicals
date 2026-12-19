@@ -6,9 +6,9 @@ import HomeFormulaIndex from "./components/home/HomeFormulaIndex";
 import HomeFeatured from "./components/home/HomeFeatured";
 import HomeWhyUs from "./components/home/HomeWhyUs";
 import HomeHero from "./components/home/HomeHero";
-import Footer from "./layout/Footer";
-import Header from "./layout/Header";
-import FooterCta from "./layout/FooterCta";
+import Footer from "./layouts/Footer";
+import Header from "./layouts/Header";
+import FooterCta from "./layouts/FooterCta";
 
 export default function Home() {
   return (
@@ -24,7 +24,7 @@ export default function Home() {
         <HomeApplications />
         <HomeWhyUs />
       </main>
-      <FooterCta/>
+      <FooterCta />
       <Footer />
     </>
   );
