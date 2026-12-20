@@ -63,8 +63,8 @@
     flex: 0 0 auto;
 
     a {
-      min-width: 195px;
-      min-height: 76px;
+      min-width: 180px;
+      min-height: 60px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -95,9 +95,9 @@
 
   .about-cta-atoms {
     position: absolute;
-    right: max(24px, calc((100vw - 1250px) / 2 + 180px));
-    top: -20px;
-    width: 280px;
+    right: max(24px, calc((50vw - 1250px) / 2 + 180px));
+    top: 90px;
+    width: 250px;
     z-index: 1;
     pointer-events: none;
     opacity: 0.9;

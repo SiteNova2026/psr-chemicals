@@ -37,8 +37,8 @@ export default function AboutCta() {
         </div>
       </div>
 
-      <div className="about-cta-atoms" aria-hidden="true">
-        <AtomPattern name="hexagonShort" colors={lightOnDark} animate={false} />
+      <div className="about-cta-atoms hidden lg:block" aria-hidden="true">
+        <AtomPattern name="hexagonShort" colors={lightOnDark}  />
       </div>
     </section>
   );
