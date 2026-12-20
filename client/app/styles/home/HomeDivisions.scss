@@ -42,6 +42,8 @@
         border: 1px solid var(--border-color);
         border-radius: 14px;
         background: var(--white);
+        position: relative;
+        z-index: 2;
     }
 
     .home-division-content-left {
@@ -55,10 +57,20 @@
     .home-division-content {
         min-width: 0;
         min-height: 420px;
+        position: relative;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         padding: 64px 48px;
+    }
+
+    .home-division-atoms {
+        position: absolute;
+        right: -30px;
+        bottom: 35px;
+        z-index: 0;
+        width: 220px;
+        pointer-events: none;
     }
 
     .home-division-content-left .home-division-content {

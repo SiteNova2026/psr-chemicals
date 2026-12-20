@@ -9,7 +9,7 @@ type QuoteAddressCardProps = {
 export default function QuoteAddressCard({ copy }: QuoteAddressCardProps) {
     return (
         <section className="quote-address-card" aria-label="Office address">
-            <AtomPattern colors={lightOnDark}  name="hexagon" />
+            <AtomPattern colors={lightOnDark}  name="hexagonShort" />
             <p className="quote-address-kicker">{copy.addressKicker}</p>
             <div className="quote-address-details">
                 <LocationIcon aria-hidden="true" className="quote-address-icon" />

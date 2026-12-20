@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import "../../styles/home/HomeHero.scss";
+import AtomPattern, { lightOnDark } from "../common/AtomPattern";
+
 
 type HeroChemical = {
   label: string;
@@ -116,6 +118,9 @@ export default function HomeHero() {
             sizes="(max-width: 900px) 100vw, 50vw"
             src={hero.media}
           />
+          <div className="hero-media-atoms" aria-hidden="true">
+        <AtomPattern name="hexagonShort" colors={lightOnDark} />
+        </div>
 
           <div className="hero-product-card">
             <div className="hero-product-progress" aria-hidden="true">

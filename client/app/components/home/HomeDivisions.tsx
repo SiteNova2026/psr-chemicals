@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import "../../styles/home/HomeDivisions.scss";
+import AtomPattern, { lightOnDark } from "../common/AtomPattern";
 
 type Division = {
   eyebrow: string;
@@ -80,6 +81,9 @@ export default function HomeDivisions() {
                         width={16}
                       />
                     </Link>
+                    <div className="home-division-atoms" aria-hidden="true">
+                      <AtomPattern name="hexagonShort" colors={lightOnDark} />
+                    </div>
                   </div>
                   <div className="home-division-image">
                     <Image
@@ -115,6 +119,7 @@ export default function HomeDivisions() {
                         width={16}
                       />
                     </Link>
+                    
                   </div>
                 </>
               )}

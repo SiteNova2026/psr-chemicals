@@ -1,6 +1,8 @@
 .home-hero {
     padding: 64px 48px;
     background: var(--primary);
+    position: relative;
+        z-index: 2;
 
     .home-hero-inner {
         display: grid;
@@ -11,6 +13,15 @@
 
     .hero-copy {
         min-width: 0;
+    }
+    .hero-media-atoms{
+        position: absolute;
+            right: -25px;
+            z-index: 1;
+            top:10px;
+            width: 200px;
+            pointer-events: none;
+           
     }
 
     .hero-eyebrow {
