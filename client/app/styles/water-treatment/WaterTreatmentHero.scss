@@ -1,0 +1,206 @@
+.water-treatment-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+
+    .water-treatment-hero-inner {
+        position: relative;
+        z-index: 1;
+        padding: 46px 0 56px;
+    }
+
+    .water-treatment-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 32px;
+        color: var(--black);
+        font-size: var(--font-xs);
+
+        a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--green);
+        }
+    }
+
+    .water-treatment-hero-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 52px;
+    }
+
+    .water-treatment-hero-copy {
+        min-width: 0;
+    }
+
+    .water-treatment-hero-eyebrow {
+        margin: 0 0 18px;
+        color: var(--green);
+        font-family: var(--font-family-sub-heading);
+        font-size: var(--font-xs);
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    h1 {
+        max-width: 560px;
+        margin: 0;
+        color: var(--black);
+        font-family: var(--font-family-heading);
+        font-size: 2.8rem;
+        font-weight: 700;
+        line-height: 1.05;
+    }
+
+    .water-treatment-hero-description {
+        max-width: 560px;
+        margin: 20px 0 0;
+        color: var(--primary-light);
+        font-size: var(--font-lg);
+        line-height: 1.65;
+    }
+
+    .water-treatment-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+    }
+
+    .water-treatment-hero-primary,
+    .water-treatment-hero-secondary {
+        min-height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        font-size: var(--font-sm);
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .water-treatment-hero-primary {
+        background: var(--green);
+        color: var(--white);
+
+        img {
+            filter: brightness(0) invert(1);
+        }
+
+        &:hover {
+            background: var(--dark-green);
+        }
+    }
+
+    .water-treatment-hero-secondary {
+        border-color: var(--border-color);
+        background: var(--white);
+        color: var(--black);
+
+        &:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+    }
+
+    .water-treatment-hero-media {
+        position: relative;
+        min-width: 0;
+        aspect-ratio: 1.34;
+        overflow: hidden;
+        border-radius: 13px;
+        background: var(--primary);
+
+        img {
+            object-fit: cover;
+        }
+    }
+
+    .water-treatment-hero-atoms {
+        position: absolute;
+        bottom: 5px;
+        left: -18px;
+        width: 250px;
+        pointer-events: none;
+    }
+
+    @media (max-width: 980px) {
+        .water-treatment-hero-inner {
+            padding: 38px 20px 48px;
+        }
+
+        .water-treatment-hero-content {
+            gap: 32px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+        }
+    }
+
+    @media (max-width: 760px) {
+        .water-treatment-hero-inner {
+            padding: 30px 20px 40px;
+        }
+
+        .water-treatment-breadcrumb {
+            margin-bottom: 26px;
+        }
+
+        .water-treatment-hero-content {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        h1 {
+            max-width: 520px;
+            font-size: 2.25rem;
+        }
+
+        .water-treatment-hero-description {
+            margin-top: 16px;
+        }
+
+        .water-treatment-hero-media {
+            aspect-ratio: 1.45;
+        }
+
+        .water-treatment-hero-atoms {
+            display: none;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .water-treatment-hero-inner {
+            padding-right: 16px;
+            padding-left: 16px;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        .water-treatment-hero-actions {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .water-treatment-hero-primary,
+        .water-treatment-hero-secondary {
+            width: 100%;
+        }
+
+        .water-treatment-hero-media {
+            aspect-ratio: 1.2;
+        }
+    }
+}

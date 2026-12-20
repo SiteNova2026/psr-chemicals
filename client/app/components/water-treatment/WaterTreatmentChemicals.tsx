@@ -80,7 +80,11 @@ export default function WaterTreatmentChemicals() {
   if (!section) return null;
 
   return (
-    <section className="water-treatment-chemicals" aria-labelledby="water-treatment-chemicals-title">
+    <section
+      className="water-treatment-chemicals"
+      id="water-treatment-chemicals"
+      aria-labelledby="water-treatment-chemicals-title"
+    >
       <div className="water-treatment-chemicals-inner max-w-screen">
         <header>
           <p>{section.eyebrow}</p>
