@@ -1,9 +1,12 @@
-
 .water-treatment-flow {
   background: var(--primary);
 
   .water-treatment-flow-inner {
     padding: 48px 0 52px;
+  }
+
+  .stage-connector {
+    top: 40px !important;
   }
 
   .water-treatment-flow-eyebrow {
@@ -31,38 +34,8 @@
   .water-treatment-stage-wrap {
     position: relative;
     min-width: 0;
-
-    .home-why-us-card {
-      min-height: 158px;
-      padding: 16px;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-    }
-
-    .home-why-us-card p {
-      font-size: var(--font-xs);
-      line-height: 1.5;
-    }
-
-    .home-why-us-number {
-      margin-bottom: 10px;
-      color: #b38336;
-    }
-
-    .home-why-us-card h3 {
-      font-size: var(--font-md);
-    }
   }
 
-  .water-treatment-stage-connector {
-    position: absolute;
-    z-index: 2;
-    top: 18px;
-    right: -17px;
-    width: 18px;
-    height: 1px;
-    background: #aab2af;
-  }
 
   .water-treatment-stage-top {
     display: flex;
@@ -129,10 +102,6 @@
 
     .water-treatment-flow-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .water-treatment-stage-connector {
-      display: none;
     }
   }
 

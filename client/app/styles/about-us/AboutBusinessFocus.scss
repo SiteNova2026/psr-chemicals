@@ -1,43 +1,7 @@
 .about-business-focus {
   background: var(--primary);
-
-  .home-why-us-inner {
-    padding-bottom: 64px;
-  }
-
-  .home-why-us-header {
-    margin-bottom: 32px;
-  }
-
-  .home-why-us-header h2 {
-    max-width: 760px;
-  }
-
   .home-why-us-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .home-why-us-card {
-    min-height: 196px;
-  }
-
-  @media (max-width: 980px) {
-    .home-why-us-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+        
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     }
-  }
-
-  @media (max-width: 620px) {
-    .home-why-us-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .home-why-us-card {
-      min-height: 180px;
-
-      &::after {
-        display: none;
-      }
-    }
-  }
 }

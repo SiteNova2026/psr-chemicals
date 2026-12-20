@@ -61,11 +61,13 @@ type Props = {
   colors?: AtomColors;
   /** gentle floating up/down. true = default, or { amplitude: 6, period: 5200 } */
   float?: boolean | FloatOptions;
+  /** enable stem drawing and runner/floating motion. true by default. */
+  animate?: boolean;
   /** turn the pattern the other way round: 'x' = left<->right, 'y' = top<->bottom, 'both' */
   flip?: 'x' | 'y' | 'both';
 };
 
-export default function AtomPattern({ name, colors, float = true, flip }: Props) {
+export default function AtomPattern({ name, colors, float = true, animate = true, flip }: Props) {
   const col = { ...DEFAULT_COLORS, ...colors };
   const runnerColor = colors?.runner ?? col.accent;
   const floatAmp = float ? (typeof float === 'object' && float.amplitude != null ? float.amplitude : 6) : 0;
@@ -111,6 +113,19 @@ export default function AtomPattern({ name, colors, float = true, flip }: Props)
   const haloRefs = useRef<(SVGCircleElement | null)[]>([]);
 
   useEffect(() => {
+    if (!animate) {
+      build.timed.forEach((e, i) => {
+        const line = lineRefs.current[i];
+        if (!line) return;
+        const a = atoms[e.from], b = atoms[e.to];
+        line.setAttribute('x2', b.x.toFixed(2));
+        line.setAttribute('y2', b.y.toFixed(2));
+      });
+      runnerRef.current?.setAttribute('opacity', '0');
+      floatRef.current?.setAttribute('transform', 'translate(0 0)');
+      return;
+    }
+
     let raf = 0;
     const t0 = performance.now();
     const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -161,7 +176,7 @@ export default function AtomPattern({ name, colors, float = true, flip }: Props)
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [route, build, atoms, floatAmp, floatPeriod, alternate]);
+  }, [route, build, atoms, floatAmp, floatPeriod, alternate, animate]);
 
   return (
     <svg viewBox="-5 -5 275 160" width="100%" style={{ display: 'block', height: 'auto', overflow: 'visible' }} aria-hidden="true">

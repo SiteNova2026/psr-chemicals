@@ -60,7 +60,7 @@
     overflow: hidden;
     border-radius: 10px;
     background: var(--white);
-    gap:20px;
+    gap: 20px;
   }
 
   .home-applications-tabs {
@@ -92,6 +92,10 @@
       border-color: var(--green);
       background: var(--green);
       color: var(--white);
+    }
+
+    &:not(.is-active):hover {
+      border-color: var(--green);
     }
 
     span {
@@ -134,9 +138,9 @@
   .home-applications-image {
     position: relative;
     min-height: 420px;
-    
+
     img {
-        border-radius:  10px 0 0 10px;
+      border-radius: 10px 0 0 10px;
       object-fit: cover;
     }
   }
@@ -156,7 +160,7 @@
       line-height: 1.2;
     }
 
-    > p {
+    >p {
       margin: 10px 0 16px;
       color: var(--primary-light);
       font-size: var(--font-sm);
@@ -190,6 +194,10 @@
       padding: 0 16px;
       color: var(--black);
       text-decoration: none;
+
+      &:hover {
+        border-color: var(--green);
+      }
 
       strong {
         min-width: 0;

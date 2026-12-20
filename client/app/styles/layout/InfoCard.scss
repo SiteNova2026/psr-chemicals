@@ -1,4 +1,3 @@
-
 .home-why-us-card {
   position: relative;
   min-height: 230px;
@@ -6,6 +5,12 @@
   border: 1px solid var(--border-dark);
   border-radius: 10px;
   background: var(--white);
+
+  transition: transform 180ms ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
 }
 
 .home-why-us-number {
@@ -61,5 +66,64 @@
 @media (max-width: 620px) {
   .home-why-us-card {
     min-height: 210px;
+  }
+}
+
+.stage-connector {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  right: -17px;
+  width: 18px;
+  height: 2px;
+  overflow: hidden;
+  background: #aab2af;
+}
+
+.stage-connector::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@keyframes stage-one-progress {
+  0%, 10% { transform: scaleX(0); }
+  18%, 62% { transform: scaleX(1); }
+  66.67%, 100% { transform: scaleX(0); }
+}
+
+@keyframes stage-two-progress {
+  0%, 18% { transform: scaleX(0); }
+  26%, 58% { transform: scaleX(1); }
+  62%, 100% { transform: scaleX(0); }
+}
+
+@keyframes stage-three-progress {
+  0%, 26% { transform: scaleX(0); }
+  34%, 54% { transform: scaleX(1); }
+  58%, 100% { transform: scaleX(0); }
+}
+
+.is-visible .home-why-us-stage:nth-child(1) .stage-connector::after,
+.is-visible .water-treatment-stage-wrap:nth-child(1) .stage-connector::after {
+  animation: stage-one-progress 12s linear infinite;
+}
+
+.is-visible .home-why-us-stage:nth-child(2) .stage-connector::after,
+.is-visible .water-treatment-stage-wrap:nth-child(2) .stage-connector::after {
+  animation: stage-two-progress 12s linear infinite;
+}
+
+.is-visible .home-why-us-stage:nth-child(3) .stage-connector::after,
+.is-visible .water-treatment-stage-wrap:nth-child(3) .stage-connector::after {
+  animation: stage-three-progress 12s linear infinite;
+}
+
+@media (max-width: 980px) {
+  .stage-connector {
+    display: none;
   }
 }

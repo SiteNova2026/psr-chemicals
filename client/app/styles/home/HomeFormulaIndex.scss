@@ -33,9 +33,10 @@
     padding: 9px 12px;
     border: 1px solid var(--border-color);
     border-radius: 8px;
-    background: var(--white);
+    background: var(--primary);
     color: var(--black);
     text-decoration: none;
+     transition: background 180ms ease, transform 180ms ease;
 
     &::after {
       content: "";
@@ -46,6 +47,18 @@
       height: 4px;
       border-radius: 50%;
       background: var(--secondary);
+    }
+
+    &:hover {
+      border-color: var(--green);
+      background: var(--white);
+      color: var(--black);
+      transform: translateY(-2px);
+      &::after {
+        background: var(--green);
+        width: 6px;
+        height: 6px;
+      }
     }
   }
 

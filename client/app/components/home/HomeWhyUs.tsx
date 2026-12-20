@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import InfoCard from "../../layouts/InfoCard";
 import "../../styles/home/HomeWhyUs.scss";
 import AtomPattern from "../../components/common/AtomPattern";
@@ -20,6 +20,26 @@ type WhyUsData = {
 
 export default function HomeWhyUs() {
   const [whyUs, setWhyUs] = useState<WhyUsData | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [whyUs]);
 
   useEffect(() => {
     let active = true;
@@ -44,7 +64,11 @@ export default function HomeWhyUs() {
   if (!whyUs) return null;
 
   return (
-    <section className="home-why-us" id="why-psr-chemicals">
+    <section
+      className={`home-why-us${isVisible ? " is-visible" : ""}`}
+      id="why-psr-chemicals"
+      ref={sectionRef}
+    >
       <div className="home-why-us-inner max-w-screen">
         <header className="home-why-us-header">
           <div>
@@ -58,8 +82,14 @@ export default function HomeWhyUs() {
         </header>
 
         <div className="home-why-us-grid">
-          {whyUs.items.map((item) => (
-            <InfoCard item={item} key={item.number} />
+          
+          {whyUs.items.map((item, index) => (
+            <div className="home-why-us-stage" key={item.number}>
+              <InfoCard item={item} />
+              {index < whyUs.items.length - 1 && (
+                <span className="stage-connector" aria-hidden="true" />
+              )}
+            </div>
           ))}
         </div>
       </div>

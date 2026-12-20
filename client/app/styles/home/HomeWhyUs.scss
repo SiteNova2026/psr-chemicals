@@ -38,10 +38,86 @@
     }
 
 
+    
     .home-why-us-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 24px;
+    }
+
+    .home-why-us-stage {
+        position: relative;
+        min-width: 0;
+    }
+
+    .stage-connector {
+        position: absolute;
+        z-index: 1;
+        top: 38px;
+        right: -25px;
+        width: 24px;
+        height: 2px;
+        overflow: hidden;
+        background: var(--border-dark);
+    }
+
+    .stage-connector::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--green);
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    @keyframes stage-one-progress {
+        0%, 10% {
+            transform: scaleX(0);
+        }
+        18%, 62% {
+            transform: scaleX(1);
+        }
+        66.67%, 100% {
+            transform: scaleX(0);
+        }
+    }
+
+    @keyframes stage-two-progress {
+        0%, 18% {
+            transform: scaleX(0);
+        }
+        26%, 58% {
+            transform: scaleX(1);
+        }
+        62%, 100% {
+            transform: scaleX(0);
+        }
+    }
+
+    @keyframes stage-three-progress {
+        0%, 26% {
+            transform: scaleX(0);
+        }
+        34%, 54% {
+            transform: scaleX(1);
+        }
+        58%, 100% {
+            transform: scaleX(0);
+        }
+    }
+
+    &.is-visible {
+        .home-why-us-stage:nth-child(1) .stage-connector::after {
+            animation: stage-one-progress 12s linear infinite;
+        }
+
+        .home-why-us-stage:nth-child(2) .stage-connector::after {
+            animation: stage-two-progress 12s linear infinite;
+        }
+
+        .home-why-us-stage:nth-child(3) .stage-connector::after {
+            animation: stage-three-progress 12s linear infinite;
+        }
     }
 
     .home-why-us-card {
@@ -51,16 +127,6 @@
         border: 1px solid var(--border-dark);
         border-radius: 10px;
         background: var(--white);
-
-        &:not(:last-child)::after {
-            content: "";
-            z-index: 1;
-            border-top: 2px solid  var(--border-dark);
-            width: 24px;
-            position: absolute;
-            top: 38px;
-            right: -25px;
-        }
     }
 
     .home-why-us-number {
@@ -96,10 +162,8 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .home-why-us-card {
-            &:nth-child(2)::after {
-                display: none;
-            }
+        .stage-connector {
+            display: none;
         }
     }
 
@@ -120,10 +184,10 @@
 
         .home-why-us-card {
             min-height: 210px;
+        }
 
-            &::after {
-                display: none;
-            }
+        .stage-connector {
+            display: none;
         }
     }
 }

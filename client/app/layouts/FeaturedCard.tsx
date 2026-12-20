@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import AtomPattern, { softOnLight } from "../components/common/AtomPattern";
 import "../styles/layout/FeaturedCard.scss";
 
 export type FeaturedCardData = {
@@ -44,6 +45,9 @@ export default function FeaturedCard({
         </p>
         <h3>{card.name}</h3>
         <p className="featured-card-description">{card.description}</p>
+        <div className="featured-card-pattern" aria-hidden="true">
+          <AtomPattern name="diagonal" colors={softOnLight} animate={false} />
+        </div>
         <div className="featured-card-actions">
           <Link href={card.href}>
             {detailsLabel}

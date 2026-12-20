@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import InfoCard from "../../layouts/InfoCard";
 import "../../styles/home/HomeWhyUs.scss";
 import "../../styles/about-us/AboutBusinessFocus.scss";
@@ -19,6 +19,26 @@ type FocusData = {
 
 export default function AboutBusinessFocus() {
   const [focus, setFocus] = useState<FocusData | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [focus]);
 
   useEffect(() => {
     let active = true;
@@ -43,7 +63,11 @@ export default function AboutBusinessFocus() {
   if (!focus) return null;
 
   return (
-    <section className="home-why-us about-business-focus" id="business-focus">
+    <section
+      className={`home-why-us about-business-focus${isVisible ? " is-visible" : ""}`}
+      id="business-focus"
+      ref={sectionRef}
+    >
       <div className="home-why-us-inner max-w-screen">
         <header className="home-why-us-header">
           <div>
@@ -53,8 +77,13 @@ export default function AboutBusinessFocus() {
         </header>
 
         <div className="home-why-us-grid">
-          {focus.items.map((item) => (
-            <InfoCard item={item} key={item.number} />
+          {focus.items.map((item, index) => (
+            <div className="home-why-us-stage" key={item.number}>
+              <InfoCard item={item} />
+              {index < focus.items.length - 1 && (
+                <span className="stage-connector" aria-hidden="true" />
+              )}
+            </div >
           ))}
         </div>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import InfoCard from "../../layouts/InfoCard";
 import "../../styles/water-treatment/WaterTreatmentFlow.scss";
 
@@ -20,6 +20,26 @@ type FlowData = {
 
 export default function WaterTreatmentFlow() {
   const [flow, setFlow] = useState<FlowData | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [flow]);
 
   useEffect(() => {
     let active = true;
@@ -44,7 +64,11 @@ export default function WaterTreatmentFlow() {
   if (!flow) return null;
 
   return (
-    <section className="water-treatment-flow" aria-labelledby="water-treatment-flow-title">
+    <section
+      className={`water-treatment-flow${isVisible ? " is-visible" : ""}`}
+      aria-labelledby="water-treatment-flow-title"
+      ref={sectionRef}
+    >
       <div className="water-treatment-flow-inner max-w-screen">
         <p className="water-treatment-flow-eyebrow">{flow.eyebrow}</p>
         <h2 id="water-treatment-flow-title">{flow.title}</h2>
@@ -53,7 +77,7 @@ export default function WaterTreatmentFlow() {
           {flow.stages.map((stage, index) => (
             <div className="water-treatment-stage-wrap" key={stage.title}>
               {index < flow.stages.length - 1 && (
-                <span className="water-treatment-stage-connector" aria-hidden="true" />
+                <span className="stage-connector" aria-hidden="true" />
               )}
               <InfoCard
                 item={{

@@ -66,6 +66,7 @@
         padding: 24px 52px 22px 24px;
         border: 0;
         border-bottom: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
         background: var(--white);
         color: var(--black);
         text-align: left;
@@ -78,6 +79,10 @@
         &.is-active {
             background: var(--green);
             color: var(--white);
+        }
+
+        &:not(.is-active):hover {
+            background: var(--primary);
         }
 
         span {
@@ -132,14 +137,15 @@
         position: relative;
         z-index: 2;
     }
-    .home-catalogue-atom{
+
+    .home-catalogue-atom {
         position: absolute;
         right: -25px;
         z-index: 1;
         width: 200px;
         pointer-events: none;
         top: -5px;
-        
+
     }
 
     .home-catalogue-feature-heading {
@@ -189,12 +195,6 @@
         }
     }
 
-    .home-catalogue-molecule {
-        height: 100px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
 
     .home-catalogue-products {
         margin-top: 18px;
@@ -214,6 +214,7 @@
         padding: 0 14px;
         color: var(--black);
         text-decoration: none;
+        transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 
         &:last-child {
             border-bottom: 0;
@@ -221,13 +222,20 @@
 
         &:hover {
             background: var(--primary);
+
+            .home-catalogue-product-number::before {
+                width: 6px;
+                height: 6px;
+                background: var(--primary-light);
+                box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+            }
         }
     }
 
     .home-catalogue-product-number {
         position: relative;
         padding-left: 10px;
-        color: var(--secondary);
+        color: var(--primary-light);
         font-family: var(--font-family-sub-heading);
         font-size: var(--font-xs);
 
@@ -241,6 +249,7 @@
             border-radius: 50%;
             background: var(--secondary);
             transform: translateY(-50%);
+            transition: width 180ms ease, height 180ms ease, background 180ms ease, box-shadow 180ms ease;
         }
     }
 
@@ -260,7 +269,7 @@
     }
 
     .home-catalogue-product-form {
-        color:var(--primary-light);
+        color: var(--primary-light);
         font-size: var(--font-xs);
         text-align: right;
     }
