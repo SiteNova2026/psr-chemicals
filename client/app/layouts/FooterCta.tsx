@@ -24,7 +24,7 @@ export default function FooterCta() {
         </div>
       </div>
       <div className="footer-cta-atom" aria-hidden="true">
-        <AtomPattern name="benzene" colors={lightOnDark}  />
+        <AtomPattern name="hexagonShort" colors={lightOnDark}  />
       </div>
     </section>
   );

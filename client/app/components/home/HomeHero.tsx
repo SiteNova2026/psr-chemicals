@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import "../../styles/home/HomeHero.scss";
-import AtomPattern, { lightOnDark } from "../common/AtomPattern";
+import AtomPattern, { lightOnDark, softOnLight } from "../common/AtomPattern";
 
 
 type HeroChemical = {
@@ -86,6 +86,9 @@ export default function HomeHero() {
     <section className="home-hero" id="home">
       <div className="home-hero-inner max-w-screen">
         <div className="hero-copy">
+          <div className="hero-copy-atoms" aria-hidden="true">
+            <AtomPattern name="diagonal" colors={softOnLight}  />
+          </div>
           <p className="hero-eyebrow">{hero.eyebrow}</p>
           <h1>{hero.title}</h1>
           <p className="hero-description">{hero.description}</p>

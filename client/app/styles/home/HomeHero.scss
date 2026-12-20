@@ -2,7 +2,11 @@
     padding: 64px 48px;
     background: var(--primary);
     position: relative;
-        z-index: 2;
+    z-index: 2;
+    background-image:
+        linear-gradient(rgb(79 88 84 / 7%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(79 88 84 / 7%) 1px, transparent 1px);
+    background-size: 48px 48px;
 
     .home-hero-inner {
         display: grid;
@@ -12,16 +16,28 @@
     }
 
     .hero-copy {
+        position: relative;
         min-width: 0;
+        z-index: 1;
     }
-    .hero-media-atoms{
+
+    .hero-copy-atoms {
         position: absolute;
-            right: -25px;
-            z-index: 1;
-            top:10px;
-            width: 200px;
-            pointer-events: none;
-           
+        top: -58px;
+        left: -76px;
+        width: 280px;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.72;
+    }
+
+    .hero-media-atoms {
+        position: absolute;
+        top: 18px;
+        right: -18px;
+        width: 200px;
+        z-index: 1;
+        pointer-events: none;
     }
 
     .hero-eyebrow {
@@ -347,7 +363,9 @@
     .hero-category:hover {
         background: var(--primary);
     }
-    .hero-category:first-child, .hero-category:last-child {
+
+    .hero-category:first-child,
+    .hero-category:last-child {
         border-top-left-radius: 10px;
         border-bottom-left-radius: 10px;
     }
