@@ -85,19 +85,19 @@
     }
 
     .home-formula-index-list {
-      grid-template-columns: repeat(4, 150px);
+      grid-template-columns: 1fr 1fr 1fr 1fr;
       overflow-x: auto;
       padding-bottom: 4px;
     }
   }
 
-  @media (max-width: 620px) {
+  @media (max-width: 700px) {
     .home-formula-index-inner {
       padding: 18px 16px 22px;
     }
 
     .home-formula-index-list {
-      grid-template-columns: repeat(2,160px);
+      grid-template-columns: 1fr 1fr;
     }
   }
 }

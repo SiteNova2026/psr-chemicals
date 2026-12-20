@@ -73,7 +73,7 @@ export default function Footer() {
         <span>© 2022–2026 PSR Chemicals. All rights reserved.</span>
         <span>North Korattur, Chennai – 600076</span>
       </div>
-      <div className="footer-atoms" aria-hidden="true">
+      <div className="footer-atoms hidden lg:block" aria-hidden="true">
         <AtomPattern name="naphthalene" colors={lightOnDark} />
       </div>
   

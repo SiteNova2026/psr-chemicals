@@ -23,7 +23,7 @@ export default function FooterCta() {
           </Link>
         </div>
       </div>
-      <div className="footer-cta-atom" aria-hidden="true">
+      <div className="footer-cta-atom hidden lg:block" aria-hidden="true">
         <AtomPattern name="hexagonShort" colors={lightOnDark}  />
       </div>
     </section>
