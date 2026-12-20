@@ -123,6 +123,9 @@ export default function HomeHero() {
           />
           <div className="hero-media-atoms" aria-hidden="true">
         <AtomPattern name="hexagonShort" colors={lightOnDark} />
+          </div> 
+           <div className="hero-media-branch hidden lg:block" aria-hidden="true">
+        <AtomPattern name="hexagonShort" colors={softOnLight} />
         </div>
 
           <div className="hero-product-card">

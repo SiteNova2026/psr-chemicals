@@ -137,7 +137,7 @@ export default function HomeCatalogue() {
                 <span>{activeCategory.description}</span>
               </div>
             </div>
-            <div className="home-catalogue-atom" aria-hidden="true">
+            <div className="home-catalogue-atom hidden lg:block " aria-hidden="true">
               <AtomPattern name="benzene" />
             </div>
 

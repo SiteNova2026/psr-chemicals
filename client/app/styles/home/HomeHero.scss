@@ -43,6 +43,15 @@
         pointer-events: none;
     }
 
+    .hero-media-branch {
+        position: absolute;
+        top: -30px;
+        right: -145px;
+        width: 250px;
+        z-index: -5;
+        pointer-events: none;
+    }
+
     .hero-eyebrow {
         margin: 0 0 22px;
         color: var(--primary-light);
@@ -130,13 +139,14 @@
     .hero-media {
         position: relative;
         min-height: 510px;
-        overflow: hidden;
+        overflow: visible;
         border-radius: 2px;
         background: var(--primary);
     }
 
     .hero-media>img {
         object-fit: cover;
+        border-radius: 2px;
     }
 
     .hero-product-card {
@@ -410,6 +420,10 @@
 
         .hero-media {
             min-height: 420px;
+        }
+
+        .hero-media-branch {
+            display: none;
         }
 
         .hero-categories {

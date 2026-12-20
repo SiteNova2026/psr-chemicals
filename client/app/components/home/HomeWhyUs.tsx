@@ -75,7 +75,7 @@ export default function HomeWhyUs() {
             <p>{whyUs.eyebrow}</p>
             <h2>{whyUs.title}</h2>
           </div>
-          <div className="home-why-us-atoms" aria-hidden="true">
+          <div className="home-why-us-atoms hidden lg:block" aria-hidden="true">
             <AtomPattern name="naphthalene" />
           </div>
 

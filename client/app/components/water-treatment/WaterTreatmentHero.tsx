@@ -43,7 +43,7 @@ export default function WaterTreatmentHero() {
                 </div>
             </div>
 
-            <div className="water-treatment-hero-atoms" aria-hidden="true">
+            <div className="water-treatment-hero-atoms hidden lg:block" aria-hidden="true">
                 <AtomPattern name="hexagonShort"  />
             </div>
         </section>
