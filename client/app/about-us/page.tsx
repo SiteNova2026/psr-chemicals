@@ -4,7 +4,7 @@ import AboutBusinessFocus from "../components/about-us/AboutBusinessFocus";
 import AboutOperations from "../components/about-us/AboutOperations";
 import Footer from "../layouts/Footer";
 import Header from "../layouts/Header";
-import FooterCta from "../layouts/FooterCta";
+import AboutCta from "../layouts/AboutCta";
 
 export default function AboutUs() {
   return (
@@ -15,8 +15,8 @@ export default function AboutUs() {
         <AboutOverview />
         <AboutBusinessFocus />
         <AboutOperations />
+        <AboutCta />
       </main>
-      <FooterCta />
       <Footer />
     </>
   );

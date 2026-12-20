@@ -14,6 +14,7 @@
     color: var(--primary-light);
     font-family: var(--font-family-sub-heading);
     font-size: var(--font-xs);
+    flex-wrap: wrap;
 
     a {
       color: inherit;
@@ -270,8 +271,8 @@
     }
 
     .relevant-products {
-      margin-top: 44px;
-      padding-top: 32px;
+      margin-top: 0;
+      padding: 18px 16px 44px;
     }
 
     .relevant-products-grid {

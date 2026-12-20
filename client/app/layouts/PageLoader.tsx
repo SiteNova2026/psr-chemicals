@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import "../styles/layout/PageLoader.scss";
 
 const STEP_DURATION = 1400;
@@ -13,7 +13,8 @@ export default function PageLoader() {
     const [splashKey, setSplashKey] = useState(0);
     const [visible, setVisible] = useState(true);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
+        document.body.classList.add("page-loading");
         const loader = loaderRef.current;
         if (!loader) return;
 
@@ -35,7 +36,10 @@ export default function PageLoader() {
 
             loader.classList.add("is-hidden");
             document.documentElement.style.overflow = previousOverflow;
-            timers.push(setTimeout(() => setVisible(false), 700));
+            timers.push(setTimeout(() => {
+                document.body.classList.remove("page-loading");
+                setVisible(false);
+            }, 700));
         };
 
         const onLoad = () => {
@@ -72,6 +76,7 @@ export default function PageLoader() {
         return () => {
             window.removeEventListener("load", onLoad);
             timers.forEach(clearTimeout);
+            document.body.classList.remove("page-loading");
             document.documentElement.style.overflow = previousOverflow;
         };
     }, []);

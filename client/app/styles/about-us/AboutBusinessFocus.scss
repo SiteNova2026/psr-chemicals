@@ -1,7 +1,19 @@
 .about-business-focus {
-  background: var(--primary);
-  .home-why-us-grid {
-        
+    background: var(--white) !important;
+
+    .home-why-us-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+
+        .home-why-us-card {
+            background: var(--primary) !important;
+        }
+
+        @media (max-width: 700px) {
+            grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+
+            .home-why-us-card {
+                min-height: unset !important;
+            }
+        }
     }
 }

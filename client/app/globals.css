@@ -35,6 +35,10 @@ body {
   color: var(--foreground);
   font-family: var(--font-family-text);
 
+  &.page-loading > :not(.page-loader) {
+    visibility: hidden;
+  }
+
   .max-w-screen {
     max-width: 1250px;
     margin: auto;

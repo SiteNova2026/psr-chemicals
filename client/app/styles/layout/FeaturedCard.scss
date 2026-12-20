@@ -56,24 +56,29 @@
     min-height: 16px;
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    column-gap: 7px;
+    flex-wrap: nowrap;
+    gap: 7px;
     margin: 0 0 10px;
+    overflow: hidden;
     color: var(--primary-light);
     font-family: var(--font-family-sub-heading);
     font-size: var(--font-xs);
 
     span {
       min-width: 0;
+      flex: 0 1 auto;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
     b {
+      min-width: 0;
       max-width: 48%;
       flex: 0 1 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       color: var(--green);
       font-size: var(--font-xs);
 
