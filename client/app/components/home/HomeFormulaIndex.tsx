@@ -41,7 +41,7 @@ export default function HomeFormulaIndex() {
   if (!index) return null;
 
   return (
-    <section className="home-formula-index" aria-label={index.eyebrow}>
+    <section className="home-formula-index fade-in-bottom" data-scroll-animate data-scroll-delay="200" aria-label={index.eyebrow}>
       <div className="home-formula-index-inner max-w-screen">
         <p className="home-formula-index-eyebrow">{index.eyebrow}</p>
         <div className="home-formula-index-list">

@@ -53,7 +53,7 @@ export default function HomeDivisions() {
   return (
     <section className="home-divisions" id="business-divisions">
       <div className="home-divisions-inner max-w-screen">
-        <div className="home-divisions-heading">
+        <div className="home-divisions-heading fade-in-bottom" data-scroll-animate data-scroll-delay="200">
           <p>{divisions.eyebrow}</p>
           <h2>{divisions.title}</h2>
         </div>
@@ -61,8 +61,8 @@ export default function HomeDivisions() {
         <div className="home-divisions-list">
           {divisions.items.map((division) => (
             <article
-              className={`home-division home-division-${division.layout}`}
-              key={division.eyebrow}
+              className={`home-division home-division-${division.layout}  fade-in-bottom`}
+              key={division.eyebrow} data-scroll-animate data-scroll-delay="200"
             >
               {division.layout === "content-left" ? (
                 <>

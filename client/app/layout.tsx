@@ -6,7 +6,9 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import "./styles/Button.scss";
+import "./styles/animate.scss";
 import PageLoader from "./layouts/PageLoader";
+import ScrollAnimations from "./components/common/ScrollAnimations";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -40,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <PageLoader />
+        <ScrollAnimations />
         {children}
       </body>
     </html>

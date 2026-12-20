@@ -59,7 +59,7 @@ export default function HomeApplications() {
   return (
     <section className="home-applications" id="industrial-applications">
       <div className="home-applications-inner max-w-screen">
-        <header className="home-applications-header">
+        <header className="home-applications-header fade-in-bottom" data-scroll-animate data-scroll-delay="200">
           <div>
             <p>{applications.eyebrow}</p>
             <h2>{applications.title}</h2>

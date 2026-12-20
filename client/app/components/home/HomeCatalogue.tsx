@@ -69,7 +69,7 @@ export default function HomeCatalogue() {
   return (
     <section className="home-catalogue" id="catalogue">
       <div className="home-catalogue-inner max-w-screen">
-        <header className="home-catalogue-header">
+        <header className="home-catalogue-header fade-in-bottom" data-scroll-animate data-scroll-delay="200">
           <div>
             <p>{catalogue.eyebrow}</p>
             <h2>{catalogue.title}</h2>

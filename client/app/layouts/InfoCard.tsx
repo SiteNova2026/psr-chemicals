@@ -12,7 +12,7 @@ export type InfoCardData = {
 
 export default function InfoCard({ item }: { item: InfoCardData }) {
   return (
-    <article className="home-why-us-card">
+    <article className="home-why-us-card fade-in-bottom" data-scroll-animate data-scroll-delay="200">
       <span className="home-why-us-number">{item.number}</span>
       <h3>{item.title}</h3>
       {item.formula && <p className="home-why-us-formula">{item.formula}</p>}

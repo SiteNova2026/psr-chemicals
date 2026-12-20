@@ -88,7 +88,7 @@ export default function HomeFeatured() {
   return (
     <section className="home-featured" id="featured-chemicals">
       <div className="home-featured-inner max-w-screen">
-        <header className="home-featured-header">
+        <header className="home-featured-header fade-in-bottom" data-scroll-animate data-scroll-delay="200">
           <div>
             <p>{featured.eyebrow}</p>
             <h2>{featured.title}</h2>

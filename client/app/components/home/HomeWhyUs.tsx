@@ -70,7 +70,7 @@ export default function HomeWhyUs() {
       ref={sectionRef}
     >
       <div className="home-why-us-inner max-w-screen">
-        <header className="home-why-us-header">
+        <header className="home-why-us-header fade-in-bottom" data-scroll-animate data-scroll-delay="200">
           <div>
             <p>{whyUs.eyebrow}</p>
             <h2>{whyUs.title}</h2>

@@ -44,7 +44,7 @@ export default function HomeAbout() {
   return (
     <section className="home-about" id="about">
       <div className="home-about-inner max-w-screen">
-        <div className="home-about-image">
+        <div className="home-about-image fade-in-bottom" data-scroll-animate data-scroll-delay="200">
           <Image
             alt={about.imageAlt}
             fill
@@ -53,7 +53,7 @@ export default function HomeAbout() {
           />
         </div>
 
-        <div className="home-about-copy">
+        <div className="home-about-copy fade-in-bottom" data-scroll-animate data-scroll-delay="200">
           <p className="home-about-eyebrow">{about.eyebrow}</p>
           <h2>{about.title}</h2>
           <p className="home-about-description">{about.description}</p>

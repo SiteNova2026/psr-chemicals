@@ -30,7 +30,7 @@ export default function FeaturedCard({
   quoteHref,
 }: FeaturedCardProps) {
   return (
-    <article className="featured-card">
+    <article className="featured-card fade-in-bottom" data-scroll-animate data-scroll-delay="200">
       <div className="featured-card-image">
         <img
           alt={card.imageAlt}
