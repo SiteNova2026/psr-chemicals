@@ -50,10 +50,9 @@ const BUILD_DUR = 220;   // ms each stem takes to draw
 
 /**
  * Self-contained: no CSS file needed.
- * The atom circles are always there (static). Every time the page opens only the
- * STEMS (bond lines) are drawn one by one: inner stems first, then the outer branches.
+ * The atom circles are always there (static). The STEMS (bond lines) are drawn one by one
+ * (inner stems first, then the outer branches) at the moment the pattern SCROLLS INTO VIEW.
  * When all stems are drawn, the small gold atom fades in and runs forever.
- * The runner follows the page clock, so it never restarts from the beginning.
  */
 type Props = {
   name: PatternName;
@@ -65,9 +64,18 @@ type Props = {
   animate?: boolean;
   /** turn the pattern the other way round: 'x' = left<->right, 'y' = top<->bottom, 'both' */
   flip?: 'x' | 'y' | 'both';
+  /** ms to wait after it comes into view before the stems start (e.g. 600 to wait for a fade-in) */
+  startDelay?: number;
+  /** how much of the pattern must be visible before it starts (0 - 1) */
+  threshold?: number;
+  /** draw the stems again every time the section scrolls into view (default: only the first time) */
+  replay?: boolean;
 };
 
-export default function AtomPattern({ name, colors, float = true, animate = true, flip }: Props) {
+export default function AtomPattern({
+  name, colors, float = true, animate = true, flip,
+  startDelay = 0, threshold = 0.3, replay = false,
+}: Props) {
   const col = { ...DEFAULT_COLORS, ...colors };
   const runnerColor = colors?.runner ?? col.accent;
   const floatAmp = float ? (typeof float === 'object' && float.amplitude != null ? float.amplitude : 6) : 0;
@@ -106,18 +114,20 @@ export default function AtomPattern({ name, colors, float = true, animate = true
     return { timed, done };
   }, [atoms, bonds]);
 
+  const svgRef = useRef<SVGSVGElement>(null);
   const runnerRef = useRef<SVGGElement>(null);
   const glowRef = useRef<SVGCircleElement>(null);
   const floatRef = useRef<SVGGElement>(null);
   const lineRefs = useRef<(SVGLineElement | null)[]>([]);
   const haloRefs = useRef<(SVGCircleElement | null)[]>([]);
+  const startRef = useRef<number | null>(null);   // time the build started (null = not scrolled into view yet)
 
   useEffect(() => {
     if (!animate) {
       build.timed.forEach((e, i) => {
         const line = lineRefs.current[i];
         if (!line) return;
-        const a = atoms[e.from], b = atoms[e.to];
+        const b = atoms[e.to];
         line.setAttribute('x2', b.x.toFixed(2));
         line.setAttribute('y2', b.y.toFixed(2));
       });
@@ -126,13 +136,32 @@ export default function AtomPattern({ name, colors, float = true, animate = true
       return;
     }
 
+    // ---- wait until the pattern is scrolled into view, then start building ----
+    startRef.current = null;
+    let io: IntersectionObserver | undefined;
+    const svg = svgRef.current;
+    if (svg && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            if (startRef.current === null) startRef.current = performance.now() + startDelay;
+          } else if (replay) {
+            startRef.current = null;               // reset so it builds again next time
+          }
+        },
+        { threshold }
+      );
+      io.observe(svg);
+    } else {
+      startRef.current = performance.now() + startDelay;   // very old browser: just start
+    }
+
     let raf = 0;
-    const t0 = performance.now();
     const clamp = (v: number) => Math.min(1, Math.max(0, v));
     const ease = (v: number) => 1 - Math.pow(1 - v, 3);
 
     const tick = (now: number) => {
-      const el = now - t0;
+      const el = startRef.current === null ? -Infinity : now - startRef.current;
 
       // floating in the air (slow up/down with a little sideways drift)
       if (floatAmp) {
@@ -141,7 +170,7 @@ export default function AtomPattern({ name, colors, float = true, animate = true
         floatRef.current?.setAttribute('transform', `translate(${fx.toFixed(2)} ${fy.toFixed(2)})`);
       }
 
-      // 1) stems draw one by one
+      // 1) stems draw one by one (only after the pattern is in view)
       build.timed.forEach((e, i) => {
         const line = lineRefs.current[i];
         if (!line) return;
@@ -175,43 +204,43 @@ export default function AtomPattern({ name, colors, float = true, animate = true
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [route, build, atoms, floatAmp, floatPeriod, alternate, animate]);
+    return () => { cancelAnimationFrame(raf); io?.disconnect(); };
+  }, [route, build, atoms, floatAmp, floatPeriod, alternate, animate, startDelay, threshold, replay]);
 
   return (
-    <svg viewBox="-5 -5 275 160" width="100%" style={{ display: 'block', height: 'auto', overflow: 'visible' }} aria-hidden="true">
+    <svg ref={svgRef} viewBox="-5 -5 275 160" width="100%" style={{ display: 'block', height: 'auto', overflow: 'visible' }} aria-hidden="true">
       <g transform={flipTransform}>
-      <g ref={floatRef}>
-      {/* stems – start with zero length and grow one by one */}
-      <g stroke={col.bond} strokeWidth="1.5" strokeLinecap="round">
-        {build.timed.map((e, i) => (
-          <line
-            key={i}
-            ref={(el) => { lineRefs.current[i] = el; }}
-            x1={atoms[e.from].x} y1={atoms[e.from].y}
-            x2={atoms[e.from].x} y2={atoms[e.from].y}
-          />
-        ))}
-      </g>
+        <g ref={floatRef}>
+          {/* stems – start with zero length and grow one by one */}
+          <g stroke={col.bond} strokeWidth="1.5" strokeLinecap="round">
+            {build.timed.map((e, i) => (
+              <line
+                key={i}
+                ref={(el) => { lineRefs.current[i] = el; }}
+                x1={atoms[e.from].x} y1={atoms[e.from].y}
+                x2={atoms[e.from].x} y2={atoms[e.from].y}
+              />
+            ))}
+          </g>
 
-      {atoms.map((a, i) => (
-        <g key={i} transform={`translate(${a.x} ${a.y})`}>
-          {a.halo && (
-            <circle
-              ref={(el) => { haloRefs.current[i] = el; }}
-              r={a.r + 5} fill={col.ringFill} stroke={col.ring} strokeWidth="1"
-            />
-          )}
-          <circle r={a.r} fill={a.c === 'g' ? col.accent : col.atom} />
+          {atoms.map((a, i) => (
+            <g key={i} transform={`translate(${a.x} ${a.y})`}>
+              {a.halo && (
+                <circle
+                  ref={(el) => { haloRefs.current[i] = el; }}
+                  r={a.r + 5} fill={col.ringFill} stroke={col.ring} strokeWidth="1"
+                />
+              )}
+              <circle r={a.r} fill={a.c === 'g' ? col.accent : col.atom} />
+            </g>
+          ))}
+
+          {/* the small gold atom that keeps running along the bonds */}
+          <g ref={runnerRef} opacity="0" transform={`translate(${route.first.x} ${route.first.y})`}>
+            <circle ref={glowRef} r="6.5" fill={runnerColor} opacity=".18" />
+            <circle r="2.8" fill={runnerColor} />
+          </g>
         </g>
-      ))}
-
-      {/* the small gold atom that keeps running along the bonds */}
-      <g ref={runnerRef} opacity="0" transform={`translate(${route.first.x} ${route.first.y})`}>
-        <circle ref={glowRef} r="6.5" fill={runnerColor} opacity=".18" />
-        <circle r="2.8" fill={runnerColor} />
-      </g>
-      </g>
       </g>
     </svg>
   );

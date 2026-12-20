@@ -81,8 +81,8 @@ export default function HomeDivisions() {
                         width={16}
                       />
                     </Link>
-                    <div className="home-division-atoms hidden lg:block" aria-hidden="true">
-                      <AtomPattern name="hexagonShort" colors={lightOnDark} />
+                    <div className="home-division-atoms fade-in-bottom  hidden lg:block" aria-hidden="true" data-scroll-delay="200">
+                      <AtomPattern name="hexagonShort" colors={lightOnDark} startDelay={500} />
                     </div>
                   </div>
                   <div className="home-division-image">
