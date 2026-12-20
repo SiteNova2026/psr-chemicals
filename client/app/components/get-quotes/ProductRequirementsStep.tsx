@@ -47,8 +47,8 @@ export default function ProductRequirementsStep({
 
             <div className="quote-items">
                 {items.map((item, index) => (
-                    <fieldset className="quote-item" key={item.id}>
-                        <legend>{copy.itemLabel} {String(index + 1).padStart(2, "0")}</legend>
+                    <div className="quote-item" key={item.id}>
+                        <p className="items-count">{copy.itemLabel} {String(index + 1).padStart(2, "0")}</p>
                         {items.length > 1 && (
                             <button
                                 aria-label={`Remove product ${index + 1}`}
@@ -76,7 +76,7 @@ export default function ProductRequirementsStep({
                                     placeholder={copy.quantityPlaceholder}
                                     required
                                     step="any"
-                                    type="number"
+                                    type="text"
                                     value={item.quantity}
                                 />
                             </label>
@@ -87,7 +87,7 @@ export default function ProductRequirementsStep({
                                 </select>
                             </label>
                         </div>
-                    </fieldset>
+                    </div>
                 ))}
             </div>
 

@@ -116,12 +116,15 @@
         border: 1px solid #e2ded5;
         border-radius: 14px;
         background: #f8f7f4;
+        outline: none;
 
-        legend {
+        .items-count {
             padding: 0;
+            border: 0;
             color: #46615b;
             font-family: var(--font-family-sub-heading);
             font-size: 12px;
+            outline: none;
         }
     }
 
@@ -146,7 +149,7 @@
         gap: 16px 18px;
     }
 
-    .quote-request label {
+    label {
         min-width: 0;
         display: grid;
         align-content: start;
@@ -154,16 +157,19 @@
         color: #111a17;
         font-size: 13px;
         font-weight: 600;
-
+        white-space: nowrap;
+        span{
+            white-space: nowrap;
+        }
         sup {
             margin-left: 3px;
             color: #a84635;
         }
     }
 
-    .quote-request input,
-    .quote-request select,
-    .quote-request textarea {
+     input,
+     select,
+     textarea {
         width: 100%;
         min-width: 0;
         box-sizing: border-box;
@@ -175,10 +181,19 @@
         font-size: 15px;
         font-weight: 400;
         outline: none;
+        box-shadow: none;
         transition: border-color 150ms ease, box-shadow 150ms ease;
+        padding: 7px 14px;
 
-        &:focus {
+        &:invalid {
+            border-color: #ded9cf;
+            box-shadow: none;
+        }
+
+        &:focus,
+        &:focus-visible {
             border-color: #46786d;
+            outline: none;
             box-shadow: 0 0 0 3px rgb(15 61 54 / 10%);
         }
 
@@ -318,7 +333,7 @@
     }
 
     .quote-guideline {
-        padding: 0 0 15px;
+        padding: 15px 0;
         border-bottom: 1px solid #eee9e1;
 
         &+& {
@@ -356,7 +371,7 @@
         color: var(--white);
         box-shadow: 0 8px 24px rgb(15 61 54 / 9%);
 
-        >svg {
+        svg {
             position: absolute;
             right: -17px;
             bottom: -7px;
@@ -520,7 +535,7 @@
     }
 
     @media (max-width: 760px) {
-        padding: 0 16px 52px;
+        padding: 0 16px 30px;
 
         .quote-request-layout {
             grid-template-columns: minmax(0, 1fr);
@@ -528,7 +543,7 @@
         }
 
         .quote-sidebar {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(1, minmax(0, 1fr));
             align-items: start;
             gap: 14px;
         }
