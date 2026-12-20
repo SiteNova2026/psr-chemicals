@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   title: "PSR Chemicals | Reliable Chemical Solutions",
   description:
     "Dependable chemical solutions, backed by the experience and care your operations deserve.",
+  icons: {
+    icon: "/images/logo.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
