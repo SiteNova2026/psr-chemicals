@@ -6,7 +6,6 @@ import AtomPattern, { lightOnDark } from "../components/common/AtomPattern";
 export default function Footer() {
   return (
     <footer className="site-footer " id="contact">
-      <hr className="footer-divider footer-divider-top max-w-screen" />
       <div className="footer-main max-w-screen">
         <div className="footer-brand-column">
           <Link aria-label="PSR Chemicals home" className="footer-brand" href="/">
@@ -52,10 +51,16 @@ export default function Footer() {
           <h3>Office &amp; Enquiries</h3>
           <div className="footer-address">
             <span className="location-icon" aria-hidden="true" />
-            <address>
+            <address className="hidden lg:block">
               10/2, Nammalvar Nagar,<br />
               Balaji Nagar Extn,<br />
               North Korattur,<br />
+              Chennai - 600076.
+            </address>
+             <address className="block lg:hidden">
+              10/2, Nammalvar Nagar,
+              Balaji Nagar Extn,
+              North Korattur,
               Chennai - 600076.
             </address>
           </div>

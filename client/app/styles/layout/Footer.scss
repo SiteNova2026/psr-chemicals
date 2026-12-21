@@ -3,7 +3,7 @@
     color: var(--white);
     position: relative;
     z-index: 2;
-    padding: 0 20px;
+    padding: 0 40px;
 
 
     .footer-divider {
@@ -35,7 +35,7 @@
     }
 
     .footer-brand img {
-        width: 112px;
+        width: 100px;
         height: auto;
     }
 
@@ -112,7 +112,7 @@
         width: 13px;
         height: 13px;
         flex: 0 0 auto;
-        margin-top: 7px;
+        margin-top: 2px;
         border: 2px solid var(--secondary);
         border-radius: 50% 50% 50% 0;
         transform: rotate(-45deg);
@@ -140,7 +140,7 @@
     .footer-quote-button {
         min-height: 58px;
         margin-top: 28px;
-        padding: 0 22px;
+        padding: 0 20px;
         display: inline-flex;
         align-items: center;
         gap: 12px;
@@ -190,7 +190,7 @@
         .footer-main {
             padding: 48px 20px 36px;
             grid-template-columns: 1fr;
-            gap: 38px;
+            gap: 30px;
         }
 
         .footer-brand {

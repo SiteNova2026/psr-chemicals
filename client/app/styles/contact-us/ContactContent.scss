@@ -1,6 +1,6 @@
 .contact-content {
     padding: 48px 20px 56px;
-    background: #f4f7f6;
+    background: var(--primary);
 
     .contact-layout {
         display: grid;
@@ -14,7 +14,7 @@
     }
 
     .contact-card {
-        border: 1px solid #e2e8e6;
+        border: 1px solid var(--border-color);
         border-radius: 8px;
         background: var(--white);
         box-shadow: 0 1px 2px rgb(15 61 54 / 3%);
@@ -26,7 +26,7 @@
 
     h2 {
         margin: 0 0 22px;
-        color: #0f574a;
+        color: var(--green);
         font-family: var(--font-family-sub-heading);
         font-size: 11px;
         line-height: 1;
@@ -42,7 +42,7 @@
         grid-template-columns: 20px 1fr;
         gap: 12px;
         margin-bottom: 18px;
-        color: #4c5d59;
+        color: var(--primary-light);
     }
 
     .office-detail address,
@@ -63,7 +63,7 @@
 
     .office-detail strong {
         display: block;
-        color: #0f574a;
+        color: var(--green);
     }
 
     .office-detail p span {
@@ -74,14 +74,14 @@
         width: 16px;
         height: 16px;
         margin-top: 2px;
-        color: #0f574a;
+        color: var(--green);
     }
 
     .pin-icon {
         width: 12px;
         height: 12px;
         margin: 4px 0 0 2px;
-        border: 1.5px solid #0f574a;
+        border: 1.5px solid var(--green);
         border-radius: 50% 50% 50% 0;
         transform: rotate(-45deg);
     }
@@ -93,7 +93,7 @@
         height: 3px;
         margin: 3px;
         border-radius: 50%;
-        background: #0f574a;
+        background: var(--green);
     }
 
     .phone-icon {
@@ -107,45 +107,14 @@
         top: 1px;
         width: 8px;
         height: 12px;
-        border-left: 1.5px solid #0f574a;
+        border-left: 1.5px solid var(--green);
         border-radius: 4px;
     }
 
-    .whatsapp-icon {
-        display: grid;
-        width: 15px;
-        height: 15px;
-        place-items: center;
-        border: 1.5px solid #0f574a;
-        border-radius: 50%;
-        font-size: 7px;
-        font-style: normal;
-        font-weight: 700;
-    }
-
-    .mail-icon {
-        position: relative;
-        width: 15px;
-        height: 11px;
-        margin-top: 4px;
-        border: 1.5px solid #0f574a;
-    }
-
-    .mail-icon::after {
-        content: "";
-        position: absolute;
-        left: 2px;
-        top: 2px;
-        width: 8px;
-        height: 8px;
-        border-left: 1.5px solid #0f574a;
-        border-top: 1.5px solid #0f574a;
-        transform: rotate(45deg);
-    }
 
     .availability {
         margin: 4px 0 10px;
-        color: #6b7774;
+        color: var(--primary-light);
         font-size: 11px;
     }
 
@@ -156,7 +125,7 @@
         display: inline-flex;
         align-items: center;
         border-radius: 3px;
-        background: #087b68;
+        background: var(--green);
         color: var(--white);
         font-size: 10px;
         font-weight: 700;
@@ -181,13 +150,13 @@
     label {
         display: grid;
         gap: 7px;
-        color: #0f574a;
+        color:var(--green);
         font-size: 10px;
         font-weight: 700;
     }
 
     sup {
-        color: #087b68;
+        color:var(--green);
     }
 
     input,
@@ -195,10 +164,10 @@
     textarea {
         width: 100%;
         box-sizing: border-box;
-        border: 1px solid #dce4e1;
+        border: 1px solid var(--border-color);
         border-radius: 5px;
         background: var(--white);
-        color: #45534f;
+        color: var(--primary-light);
         font-family: inherit;
         font-size: 11px;
         outline: none;
@@ -219,13 +188,13 @@
     input:focus,
     select:focus,
     textarea:focus {
-        border-color: #087b68;
+        border-color: var(--green);
         box-shadow: 0 0 0 3px rgb(8 123 104 / 8%);
     }
 
     input::placeholder,
     textarea::placeholder {
-        color: #a0aaa7;
+        color: var(--primary-dark);
     }
 
     button {
@@ -234,7 +203,7 @@
         padding: 0 16px;
         border: 0;
         border-radius: 4px;
-        background: #087b68;
+        background: var(--green);
         color: var(--white);
         font-size: 11px;
         font-weight: 700;
@@ -254,7 +223,6 @@
         padding: 24px 16px 36px;
 
         .office-card,
-        .map-card,
         .enquiry-card {
             padding: 20px 16px;
         }
