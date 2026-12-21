@@ -19,7 +19,7 @@
   --font-display: clamp(1.65rem, 2.5vw, 2.55rem);
   --font-heading: clamp(2rem, 3.2vw, 3.15rem);
   --font-mobile-heading: clamp(2rem, 10vw, 2.75rem);
-  --font-mobile-nav: clamp(1.55rem, 7vw, 1.8rem);
+  --font-mobile-nav: clamp(1rem, 7vw, 1.2rem);
   --font-icon: 34px;
   --font-family-text: var(--font-plus-jakarta-sans);
   --font-family-heading: var(--font-manrope);

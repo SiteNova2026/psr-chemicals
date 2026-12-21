@@ -142,38 +142,22 @@ export default function Header() {
         onClick={() => setMenuOpen((open) => !open)}
         type="button"
       >
-        <span className="menu-icon" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </span>
+        <svg
+          aria-hidden="true"
+          className="menu-icon"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d={menuOpen ? "m6 6 12 12M18 6 6 18" : "M3 6h18M3 12h18M3 18h18"}
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeWidth="2"
+          />
+        </svg>
       </button>
 
       <div className={`mobile-menu${menuOpen ? " is-open" : ""}`} aria-hidden={!menuOpen}>
-        <div className="mobile-menu-bar">
-          <Link
-            aria-label="PSR Chemicals home"
-            className="brand mobile-brand"
-            href="/"
-            onClick={() => setMenuOpen(false)}
-          >
-            <Image
-              alt="PSR Chemicals"
-              height={84}
-              priority
-              src="/images/logo.png"
-              width={126}
-            />
-          </Link>
-          <button
-            aria-label="Close navigation menu"
-            className="close-button"
-            onClick={() => setMenuOpen(false)}
-            type="button"
-          >
-            <span aria-hidden="true">×</span>
-          </button>
-        </div>
 
         <nav aria-label="Mobile navigation" className="mobile-navigation">
           {navigation.slice(0, 2).map((item) => (
@@ -227,6 +211,7 @@ export default function Header() {
           ))}
         </nav>
 
+        <hr className="mobile-menu-divider" />
         <Link
           className="button button-primary quote-button quote-button-mobile"
           href="/get-quotes"
