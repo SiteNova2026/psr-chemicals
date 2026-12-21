@@ -1,6 +1,8 @@
 .home-applications {
   background: var(--white);
-  padding: 0 48px;
+ @media (min-width: 900px) {
+     padding: 0 48px;
+  }
 
   .home-applications-inner {
     padding: 64px 0 72px;

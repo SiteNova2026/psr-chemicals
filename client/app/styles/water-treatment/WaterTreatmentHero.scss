@@ -2,8 +2,11 @@
     position: relative;
     overflow: hidden;
     background: var(--white);
-    padding: 0 48px;
-    
+
+    @media (min-width: 900px) {
+        padding: 0 48px;
+    }
+
     .water-treatment-hero-inner {
         position: relative;
         z-index: 1;

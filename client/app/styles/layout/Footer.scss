@@ -3,7 +3,10 @@
     color: var(--white);
     position: relative;
     z-index: 2;
-    padding: 0 40px;
+
+    @media (min-width: 900px) {
+        padding: 0 48px;
+    }
 
 
     .footer-divider {

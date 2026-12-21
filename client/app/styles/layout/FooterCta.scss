@@ -2,8 +2,11 @@
     border-bottom: 0.8px solid #184B42;
     background: var(--green);
     position: relative;
-     z-index: 2;
-     padding: 0 48px;
+    z-index: 2;
+
+    @media (min-width: 900px) {
+        padding: 0 48px;
+    }
 
     .footer-cta-inner {
         position: relative;

@@ -1,6 +1,8 @@
 .home-why-us {
     background: var(--primary);
+   @media (min-width: 900px) {
     padding: 0 48px;
+  }
 
     .home-why-us-inner {
         padding: 64px 0 72px;

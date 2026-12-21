@@ -2,7 +2,9 @@
   background: var(--white);
   position: relative;
   overflow: hidden;
-  padding: 0 48px;
+   @media (min-width: 900px) {
+    padding: 0 48px;
+  }
 
   .hero-inner {
     min-height: 320px;

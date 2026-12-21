@@ -169,6 +169,17 @@
             background: var(--white);
         }
 
+        @media (min-width: 768px) {
+            .quote-button-desktop {
+                display: inline-flex;
+                margin-left: auto;
+            }
+
+            .menu-button {
+                margin-left: 0;
+            }
+        }
+
         .menu-icon {
             display: block;
             width: 20px;

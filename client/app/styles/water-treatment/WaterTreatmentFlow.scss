@@ -1,6 +1,8 @@
 .water-treatment-flow {
   background: var(--primary);
-padding: 0 48px;
+ @media (min-width: 900px) {
+    padding: 0 48px;
+  }
   .water-treatment-flow-inner {
     padding: 48px 0 52px;
   }

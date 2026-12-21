@@ -1,5 +1,8 @@
 .industry-applications {
-    padding: 0 48px 68px;
+    @media (min-width: 900px) {
+        padding: 0 48px 68px;
+    }
+
     background: var(--primary);
 
     .industry-applications-inner {

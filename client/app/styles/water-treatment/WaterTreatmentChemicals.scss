@@ -1,7 +1,9 @@
 
 .water-treatment-chemicals {
   background: var(--primary);
-  padding: 0 48px;
+   @media (min-width: 900px) {
+    padding: 0 48px;
+  }
   
   .water-treatment-chemicals-inner {
     padding: 48px 0 64px;

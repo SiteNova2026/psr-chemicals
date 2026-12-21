@@ -1,5 +1,5 @@
 .home-hero {
-    padding: 64px 48px;
+    
     background: var(--primary);
     position: relative;
     z-index: 2;
@@ -8,6 +8,9 @@
         linear-gradient(90deg, rgb(79 88 84 / 7%) 1px, transparent 1px);
     background-size: 48px 48px;
     overflow-x: hidden;
+    @media (min-width: 900px) {
+    padding: 64px 48px;
+  }
 
     @media (max-width: 900px) {
        padding: 32px 20px;
