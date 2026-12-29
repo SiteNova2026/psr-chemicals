@@ -29,16 +29,19 @@ export type AggregateRefreshToken = {
 export type RefreshTokenAvgAggregateOutputType = {
   id: number | null
   user_id: number | null
+  login_log_id: number | null
 }
 
 export type RefreshTokenSumAggregateOutputType = {
   id: bigint | null
   user_id: number | null
+  login_log_id: bigint | null
 }
 
 export type RefreshTokenMinAggregateOutputType = {
   id: bigint | null
   user_id: number | null
+  login_log_id: bigint | null
   token_hash: string | null
   expires_at: Date | null
   revoked_at: Date | null
@@ -48,6 +51,7 @@ export type RefreshTokenMinAggregateOutputType = {
 export type RefreshTokenMaxAggregateOutputType = {
   id: bigint | null
   user_id: number | null
+  login_log_id: bigint | null
   token_hash: string | null
   expires_at: Date | null
   revoked_at: Date | null
@@ -57,6 +61,7 @@ export type RefreshTokenMaxAggregateOutputType = {
 export type RefreshTokenCountAggregateOutputType = {
   id: number
   user_id: number
+  login_log_id: number
   token_hash: number
   expires_at: number
   revoked_at: number
@@ -68,16 +73,19 @@ export type RefreshTokenCountAggregateOutputType = {
 export type RefreshTokenAvgAggregateInputType = {
   id?: true
   user_id?: true
+  login_log_id?: true
 }
 
 export type RefreshTokenSumAggregateInputType = {
   id?: true
   user_id?: true
+  login_log_id?: true
 }
 
 export type RefreshTokenMinAggregateInputType = {
   id?: true
   user_id?: true
+  login_log_id?: true
   token_hash?: true
   expires_at?: true
   revoked_at?: true
@@ -87,6 +95,7 @@ export type RefreshTokenMinAggregateInputType = {
 export type RefreshTokenMaxAggregateInputType = {
   id?: true
   user_id?: true
+  login_log_id?: true
   token_hash?: true
   expires_at?: true
   revoked_at?: true
@@ -96,6 +105,7 @@ export type RefreshTokenMaxAggregateInputType = {
 export type RefreshTokenCountAggregateInputType = {
   id?: true
   user_id?: true
+  login_log_id?: true
   token_hash?: true
   expires_at?: true
   revoked_at?: true
@@ -192,6 +202,7 @@ export type RefreshTokenGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 export type RefreshTokenGroupByOutputType = {
   id: bigint
   user_id: number
+  login_log_id: bigint | null
   token_hash: string
   expires_at: Date
   revoked_at: Date | null
@@ -224,21 +235,25 @@ export type RefreshTokenWhereInput = {
   NOT?: Prisma.RefreshTokenWhereInput | Prisma.RefreshTokenWhereInput[]
   id?: Prisma.BigIntFilter<"RefreshToken"> | bigint | number
   user_id?: Prisma.IntFilter<"RefreshToken"> | number
+  login_log_id?: Prisma.BigIntNullableFilter<"RefreshToken"> | bigint | number | null
   token_hash?: Prisma.StringFilter<"RefreshToken"> | string
   expires_at?: Prisma.DateTimeFilter<"RefreshToken"> | Date | string
   revoked_at?: Prisma.DateTimeNullableFilter<"RefreshToken"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"RefreshToken"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  login_log?: Prisma.XOR<Prisma.LoginLogNullableScalarRelationFilter, Prisma.LoginLogWhereInput> | null
 }
 
 export type RefreshTokenOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  login_log_id?: Prisma.SortOrderInput | Prisma.SortOrder
   token_hash?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
   revoked_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  login_log?: Prisma.LoginLogOrderByWithRelationInput
   _relevance?: Prisma.RefreshTokenOrderByRelevanceInput
 }
 
@@ -249,15 +264,18 @@ export type RefreshTokenWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.RefreshTokenWhereInput[]
   NOT?: Prisma.RefreshTokenWhereInput | Prisma.RefreshTokenWhereInput[]
   user_id?: Prisma.IntFilter<"RefreshToken"> | number
+  login_log_id?: Prisma.BigIntNullableFilter<"RefreshToken"> | bigint | number | null
   expires_at?: Prisma.DateTimeFilter<"RefreshToken"> | Date | string
   revoked_at?: Prisma.DateTimeNullableFilter<"RefreshToken"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"RefreshToken"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  login_log?: Prisma.XOR<Prisma.LoginLogNullableScalarRelationFilter, Prisma.LoginLogWhereInput> | null
 }, "id" | "token_hash">
 
 export type RefreshTokenOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  login_log_id?: Prisma.SortOrderInput | Prisma.SortOrder
   token_hash?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
   revoked_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -275,6 +293,7 @@ export type RefreshTokenScalarWhereWithAggregatesInput = {
   NOT?: Prisma.RefreshTokenScalarWhereWithAggregatesInput | Prisma.RefreshTokenScalarWhereWithAggregatesInput[]
   id?: Prisma.BigIntWithAggregatesFilter<"RefreshToken"> | bigint | number
   user_id?: Prisma.IntWithAggregatesFilter<"RefreshToken"> | number
+  login_log_id?: Prisma.BigIntNullableWithAggregatesFilter<"RefreshToken"> | bigint | number | null
   token_hash?: Prisma.StringWithAggregatesFilter<"RefreshToken"> | string
   expires_at?: Prisma.DateTimeWithAggregatesFilter<"RefreshToken"> | Date | string
   revoked_at?: Prisma.DateTimeNullableWithAggregatesFilter<"RefreshToken"> | Date | string | null
@@ -288,11 +307,13 @@ export type RefreshTokenCreateInput = {
   revoked_at?: Date | string | null
   created_at?: Date | string
   user: Prisma.UserCreateNestedOneWithoutRefresh_tokensInput
+  login_log?: Prisma.LoginLogCreateNestedOneWithoutRefresh_tokensInput
 }
 
 export type RefreshTokenUncheckedCreateInput = {
   id?: bigint | number
   user_id: number
+  login_log_id?: bigint | number | null
   token_hash: string
   expires_at: Date | string
   revoked_at?: Date | string | null
@@ -306,11 +327,13 @@ export type RefreshTokenUpdateInput = {
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutRefresh_tokensNestedInput
+  login_log?: Prisma.LoginLogUpdateOneWithoutRefresh_tokensNestedInput
 }
 
 export type RefreshTokenUncheckedUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
+  login_log_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   token_hash?: Prisma.StringFieldUpdateOperationsInput | string
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -320,6 +343,7 @@ export type RefreshTokenUncheckedUpdateInput = {
 export type RefreshTokenCreateManyInput = {
   id?: bigint | number
   user_id: number
+  login_log_id?: bigint | number | null
   token_hash: string
   expires_at: Date | string
   revoked_at?: Date | string | null
@@ -337,6 +361,7 @@ export type RefreshTokenUpdateManyMutationInput = {
 export type RefreshTokenUncheckedUpdateManyInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
+  login_log_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   token_hash?: Prisma.StringFieldUpdateOperationsInput | string
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -362,6 +387,7 @@ export type RefreshTokenOrderByRelevanceInput = {
 export type RefreshTokenCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  login_log_id?: Prisma.SortOrder
   token_hash?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
   revoked_at?: Prisma.SortOrder
@@ -371,11 +397,13 @@ export type RefreshTokenCountOrderByAggregateInput = {
 export type RefreshTokenAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  login_log_id?: Prisma.SortOrder
 }
 
 export type RefreshTokenMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  login_log_id?: Prisma.SortOrder
   token_hash?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
   revoked_at?: Prisma.SortOrder
@@ -385,6 +413,7 @@ export type RefreshTokenMaxOrderByAggregateInput = {
 export type RefreshTokenMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  login_log_id?: Prisma.SortOrder
   token_hash?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
   revoked_at?: Prisma.SortOrder
@@ -394,6 +423,7 @@ export type RefreshTokenMinOrderByAggregateInput = {
 export type RefreshTokenSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  login_log_id?: Prisma.SortOrder
 }
 
 export type RefreshTokenCreateNestedManyWithoutUserInput = {
@@ -438,16 +468,68 @@ export type RefreshTokenUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.RefreshTokenScalarWhereInput | Prisma.RefreshTokenScalarWhereInput[]
 }
 
+export type RefreshTokenCreateNestedManyWithoutLogin_logInput = {
+  create?: Prisma.XOR<Prisma.RefreshTokenCreateWithoutLogin_logInput, Prisma.RefreshTokenUncheckedCreateWithoutLogin_logInput> | Prisma.RefreshTokenCreateWithoutLogin_logInput[] | Prisma.RefreshTokenUncheckedCreateWithoutLogin_logInput[]
+  connectOrCreate?: Prisma.RefreshTokenCreateOrConnectWithoutLogin_logInput | Prisma.RefreshTokenCreateOrConnectWithoutLogin_logInput[]
+  createMany?: Prisma.RefreshTokenCreateManyLogin_logInputEnvelope
+  connect?: Prisma.RefreshTokenWhereUniqueInput | Prisma.RefreshTokenWhereUniqueInput[]
+}
+
+export type RefreshTokenUncheckedCreateNestedManyWithoutLogin_logInput = {
+  create?: Prisma.XOR<Prisma.RefreshTokenCreateWithoutLogin_logInput, Prisma.RefreshTokenUncheckedCreateWithoutLogin_logInput> | Prisma.RefreshTokenCreateWithoutLogin_logInput[] | Prisma.RefreshTokenUncheckedCreateWithoutLogin_logInput[]
+  connectOrCreate?: Prisma.RefreshTokenCreateOrConnectWithoutLogin_logInput | Prisma.RefreshTokenCreateOrConnectWithoutLogin_logInput[]
+  createMany?: Prisma.RefreshTokenCreateManyLogin_logInputEnvelope
+  connect?: Prisma.RefreshTokenWhereUniqueInput | Prisma.RefreshTokenWhereUniqueInput[]
+}
+
+export type RefreshTokenUpdateManyWithoutLogin_logNestedInput = {
+  create?: Prisma.XOR<Prisma.RefreshTokenCreateWithoutLogin_logInput, Prisma.RefreshTokenUncheckedCreateWithoutLogin_logInput> | Prisma.RefreshTokenCreateWithoutLogin_logInput[] | Prisma.RefreshTokenUncheckedCreateWithoutLogin_logInput[]
+  connectOrCreate?: Prisma.RefreshTokenCreateOrConnectWithoutLogin_logInput | Prisma.RefreshTokenCreateOrConnectWithoutLogin_logInput[]
+  upsert?: Prisma.RefreshTokenUpsertWithWhereUniqueWithoutLogin_logInput | Prisma.RefreshTokenUpsertWithWhereUniqueWithoutLogin_logInput[]
+  createMany?: Prisma.RefreshTokenCreateManyLogin_logInputEnvelope
+  set?: Prisma.RefreshTokenWhereUniqueInput | Prisma.RefreshTokenWhereUniqueInput[]
+  disconnect?: Prisma.RefreshTokenWhereUniqueInput | Prisma.RefreshTokenWhereUniqueInput[]
+  delete?: Prisma.RefreshTokenWhereUniqueInput | Prisma.RefreshTokenWhereUniqueInput[]
+  connect?: Prisma.RefreshTokenWhereUniqueInput | Prisma.RefreshTokenWhereUniqueInput[]
+  update?: Prisma.RefreshTokenUpdateWithWhereUniqueWithoutLogin_logInput | Prisma.RefreshTokenUpdateWithWhereUniqueWithoutLogin_logInput[]
+  updateMany?: Prisma.RefreshTokenUpdateManyWithWhereWithoutLogin_logInput | Prisma.RefreshTokenUpdateManyWithWhereWithoutLogin_logInput[]
+  deleteMany?: Prisma.RefreshTokenScalarWhereInput | Prisma.RefreshTokenScalarWhereInput[]
+}
+
+export type RefreshTokenUncheckedUpdateManyWithoutLogin_logNestedInput = {
+  create?: Prisma.XOR<Prisma.RefreshTokenCreateWithoutLogin_logInput, Prisma.RefreshTokenUncheckedCreateWithoutLogin_logInput> | Prisma.RefreshTokenCreateWithoutLogin_logInput[] | Prisma.RefreshTokenUncheckedCreateWithoutLogin_logInput[]
+  connectOrCreate?: Prisma.RefreshTokenCreateOrConnectWithoutLogin_logInput | Prisma.RefreshTokenCreateOrConnectWithoutLogin_logInput[]
+  upsert?: Prisma.RefreshTokenUpsertWithWhereUniqueWithoutLogin_logInput | Prisma.RefreshTokenUpsertWithWhereUniqueWithoutLogin_logInput[]
+  createMany?: Prisma.RefreshTokenCreateManyLogin_logInputEnvelope
+  set?: Prisma.RefreshTokenWhereUniqueInput | Prisma.RefreshTokenWhereUniqueInput[]
+  disconnect?: Prisma.RefreshTokenWhereUniqueInput | Prisma.RefreshTokenWhereUniqueInput[]
+  delete?: Prisma.RefreshTokenWhereUniqueInput | Prisma.RefreshTokenWhereUniqueInput[]
+  connect?: Prisma.RefreshTokenWhereUniqueInput | Prisma.RefreshTokenWhereUniqueInput[]
+  update?: Prisma.RefreshTokenUpdateWithWhereUniqueWithoutLogin_logInput | Prisma.RefreshTokenUpdateWithWhereUniqueWithoutLogin_logInput[]
+  updateMany?: Prisma.RefreshTokenUpdateManyWithWhereWithoutLogin_logInput | Prisma.RefreshTokenUpdateManyWithWhereWithoutLogin_logInput[]
+  deleteMany?: Prisma.RefreshTokenScalarWhereInput | Prisma.RefreshTokenScalarWhereInput[]
+}
+
+export type NullableBigIntFieldUpdateOperationsInput = {
+  set?: bigint | number | null
+  increment?: bigint | number
+  decrement?: bigint | number
+  multiply?: bigint | number
+  divide?: bigint | number
+}
+
 export type RefreshTokenCreateWithoutUserInput = {
   id?: bigint | number
   token_hash: string
   expires_at: Date | string
   revoked_at?: Date | string | null
   created_at?: Date | string
+  login_log?: Prisma.LoginLogCreateNestedOneWithoutRefresh_tokensInput
 }
 
 export type RefreshTokenUncheckedCreateWithoutUserInput = {
   id?: bigint | number
+  login_log_id?: bigint | number | null
   token_hash: string
   expires_at: Date | string
   revoked_at?: Date | string | null
@@ -486,14 +568,60 @@ export type RefreshTokenScalarWhereInput = {
   NOT?: Prisma.RefreshTokenScalarWhereInput | Prisma.RefreshTokenScalarWhereInput[]
   id?: Prisma.BigIntFilter<"RefreshToken"> | bigint | number
   user_id?: Prisma.IntFilter<"RefreshToken"> | number
+  login_log_id?: Prisma.BigIntNullableFilter<"RefreshToken"> | bigint | number | null
   token_hash?: Prisma.StringFilter<"RefreshToken"> | string
   expires_at?: Prisma.DateTimeFilter<"RefreshToken"> | Date | string
   revoked_at?: Prisma.DateTimeNullableFilter<"RefreshToken"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"RefreshToken"> | Date | string
 }
 
+export type RefreshTokenCreateWithoutLogin_logInput = {
+  id?: bigint | number
+  token_hash: string
+  expires_at: Date | string
+  revoked_at?: Date | string | null
+  created_at?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutRefresh_tokensInput
+}
+
+export type RefreshTokenUncheckedCreateWithoutLogin_logInput = {
+  id?: bigint | number
+  user_id: number
+  token_hash: string
+  expires_at: Date | string
+  revoked_at?: Date | string | null
+  created_at?: Date | string
+}
+
+export type RefreshTokenCreateOrConnectWithoutLogin_logInput = {
+  where: Prisma.RefreshTokenWhereUniqueInput
+  create: Prisma.XOR<Prisma.RefreshTokenCreateWithoutLogin_logInput, Prisma.RefreshTokenUncheckedCreateWithoutLogin_logInput>
+}
+
+export type RefreshTokenCreateManyLogin_logInputEnvelope = {
+  data: Prisma.RefreshTokenCreateManyLogin_logInput | Prisma.RefreshTokenCreateManyLogin_logInput[]
+  skipDuplicates?: boolean
+}
+
+export type RefreshTokenUpsertWithWhereUniqueWithoutLogin_logInput = {
+  where: Prisma.RefreshTokenWhereUniqueInput
+  update: Prisma.XOR<Prisma.RefreshTokenUpdateWithoutLogin_logInput, Prisma.RefreshTokenUncheckedUpdateWithoutLogin_logInput>
+  create: Prisma.XOR<Prisma.RefreshTokenCreateWithoutLogin_logInput, Prisma.RefreshTokenUncheckedCreateWithoutLogin_logInput>
+}
+
+export type RefreshTokenUpdateWithWhereUniqueWithoutLogin_logInput = {
+  where: Prisma.RefreshTokenWhereUniqueInput
+  data: Prisma.XOR<Prisma.RefreshTokenUpdateWithoutLogin_logInput, Prisma.RefreshTokenUncheckedUpdateWithoutLogin_logInput>
+}
+
+export type RefreshTokenUpdateManyWithWhereWithoutLogin_logInput = {
+  where: Prisma.RefreshTokenScalarWhereInput
+  data: Prisma.XOR<Prisma.RefreshTokenUpdateManyMutationInput, Prisma.RefreshTokenUncheckedUpdateManyWithoutLogin_logInput>
+}
+
 export type RefreshTokenCreateManyUserInput = {
   id?: bigint | number
+  login_log_id?: bigint | number | null
   token_hash: string
   expires_at: Date | string
   revoked_at?: Date | string | null
@@ -506,10 +634,12 @@ export type RefreshTokenUpdateWithoutUserInput = {
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  login_log?: Prisma.LoginLogUpdateOneWithoutRefresh_tokensNestedInput
 }
 
 export type RefreshTokenUncheckedUpdateWithoutUserInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  login_log_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   token_hash?: Prisma.StringFieldUpdateOperationsInput | string
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -518,6 +648,43 @@ export type RefreshTokenUncheckedUpdateWithoutUserInput = {
 
 export type RefreshTokenUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  login_log_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  token_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type RefreshTokenCreateManyLogin_logInput = {
+  id?: bigint | number
+  user_id: number
+  token_hash: string
+  expires_at: Date | string
+  revoked_at?: Date | string | null
+  created_at?: Date | string
+}
+
+export type RefreshTokenUpdateWithoutLogin_logInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  token_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutRefresh_tokensNestedInput
+}
+
+export type RefreshTokenUncheckedUpdateWithoutLogin_logInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  user_id?: Prisma.IntFieldUpdateOperationsInput | number
+  token_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type RefreshTokenUncheckedUpdateManyWithoutLogin_logInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   token_hash?: Prisma.StringFieldUpdateOperationsInput | string
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revoked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -529,11 +696,13 @@ export type RefreshTokenUncheckedUpdateManyWithoutUserInput = {
 export type RefreshTokenSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   user_id?: boolean
+  login_log_id?: boolean
   token_hash?: boolean
   expires_at?: boolean
   revoked_at?: boolean
   created_at?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  login_log?: boolean | Prisma.RefreshToken$login_logArgs<ExtArgs>
 }, ExtArgs["result"]["refreshToken"]>
 
 
@@ -541,25 +710,29 @@ export type RefreshTokenSelect<ExtArgs extends runtime.Types.Extensions.Internal
 export type RefreshTokenSelectScalar = {
   id?: boolean
   user_id?: boolean
+  login_log_id?: boolean
   token_hash?: boolean
   expires_at?: boolean
   revoked_at?: boolean
   created_at?: boolean
 }
 
-export type RefreshTokenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "token_hash" | "expires_at" | "revoked_at" | "created_at", ExtArgs["result"]["refreshToken"]>
+export type RefreshTokenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "login_log_id" | "token_hash" | "expires_at" | "revoked_at" | "created_at", ExtArgs["result"]["refreshToken"]>
 export type RefreshTokenInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  login_log?: boolean | Prisma.RefreshToken$login_logArgs<ExtArgs>
 }
 
 export type $RefreshTokenPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "RefreshToken"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    login_log: Prisma.$LoginLogPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
     user_id: number
+    login_log_id: bigint | null
     token_hash: string
     expires_at: Date
     revoked_at: Date | null
@@ -905,6 +1078,7 @@ readonly fields: RefreshTokenFieldRefs;
 export interface Prisma__RefreshTokenClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  login_log<T extends Prisma.RefreshToken$login_logArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RefreshToken$login_logArgs<ExtArgs>>): Prisma.Prisma__LoginLogClient<runtime.Types.Result.GetResult<Prisma.$LoginLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -936,6 +1110,7 @@ export interface Prisma__RefreshTokenClient<T, Null = never, ExtArgs extends run
 export interface RefreshTokenFieldRefs {
   readonly id: Prisma.FieldRef<"RefreshToken", 'BigInt'>
   readonly user_id: Prisma.FieldRef<"RefreshToken", 'Int'>
+  readonly login_log_id: Prisma.FieldRef<"RefreshToken", 'BigInt'>
   readonly token_hash: Prisma.FieldRef<"RefreshToken", 'String'>
   readonly expires_at: Prisma.FieldRef<"RefreshToken", 'DateTime'>
   readonly revoked_at: Prisma.FieldRef<"RefreshToken", 'DateTime'>
@@ -1285,6 +1460,25 @@ export type RefreshTokenDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many RefreshTokens to delete.
    */
   limit?: number
+}
+
+/**
+ * RefreshToken.login_log
+ */
+export type RefreshToken$login_logArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LoginLog
+   */
+  select?: Prisma.LoginLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LoginLog
+   */
+  omit?: Prisma.LoginLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LoginLogInclude<ExtArgs> | null
+  where?: Prisma.LoginLogWhereInput
 }
 
 /**

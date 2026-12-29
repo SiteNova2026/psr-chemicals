@@ -12,15 +12,27 @@ import { hashToken } from "../../lib/token-hash";
 
 import type { LoginInput } from "./auth.validator";
 import { verifyRefreshToken } from "../../lib/jwt";
+import { getDeviceInfo } from "../../lib/device-info";
 
 class AuthService {
-    async login(input: LoginInput) {
+    async login(input: LoginInput, metadata: {
+        ipAddress: string | null;
+        userAgent: string | null;
+    }) {
         const email = input.email.toLowerCase();
 
         // 1. Find user
         const user = await authRepository.findUserByEmail(email);
 
+
         if (!user) {
+            await authRepository.createFailedLoginLog({
+                userId: null,
+                ipAddress: metadata.ipAddress,
+                userAgent: metadata.userAgent,
+                failureReason: "Invalid credentials",
+            });
+
             throw new Error("Invalid email or password");
         }
 
@@ -30,14 +42,44 @@ class AuthService {
             input.password
         );
 
+
         if (!isPasswordValid) {
+            await authRepository.createFailedLoginLog({
+                userId: user.id,
+                ipAddress: metadata.ipAddress,
+                userAgent: metadata.userAgent,
+                failureReason: "Invalid credentials",
+            });
+
             throw new Error("Invalid email or password");
         }
 
-        // 3. Verify allowed role
         if (user.role !== "admin" && user.role !== "super_admin") {
-            throw new Error("Admin access required");
+            await authRepository.createFailedLoginLog({
+                userId: user.id,
+                ipAddress: metadata.ipAddress,
+                userAgent: metadata.userAgent,
+                failureReason: "Admin access required",
+            });
+
+            throw new Error("Invalid email or password");
         }
+
+        const deviceInfo = getDeviceInfo(metadata.userAgent);
+
+
+        const loginLog = await authRepository.createLoginLog({
+            userId: user.id,
+            ipAddress: metadata.ipAddress,
+            deviceName: deviceInfo.deviceName,
+            deviceType: deviceInfo.deviceType,
+            browser: deviceInfo.browser,
+            browserVersion: deviceInfo.browserVersion,
+            operatingSystem: deviceInfo.operatingSystem,
+            osVersion: deviceInfo.osVersion,
+            userAgent: metadata.userAgent,
+        });
+
 
         // 4. Generate JWT tokens
         const payload = {
@@ -55,7 +97,8 @@ class AuthService {
         // 6. Save refresh token hash
         await authRepository.createRefreshToken({
             userId: user.id,
-            tokenHash,
+            loginLogId: loginLog.id,
+            tokenHash: hashToken(refreshToken),
             expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
         });
 
@@ -127,11 +170,13 @@ class AuthService {
     }
 
     async logout(refreshToken?: string) {
-        if (!refreshToken) return;
+        if (!refreshToken) {
+            return;
+        }
 
         const tokenHash = hashToken(refreshToken);
 
-        await authRepository.revokeRefreshToken(tokenHash);
+        await authRepository.logoutSession(tokenHash);
     }
 }
 

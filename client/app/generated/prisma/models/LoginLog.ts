@@ -252,7 +252,7 @@ export type LoginLogGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 export type LoginLogGroupByOutputType = {
   id: bigint
   user_id: number
-  ip_address: string
+  ip_address: string | null
   mac_address: string | null
   device_name: string | null
   device_type: string | null
@@ -294,7 +294,7 @@ export type LoginLogWhereInput = {
   NOT?: Prisma.LoginLogWhereInput | Prisma.LoginLogWhereInput[]
   id?: Prisma.BigIntFilter<"LoginLog"> | bigint | number
   user_id?: Prisma.IntFilter<"LoginLog"> | number
-  ip_address?: Prisma.StringFilter<"LoginLog"> | string
+  ip_address?: Prisma.StringNullableFilter<"LoginLog"> | string | null
   mac_address?: Prisma.StringNullableFilter<"LoginLog"> | string | null
   device_name?: Prisma.StringNullableFilter<"LoginLog"> | string | null
   device_type?: Prisma.StringNullableFilter<"LoginLog"> | string | null
@@ -309,12 +309,13 @@ export type LoginLogWhereInput = {
   user_agent?: Prisma.StringNullableFilter<"LoginLog"> | string | null
   created_at?: Prisma.DateTimeFilter<"LoginLog"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  refresh_tokens?: Prisma.RefreshTokenListRelationFilter
 }
 
 export type LoginLogOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
-  ip_address?: Prisma.SortOrder
+  ip_address?: Prisma.SortOrderInput | Prisma.SortOrder
   mac_address?: Prisma.SortOrderInput | Prisma.SortOrder
   device_name?: Prisma.SortOrderInput | Prisma.SortOrder
   device_type?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -329,6 +330,7 @@ export type LoginLogOrderByWithRelationInput = {
   user_agent?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  refresh_tokens?: Prisma.RefreshTokenOrderByRelationAggregateInput
   _relevance?: Prisma.LoginLogOrderByRelevanceInput
 }
 
@@ -338,7 +340,7 @@ export type LoginLogWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.LoginLogWhereInput[]
   NOT?: Prisma.LoginLogWhereInput | Prisma.LoginLogWhereInput[]
   user_id?: Prisma.IntFilter<"LoginLog"> | number
-  ip_address?: Prisma.StringFilter<"LoginLog"> | string
+  ip_address?: Prisma.StringNullableFilter<"LoginLog"> | string | null
   mac_address?: Prisma.StringNullableFilter<"LoginLog"> | string | null
   device_name?: Prisma.StringNullableFilter<"LoginLog"> | string | null
   device_type?: Prisma.StringNullableFilter<"LoginLog"> | string | null
@@ -353,12 +355,13 @@ export type LoginLogWhereUniqueInput = Prisma.AtLeast<{
   user_agent?: Prisma.StringNullableFilter<"LoginLog"> | string | null
   created_at?: Prisma.DateTimeFilter<"LoginLog"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  refresh_tokens?: Prisma.RefreshTokenListRelationFilter
 }, "id">
 
 export type LoginLogOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
-  ip_address?: Prisma.SortOrder
+  ip_address?: Prisma.SortOrderInput | Prisma.SortOrder
   mac_address?: Prisma.SortOrderInput | Prisma.SortOrder
   device_name?: Prisma.SortOrderInput | Prisma.SortOrder
   device_type?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -385,7 +388,7 @@ export type LoginLogScalarWhereWithAggregatesInput = {
   NOT?: Prisma.LoginLogScalarWhereWithAggregatesInput | Prisma.LoginLogScalarWhereWithAggregatesInput[]
   id?: Prisma.BigIntWithAggregatesFilter<"LoginLog"> | bigint | number
   user_id?: Prisma.IntWithAggregatesFilter<"LoginLog"> | number
-  ip_address?: Prisma.StringWithAggregatesFilter<"LoginLog"> | string
+  ip_address?: Prisma.StringNullableWithAggregatesFilter<"LoginLog"> | string | null
   mac_address?: Prisma.StringNullableWithAggregatesFilter<"LoginLog"> | string | null
   device_name?: Prisma.StringNullableWithAggregatesFilter<"LoginLog"> | string | null
   device_type?: Prisma.StringNullableWithAggregatesFilter<"LoginLog"> | string | null
@@ -403,7 +406,7 @@ export type LoginLogScalarWhereWithAggregatesInput = {
 
 export type LoginLogCreateInput = {
   id?: bigint | number
-  ip_address: string
+  ip_address?: string | null
   mac_address?: string | null
   device_name?: string | null
   device_type?: string | null
@@ -418,12 +421,13 @@ export type LoginLogCreateInput = {
   user_agent?: string | null
   created_at?: Date | string
   user: Prisma.UserCreateNestedOneWithoutLogin_logsInput
+  refresh_tokens?: Prisma.RefreshTokenCreateNestedManyWithoutLogin_logInput
 }
 
 export type LoginLogUncheckedCreateInput = {
   id?: bigint | number
   user_id: number
-  ip_address: string
+  ip_address?: string | null
   mac_address?: string | null
   device_name?: string | null
   device_type?: string | null
@@ -437,11 +441,12 @@ export type LoginLogUncheckedCreateInput = {
   failure_reason?: string | null
   user_agent?: string | null
   created_at?: Date | string
+  refresh_tokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutLogin_logInput
 }
 
 export type LoginLogUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  ip_address?: Prisma.StringFieldUpdateOperationsInput | string
+  ip_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mac_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -456,12 +461,13 @@ export type LoginLogUpdateInput = {
   user_agent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutLogin_logsNestedInput
+  refresh_tokens?: Prisma.RefreshTokenUpdateManyWithoutLogin_logNestedInput
 }
 
 export type LoginLogUncheckedUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
-  ip_address?: Prisma.StringFieldUpdateOperationsInput | string
+  ip_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mac_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -475,12 +481,13 @@ export type LoginLogUncheckedUpdateInput = {
   failure_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user_agent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refresh_tokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutLogin_logNestedInput
 }
 
 export type LoginLogCreateManyInput = {
   id?: bigint | number
   user_id: number
-  ip_address: string
+  ip_address?: string | null
   mac_address?: string | null
   device_name?: string | null
   device_type?: string | null
@@ -498,7 +505,7 @@ export type LoginLogCreateManyInput = {
 
 export type LoginLogUpdateManyMutationInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  ip_address?: Prisma.StringFieldUpdateOperationsInput | string
+  ip_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mac_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -517,7 +524,7 @@ export type LoginLogUpdateManyMutationInput = {
 export type LoginLogUncheckedUpdateManyInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
-  ip_address?: Prisma.StringFieldUpdateOperationsInput | string
+  ip_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mac_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -616,6 +623,11 @@ export type LoginLogSumOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
 }
 
+export type LoginLogNullableScalarRelationFilter = {
+  is?: Prisma.LoginLogWhereInput | null
+  isNot?: Prisma.LoginLogWhereInput | null
+}
+
 export type LoginLogCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.LoginLogCreateWithoutUserInput, Prisma.LoginLogUncheckedCreateWithoutUserInput> | Prisma.LoginLogCreateWithoutUserInput[] | Prisma.LoginLogUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.LoginLogCreateOrConnectWithoutUserInput | Prisma.LoginLogCreateOrConnectWithoutUserInput[]
@@ -670,9 +682,25 @@ export type EnumLoginStatusFieldUpdateOperationsInput = {
   set?: $Enums.LoginStatus
 }
 
+export type LoginLogCreateNestedOneWithoutRefresh_tokensInput = {
+  create?: Prisma.XOR<Prisma.LoginLogCreateWithoutRefresh_tokensInput, Prisma.LoginLogUncheckedCreateWithoutRefresh_tokensInput>
+  connectOrCreate?: Prisma.LoginLogCreateOrConnectWithoutRefresh_tokensInput
+  connect?: Prisma.LoginLogWhereUniqueInput
+}
+
+export type LoginLogUpdateOneWithoutRefresh_tokensNestedInput = {
+  create?: Prisma.XOR<Prisma.LoginLogCreateWithoutRefresh_tokensInput, Prisma.LoginLogUncheckedCreateWithoutRefresh_tokensInput>
+  connectOrCreate?: Prisma.LoginLogCreateOrConnectWithoutRefresh_tokensInput
+  upsert?: Prisma.LoginLogUpsertWithoutRefresh_tokensInput
+  disconnect?: Prisma.LoginLogWhereInput | boolean
+  delete?: Prisma.LoginLogWhereInput | boolean
+  connect?: Prisma.LoginLogWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LoginLogUpdateToOneWithWhereWithoutRefresh_tokensInput, Prisma.LoginLogUpdateWithoutRefresh_tokensInput>, Prisma.LoginLogUncheckedUpdateWithoutRefresh_tokensInput>
+}
+
 export type LoginLogCreateWithoutUserInput = {
   id?: bigint | number
-  ip_address: string
+  ip_address?: string | null
   mac_address?: string | null
   device_name?: string | null
   device_type?: string | null
@@ -686,11 +714,12 @@ export type LoginLogCreateWithoutUserInput = {
   failure_reason?: string | null
   user_agent?: string | null
   created_at?: Date | string
+  refresh_tokens?: Prisma.RefreshTokenCreateNestedManyWithoutLogin_logInput
 }
 
 export type LoginLogUncheckedCreateWithoutUserInput = {
   id?: bigint | number
-  ip_address: string
+  ip_address?: string | null
   mac_address?: string | null
   device_name?: string | null
   device_type?: string | null
@@ -704,6 +733,7 @@ export type LoginLogUncheckedCreateWithoutUserInput = {
   failure_reason?: string | null
   user_agent?: string | null
   created_at?: Date | string
+  refresh_tokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutLogin_logInput
 }
 
 export type LoginLogCreateOrConnectWithoutUserInput = {
@@ -738,7 +768,7 @@ export type LoginLogScalarWhereInput = {
   NOT?: Prisma.LoginLogScalarWhereInput | Prisma.LoginLogScalarWhereInput[]
   id?: Prisma.BigIntFilter<"LoginLog"> | bigint | number
   user_id?: Prisma.IntFilter<"LoginLog"> | number
-  ip_address?: Prisma.StringFilter<"LoginLog"> | string
+  ip_address?: Prisma.StringNullableFilter<"LoginLog"> | string | null
   mac_address?: Prisma.StringNullableFilter<"LoginLog"> | string | null
   device_name?: Prisma.StringNullableFilter<"LoginLog"> | string | null
   device_type?: Prisma.StringNullableFilter<"LoginLog"> | string | null
@@ -754,9 +784,101 @@ export type LoginLogScalarWhereInput = {
   created_at?: Prisma.DateTimeFilter<"LoginLog"> | Date | string
 }
 
+export type LoginLogCreateWithoutRefresh_tokensInput = {
+  id?: bigint | number
+  ip_address?: string | null
+  mac_address?: string | null
+  device_name?: string | null
+  device_type?: string | null
+  browser?: string | null
+  browser_version?: string | null
+  operating_system?: string | null
+  os_version?: string | null
+  login_at?: Date | string
+  logout_at?: Date | string | null
+  login_status?: $Enums.LoginStatus
+  failure_reason?: string | null
+  user_agent?: string | null
+  created_at?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutLogin_logsInput
+}
+
+export type LoginLogUncheckedCreateWithoutRefresh_tokensInput = {
+  id?: bigint | number
+  user_id: number
+  ip_address?: string | null
+  mac_address?: string | null
+  device_name?: string | null
+  device_type?: string | null
+  browser?: string | null
+  browser_version?: string | null
+  operating_system?: string | null
+  os_version?: string | null
+  login_at?: Date | string
+  logout_at?: Date | string | null
+  login_status?: $Enums.LoginStatus
+  failure_reason?: string | null
+  user_agent?: string | null
+  created_at?: Date | string
+}
+
+export type LoginLogCreateOrConnectWithoutRefresh_tokensInput = {
+  where: Prisma.LoginLogWhereUniqueInput
+  create: Prisma.XOR<Prisma.LoginLogCreateWithoutRefresh_tokensInput, Prisma.LoginLogUncheckedCreateWithoutRefresh_tokensInput>
+}
+
+export type LoginLogUpsertWithoutRefresh_tokensInput = {
+  update: Prisma.XOR<Prisma.LoginLogUpdateWithoutRefresh_tokensInput, Prisma.LoginLogUncheckedUpdateWithoutRefresh_tokensInput>
+  create: Prisma.XOR<Prisma.LoginLogCreateWithoutRefresh_tokensInput, Prisma.LoginLogUncheckedCreateWithoutRefresh_tokensInput>
+  where?: Prisma.LoginLogWhereInput
+}
+
+export type LoginLogUpdateToOneWithWhereWithoutRefresh_tokensInput = {
+  where?: Prisma.LoginLogWhereInput
+  data: Prisma.XOR<Prisma.LoginLogUpdateWithoutRefresh_tokensInput, Prisma.LoginLogUncheckedUpdateWithoutRefresh_tokensInput>
+}
+
+export type LoginLogUpdateWithoutRefresh_tokensInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  ip_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mac_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  device_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  device_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  browser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  browser_version?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operating_system?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  os_version?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  logout_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  login_status?: Prisma.EnumLoginStatusFieldUpdateOperationsInput | $Enums.LoginStatus
+  failure_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user_agent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutLogin_logsNestedInput
+}
+
+export type LoginLogUncheckedUpdateWithoutRefresh_tokensInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  user_id?: Prisma.IntFieldUpdateOperationsInput | number
+  ip_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mac_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  device_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  device_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  browser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  browser_version?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operating_system?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  os_version?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  logout_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  login_status?: Prisma.EnumLoginStatusFieldUpdateOperationsInput | $Enums.LoginStatus
+  failure_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user_agent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type LoginLogCreateManyUserInput = {
   id?: bigint | number
-  ip_address: string
+  ip_address?: string | null
   mac_address?: string | null
   device_name?: string | null
   device_type?: string | null
@@ -774,7 +896,7 @@ export type LoginLogCreateManyUserInput = {
 
 export type LoginLogUpdateWithoutUserInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  ip_address?: Prisma.StringFieldUpdateOperationsInput | string
+  ip_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mac_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -788,11 +910,12 @@ export type LoginLogUpdateWithoutUserInput = {
   failure_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user_agent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refresh_tokens?: Prisma.RefreshTokenUpdateManyWithoutLogin_logNestedInput
 }
 
 export type LoginLogUncheckedUpdateWithoutUserInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  ip_address?: Prisma.StringFieldUpdateOperationsInput | string
+  ip_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mac_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -806,11 +929,12 @@ export type LoginLogUncheckedUpdateWithoutUserInput = {
   failure_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user_agent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refresh_tokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutLogin_logNestedInput
 }
 
 export type LoginLogUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  ip_address?: Prisma.StringFieldUpdateOperationsInput | string
+  ip_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mac_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   device_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -826,6 +950,35 @@ export type LoginLogUncheckedUpdateManyWithoutUserInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type LoginLogCountOutputType
+ */
+
+export type LoginLogCountOutputType = {
+  refresh_tokens: number
+}
+
+export type LoginLogCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  refresh_tokens?: boolean | LoginLogCountOutputTypeCountRefresh_tokensArgs
+}
+
+/**
+ * LoginLogCountOutputType without action
+ */
+export type LoginLogCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LoginLogCountOutputType
+   */
+  select?: Prisma.LoginLogCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * LoginLogCountOutputType without action
+ */
+export type LoginLogCountOutputTypeCountRefresh_tokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RefreshTokenWhereInput
+}
 
 
 export type LoginLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -846,6 +999,8 @@ export type LoginLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   user_agent?: boolean
   created_at?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  refresh_tokens?: boolean | Prisma.LoginLog$refresh_tokensArgs<ExtArgs>
+  _count?: boolean | Prisma.LoginLogCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["loginLog"]>
 
 
@@ -872,17 +1027,20 @@ export type LoginLogSelectScalar = {
 export type LoginLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "ip_address" | "mac_address" | "device_name" | "device_type" | "browser" | "browser_version" | "operating_system" | "os_version" | "login_at" | "logout_at" | "login_status" | "failure_reason" | "user_agent" | "created_at", ExtArgs["result"]["loginLog"]>
 export type LoginLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  refresh_tokens?: boolean | Prisma.LoginLog$refresh_tokensArgs<ExtArgs>
+  _count?: boolean | Prisma.LoginLogCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $LoginLogPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "LoginLog"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    refresh_tokens: Prisma.$RefreshTokenPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
     user_id: number
-    ip_address: string
+    ip_address: string | null
     mac_address: string | null
     device_name: string | null
     device_type: string | null
@@ -1237,6 +1395,7 @@ readonly fields: LoginLogFieldRefs;
 export interface Prisma__LoginLogClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  refresh_tokens<T extends Prisma.LoginLog$refresh_tokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LoginLog$refresh_tokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1627,6 +1786,30 @@ export type LoginLogDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many LoginLogs to delete.
    */
   limit?: number
+}
+
+/**
+ * LoginLog.refresh_tokens
+ */
+export type LoginLog$refresh_tokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RefreshToken
+   */
+  select?: Prisma.RefreshTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RefreshToken
+   */
+  omit?: Prisma.RefreshTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RefreshTokenInclude<ExtArgs> | null
+  where?: Prisma.RefreshTokenWhereInput
+  orderBy?: Prisma.RefreshTokenOrderByWithRelationInput | Prisma.RefreshTokenOrderByWithRelationInput[]
+  cursor?: Prisma.RefreshTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RefreshTokenScalarFieldEnum | Prisma.RefreshTokenScalarFieldEnum[]
 }
 
 /**

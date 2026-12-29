@@ -1096,6 +1096,7 @@ export type LoginLogScalarFieldEnum = (typeof LoginLogScalarFieldEnum)[keyof typ
 export const RefreshTokenScalarFieldEnum = {
   id: 'id',
   user_id: 'user_id',
+  login_log_id: 'login_log_id',
   token_hash: 'token_hash',
   expires_at: 'expires_at',
   revoked_at: 'revoked_at',

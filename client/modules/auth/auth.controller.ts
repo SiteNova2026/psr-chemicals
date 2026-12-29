@@ -22,8 +22,21 @@ class AuthController {
 
             const validatedData = loginSchema.parse(body);
 
-            const result = await authService.login(validatedData);
+            const forwardedFor = request.headers.get("x-forwarded-for");
 
+            const ipAddress =
+                forwardedFor?.split(",")[0]?.trim() ||
+                request.headers.get("x-real-ip") ||
+                null;
+
+            const userAgent = request.headers.get("user-agent");
+
+            const result = await authService.login(validatedData,{
+                ipAddress,
+                userAgent,
+            });
+
+        
             const response = NextResponse.json(
                 {
                     success: true,
@@ -112,11 +125,18 @@ class AuthController {
             console.error("Logout error:", error);
 
             return NextResponse.json(
-                { success: false, message: "Logout failed" },
-                { status: HttpStatus.INTERNAL_SERVER_ERROR }
+                {
+                    success: false,
+                    message: "Logout failed",
+                },
+                {
+                    status: HttpStatus.INTERNAL_SERVER_ERROR,
+                }
             );
         }
     }
+
+    
     async refresh(request: NextRequest) {
         try {
             const refreshToken = request.cookies.get(REFRESH_COOKIE)?.value;
