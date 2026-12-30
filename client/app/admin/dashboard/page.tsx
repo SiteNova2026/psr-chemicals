@@ -1,5 +1,5 @@
-export default function Dashboard() {
-    return (
-        <p>Dashboard page</p>
-    )
+import AdminScreens from "../../components/admin/AdminScreens";
+
+export default function DashboardPage() {
+    return <AdminScreens section="dashboard" />;
 }
