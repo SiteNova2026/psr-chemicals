@@ -1,12 +1,12 @@
-// Admin login: design only. Uses your global tokens where they exist.
+// Shared admin authentication styles.
 .admin-login {
-    --al-green: var(--green, #0f3d2e);
-    --al-green-deep: #0b2f23;
-    --al-gold: #d9a84f;
-    --al-bg: #f8f7f4;
-    --al-line: #e3e1da;
-    --al-ink: #14201b;
-    --al-muted: #5d6b64;
+    --al-green: var(--green);
+    --al-green-deep: var(--dark-green);
+    --al-gold: var(--secondary);
+    --al-bg: var(--primary);
+    --al-line: var(--border-color);
+    --al-ink: var(--black);
+    --al-muted: var(--primary-light);
 
     min-height: 100vh;
     display: grid;
@@ -46,95 +46,95 @@
     }
 
 
-        .admin-login-tabs a {
-            min-height: 38px;
-            display: grid;
-            place-items: center;
-            border-radius: 9px;
-            color: var(--al-muted);
-            font-size: 13px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: background 0.2s, color 0.2s;
-    
-            &:hover {
-                color: var(--al-ink);
-            }
-    
-            &.is-active {
-                background: #fff;
-                color: var(--al-ink);
-                font-weight: 600;
-                box-shadow: 0 1px 2px rgba(20, 32, 27, 0.12);
-            }
-    
-            &:focus-visible {
-                outline: 3px solid rgba(15, 61, 46, 0.35);
-                outline-offset: 2px;
-            }
+    .admin-login-tabs a {
+        min-height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        color: var(--al-muted);
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s, color 0.2s;
+
+        &:hover {
+            color: var(--al-ink);
         }
-    
-        .admin-back-link {
-            width: fit-content;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: -6px;
-            color: var(--al-muted);
-            font-size: 13px;
-            text-decoration: none;
-            transition: color 0.2s;
-    
-            svg {
-                width: 15px;
-                height: 15px;
-                transition: transform 0.2s;
-            }
-    
-            &:hover {
-                color: var(--al-green);
-    
-                svg {
-                    transform: translateX(-3px);
-                }
-            }
-    
-            &:focus-visible {
-                outline: 3px solid rgba(15, 61, 46, 0.35);
-                outline-offset: 2px;
-                border-radius: 6px;
-            }
-        }
-    
-        .admin-login-heading {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-    
-            .admin-login-sub {
-                margin: 0;
-            }
-        }
-    
-        .admin-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-    
-        // outlined version of the main button
-        .admin-submit-outline {
-            border: 1px solid var(--al-line);
+
+        &.is-active {
             background: #fff;
             color: var(--al-ink);
-            text-decoration: none;
-    
-            &:hover {
-                border-color: var(--al-green);
-                background: #f4f7f5;
-                color: var(--al-green);
+            font-weight: 600;
+            box-shadow: 0 1px 2px rgba(20, 32, 27, 0.12);
+        }
+
+        &:focus-visible {
+            outline: 3px solid rgba(15, 61, 46, 0.35);
+            outline-offset: 2px;
+        }
+    }
+
+    .admin-back-link {
+        width: fit-content;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: -6px;
+        color: var(--al-muted);
+        font-size: 13px;
+        text-decoration: none;
+        transition: color 0.2s;
+
+        svg {
+            width: 15px;
+            height: 15px;
+            transition: transform 0.2s;
+        }
+
+        &:hover {
+            color: var(--al-green);
+
+            svg {
+                transform: translateX(-3px);
             }
         }
+
+        &:focus-visible {
+            outline: 3px solid rgba(15, 61, 46, 0.35);
+            outline-offset: 2px;
+            border-radius: 6px;
+        }
+    }
+
+    .admin-login-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .admin-login-sub {
+            margin: 0;
+        }
+    }
+
+    .admin-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    // outlined version of the main button
+    .admin-submit-outline {
+        border: 1px solid var(--al-line);
+        background: #fff;
+        color: var(--al-ink);
+        text-decoration: none;
+
+        &:hover {
+            border-color: var(--al-green);
+            background: #f4f7f5;
+            color: var(--al-green);
+        }
+    }
 
     .admin-login-logo {
         width: 40px;
@@ -201,14 +201,22 @@
 
     .admin-login-atoms {
         position: absolute;
-        right: -70px;
-        bottom: 44px;
-        width: 330px;
-        z-index: -1;
+        right: -60px;
+        bottom: 24px;
+        width: min(440px, 72%);
+        z-index: 0;
+        opacity: 0.72;
         pointer-events: none;
+
+        svg {
+            width: 100%;
+            height: auto;
+        }
     }
 
     .admin-login-address {
+        position: relative;
+        z-index: 1;
         margin: 0;
         font-size: 12px;
         color: rgba(255, 255, 255, 0.6);
@@ -236,31 +244,7 @@
         padding: 4px;
         border: 1px solid var(--al-line);
         border-radius: 12px;
-        background: #efeee9;
-
-        button {
-            min-height: 38px;
-            border: 0;
-            border-radius: 9px;
-            background: transparent;
-            color: var(--al-muted);
-            font: inherit;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.2s, color 0.2s;
-
-            &:hover {
-                color: var(--al-ink);
-            }
-
-            &.is-active {
-                background: #fff;
-                color: var(--al-ink);
-                font-weight: 600;
-                box-shadow: 0 1px 2px rgba(20, 32, 27, 0.12);
-            }
-        }
+        background: var(--al-bg);
     }
 
     .admin-login-card {

@@ -1,16 +1,6 @@
 import "../../app/styles/admin/AdminLogin.scss";
-import AtomPattern from "../components/common/AtomPattern";
+import AtomPattern, { lightOnDark } from "../components/common/AtomPattern";
 import Link from "next/link";
-
-
-// faint colours so your existing pattern sits quietly on the green panel
-const panelColors = {
-    atom: "rgba(255,255,255,.28)",
-    accent: "rgba(217,168,79,.75)",
-    bond: "rgba(255,255,255,.14)",
-    ring: "rgba(217,168,79,.4)",
-    ringFill: "rgba(217,168,79,.08)",
-};
 
 export default function AdminLogin() {
     return (
@@ -36,7 +26,7 @@ export default function AdminLogin() {
                 </div>
 
                 <div className="admin-login-atoms" aria-hidden="true">
-                    <AtomPattern name="hexagon"  />
+                    <AtomPattern name="diagonal" colors={lightOnDark} />
                 </div>
 
                 <p className="admin-login-address">North Korattur, Chennai – 600076</p>

@@ -1,14 +1,6 @@
 import Link from "next/link";
 import "../../app/styles/admin/AdminLogin.scss";
-import AtomPattern from "../components/common/AtomPattern";
-
-const panelColors = {
-    atom: "rgba(255,255,255,.28)",
-    accent: "rgba(217,168,79,.75)",
-    bond: "rgba(255,255,255,.14)",
-    ring: "rgba(217,168,79,.4)",
-    ringFill: "rgba(217,168,79,.08)",
-};
+import AtomPattern, { lightOnDark } from "../components/common/AtomPattern";
 
 export default function AdminForgotPassword() {
     return (
@@ -33,7 +25,7 @@ export default function AdminForgotPassword() {
                 </div>
 
                 <div className="admin-login-atoms" aria-hidden="true">
-                    <AtomPattern name="hexagon" colors={panelColors} />
+                    <AtomPattern name="diagonal" colors={lightOnDark} />
                 </div>
 
                 <p className="admin-login-address">North Korattur, Chennai – 600076</p>
