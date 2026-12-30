@@ -7,8 +7,8 @@ import { useEffect } from "react";
 
 type Section = "dashboard" | "products" | "categories" | "enquiries" | "settings";
 type ProductStatus = "Published" | "Unpublished" | "Draft";
-type Product = { name: string; detail: string; cas: string; category: string; division: string; status: ProductStatus };
-type Category = { name: string; description: string; division: string; products: number; updated: string; status: "Active" | "Inactive" };
+type Product = { name: string; detail: string; cas: string; category: string; division: string; status: ProductStatus; createdAt?: string;[key: string]: unknown };
+type Category = { name: string; description: string; division: string; products: number; updated: string; status: "Active" | "Inactive"; slug?: string };
 type EnquiryStatus = "New" | "In Review" | "Quoted" | "Closed";
 type Enquiry = { company: string; contact: string; location: string; chemical: string; volume: string; received: string; status: EnquiryStatus; email: string; phone: string };
 
@@ -97,6 +97,18 @@ export default function AdminScreens({ section }: { section: Section }) {
     const [selectedEnquiry, setSelectedEnquiry] = useState<Enquiry | null>(null);
     const [settingsSaved, setSettingsSaved] = useState(false);
 
+    useEffect(() => {
+        try {
+            const savedProducts = JSON.parse(window.localStorage.getItem("psr-admin-products") ?? "[]") as Product[];
+            const savedCategories = JSON.parse(window.localStorage.getItem("psr-admin-categories") ?? "[]") as Category[];
+            setProducts((current) => [...savedProducts, ...current.filter((item) => !savedProducts.some((saved) => saved.name === item.name))]);
+            setCategories((current) => [...savedCategories, ...current.filter((item) => !savedCategories.some((saved) => saved.name === item.name))]);
+        } catch {
+            window.localStorage.removeItem("psr-admin-products");
+            window.localStorage.removeItem("psr-admin-categories");
+        }
+    }, []);
+
     const filteredProducts = useMemo(() => products.filter((product) => {
         const matchesSearch = `${product.name} ${product.cas} ${product.detail}`.toLowerCase().includes(search.toLowerCase());
         return matchesSearch && (productCategory === "All Categories" || product.category === productCategory) && (productStatus === "All Statuses" || product.status === productStatus);
@@ -114,24 +126,44 @@ export default function AdminScreens({ section }: { section: Section }) {
     };
 
     return <>
-        <PageHeading section={section} action={section === "products" ? <button className="admin-primary-button" type="button" onClick={() => setProductDialog({ mode: "add", product: emptyProduct })}><Icon name="plus" />Add Product</button> : section === "categories" ? <button className="admin-primary-button" type="button" onClick={() => setCategoryDialog("new")}><Icon name="plus" />Add category</button> : undefined} />
+        <PageHeading section={section} action={section === "products" ? <Link className="admin-primary-button" href="/admin/products/new"><Icon name="plus" />Add Product</Link> : section === "categories" ? <Link className="admin-primary-button" href="/admin/categories/new"><Icon name="plus" />Add category</Link> : undefined} />
         {section === "dashboard" && <DashboardScreen products={products} enquiries={enquiries} onStatusChange={(enquiry, status) => setEnquiries((current) => current.map((item) => item === enquiry ? { ...item, status } : item))} />}
         {section === "products" && <ProductsScreen products={filteredProducts} categories={products.map((product) => product.category).filter((value, index, list) => list.indexOf(value) === index)} category={productCategory} status={productStatus} search={search} setSearch={setSearch} setCategory={setProductCategory} setStatus={setProductStatus} onPreview={setPreviewProduct} onEdit={(product) => setProductDialog({ mode: "edit", product })} onDelete={(product) => {
             if (product.status === "Published" && requiresProductDeleteConfirmation() && !window.confirm(`Delete published product "${product.name}"?`)) return;
-            setProducts((current) => current.filter((item) => item !== product));
-        }} onStatusChange={(product, status) => setProducts((current) => current.map((item) => item === product ? { ...item, status } : item))} />}
-        {section === "categories" && <CategoriesScreen categories={filteredCategories} search={search} division={divisionFilter} status={categoryStatus} setSearch={setSearch} setDivision={setDivisionFilter} setStatus={setCategoryStatus} onEdit={setCategoryDialog} onDelete={(category) => setCategories((current) => current.filter((item) => item !== category))} />}
+            setProducts((current) => {
+                const updated = current.filter((item) => item !== product);
+                window.localStorage.setItem("psr-admin-products", JSON.stringify(updated));
+                return updated;
+            });
+        }} onStatusChange={(product, status) => setProducts((current) => {
+            const updated = current.map((item) => item === product ? { ...item, status } : item);
+            window.localStorage.setItem("psr-admin-products", JSON.stringify(updated));
+            return updated;
+        })} />}
+        {section === "categories" && <CategoriesScreen categories={filteredCategories} search={search} division={divisionFilter} status={categoryStatus} setSearch={setSearch} setDivision={setDivisionFilter} setStatus={setCategoryStatus} onEdit={setCategoryDialog} onDelete={(category) => setCategories((current) => {
+            const updated = current.filter((item) => item !== category);
+            window.localStorage.setItem("psr-admin-categories", JSON.stringify(updated));
+            return updated;
+        })} />}
         {section === "enquiries" && <EnquiriesScreen enquiries={visibleEnquiries} allEnquiries={enquiries} filter={enquiryFilter} setFilter={setEnquiryFilter} onStatusChange={(enquiry, status) => setEnquiries((current) => current.map((item) => item === enquiry ? { ...item, status } : item))} onInspect={setSelectedEnquiry} />}
         {section === "settings" && <SettingsScreen onSave={() => { setSettingsSaved(true); showToast("Settings saved on this device."); }} saved={settingsSaved} />}
 
         {productDialog && <ProductEditor key={`${productDialog.mode}-${productDialog.product.name}`} product={productDialog.product} mode={productDialog.mode} onClose={() => setProductDialog(null)} onSave={(product) => {
-            setProducts((current) => productDialog.mode === "add" ? [...current, product] : current.map((item) => item === productDialog.product ? product : item));
+            setProducts((current) => {
+                const updated = productDialog.mode === "add" ? [...current, product] : current.map((item) => item === productDialog.product ? product : item);
+                window.localStorage.setItem("psr-admin-products", JSON.stringify(updated));
+                return updated;
+            });
             setProductDialog(null);
             showToast(productDialog.mode === "add" ? "Product added to this view." : "Product updated in this view.");
         }} />}
         {previewProduct && <Modal title="Product preview" onClose={() => setPreviewProduct(null)}><div className="admin-detail-list"><p><small>Chemical name</small><strong>{previewProduct.name}</strong></p><p><small>CAS number</small><strong>{previewProduct.cas}</strong></p><p><small>Category</small><strong>{previewProduct.category}</strong></p><p><small>Division</small><strong>{previewProduct.division}</strong></p><p><small>Product status</small><StatusPill status={previewProduct.status} /></p></div></Modal>}
         {categoryDialog && <CategoryEditor category={categoryDialog === "new" ? null : categoryDialog} onClose={() => setCategoryDialog(null)} onSave={(category) => {
-            setCategories((current) => categoryDialog === "new" ? [...current, category] : current.map((item) => item === categoryDialog ? category : item));
+            setCategories((current) => {
+                const updated = categoryDialog === "new" ? [...current, category] : current.map((item) => item === categoryDialog ? category : item);
+                window.localStorage.setItem("psr-admin-categories", JSON.stringify(updated));
+                return updated;
+            });
             setCategoryDialog(null);
             showToast("Category updated in this view.");
         }} />}
@@ -159,7 +191,7 @@ function DashboardScreen({ products, enquiries, onStatusChange }: { products: Pr
                 </tbody></table></div>
                 <div className="admin-mobile-list">{enquiries.slice(0, 4).map((enquiry) => <article key={enquiry.company}><div><strong>{enquiry.company}</strong><small>{enquiry.chemical}</small></div><select className={`admin-enquiry-select status-${enquiry.status.toLowerCase().replaceAll(" ", "-")}`} aria-label={`Status for ${enquiry.company}`} value={enquiry.status} onChange={(event) => onStatusChange(enquiry, event.target.value as EnquiryStatus)}><option>New</option><option>In Review</option><option>Quoted</option><option>Closed</option></select></article>)}</div>
             </section>
-            <section className="admin-panel admin-quick-panel"><h2>Quick Actions</h2><Link className="admin-quick-action" href="/admin/products"><span className="admin-quick-icon mint"><Icon name="plus" /></span><span><strong>Launch 5-Step Product Wizard</strong><small>Add chemical specs &amp; SDS</small></span><b>›</b></Link><Link className="admin-quick-action" href="/admin/products?status=Draft"><span className="admin-quick-icon gray"><Icon name="edit" /></span><span><strong>Publish Draft Products ({drafts})</strong><small>Review &amp; toggle live status</small></span><b>›</b></Link><Link className="admin-inline-link" href="/admin/enquiries">View all enquiries</Link></section>
+            <section className="admin-panel admin-quick-panel"><h2>Quick Actions</h2><Link className="admin-quick-action" href="/admin/products/new"><span className="admin-quick-icon mint"><Icon name="plus" /></span><span><strong>Launch 5-Step Product Wizard</strong><small>Add chemical specs &amp; SDS</small></span><b>›</b></Link><Link className="admin-quick-action" href="/admin/products?status=Draft"><span className="admin-quick-icon gray"><Icon name="edit" /></span><span><strong>Publish Draft Products ({drafts})</strong><small>Review &amp; toggle live status</small></span><b>›</b></Link><Link className="admin-inline-link" href="/admin/enquiries">View all enquiries</Link></section>
         </div>
     </>;
 }

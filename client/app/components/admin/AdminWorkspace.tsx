@@ -43,6 +43,7 @@ export default function AdminWorkspace({ admin, children }: Props) {
     const [noticeOpen, setNoticeOpen] = useState(false);
     const currentPage = navigation.find((item) => item.href === pathname);
     const initials = admin.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+    const isStandaloneCreatePage = pathname === "/admin/products/new" || pathname === "/admin/categories/new";
 
     const signOut = async () => {
         setSigningOut(true);
@@ -52,6 +53,10 @@ export default function AdminWorkspace({ admin, children }: Props) {
             router.replace("/login");
         }
     };
+
+    if (isStandaloneCreatePage) {
+        return <div className="admin-standalone">{children}</div>;
+    }
 
     return (
         <div className="admin-workspace">
@@ -82,6 +87,9 @@ export default function AdminWorkspace({ admin, children }: Props) {
                 <header className="admin-topbar">
                     <div className="admin-breadcrumb"><strong>{currentPage?.label ?? "Dashboard"}</strong><span>/</span><small>{breadcrumbCopy[pathname] ?? "Operations Overview"}</small></div>
                     <div className="admin-top-actions">
+                        <button className="admin-navbar-signout" type="button" onClick={signOut} disabled={signingOut} aria-label="Sign out">
+                            <Icon name="logout" /><span>{signingOut ? "Signing out..." : "Sign out"}</span>
+                        </button>
                         <div className="admin-notice-wrap">
                             <button className="admin-icon-button" type="button" aria-label="Notifications" aria-expanded={noticeOpen} onClick={() => setNoticeOpen((open) => !open)}>
                                 <Icon name="bell" /><i />
