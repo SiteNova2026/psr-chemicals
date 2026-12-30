@@ -1,9 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import AdminAuthLayout from "../components/admin/AdminAuthLayout";
 import authData from "../../public/data/admin/admin-auth.json";
+import { useNavigation } from "../../utils/navigation/useNavigation";
 
 export default function AdminForgotPassword() {
     const copy = authData.forgotPassword;
+    const { goToLogin } = useNavigation();
 
     return (
         <AdminAuthLayout
@@ -14,10 +18,10 @@ export default function AdminForgotPassword() {
             panel={copy}
         >
             <form className="admin-login-card">
-                <Link href="/login" className="admin-back-link">
+                <button type="button" className="admin-back-link" onClick={goToLogin}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
                     {copy.backToLogin}
-                </Link>
+                </button>
 
                 <div className="admin-login-heading">
                     <h2>{copy.heading}</h2>
