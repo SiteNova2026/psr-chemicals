@@ -1,0 +1,36 @@
+{
+    "brand": {
+        "name": "PSR Chemicals",
+        "subTitle": "Admin Control Centre"
+    },
+    "address": "North Korattur, Chennai - 600076",
+    "tabs": {
+        "login": "Login",
+        "forgotPassword": "Forgot password"
+    },
+    "login": {
+        "eyebrow": "Operations & catalogue portal",
+        "title": "Precision chemical catalogue & enquiry control.",
+        "description": "Manage industrial bulk acids, alkalis, water treatment formulations, industry mappings, and incoming B2B quote requests from one unified workspace.",
+        "heading": "Login to Control Centre",
+        "subTitle": "Enter your PSR Chemicals administrator credentials.",
+        "emailLabel": "Work email",
+        "emailPlaceholder": "name@psrchemicals.in",
+        "passwordLabel": "Password",
+        "passwordPlaceholder": "Enter your password",
+        "forgotPassword": "Forgot password?",
+        "submit": "Sign in to Control Centre"
+    },
+    "forgotPassword": {
+        "eyebrow": "Account recovery",
+        "title": "Secure access recovery for PSR admins.",
+        "description": "Verify your registered PSR Chemicals email address to receive a time-limited password reset link.",
+        "backToLogin": "Back to login",
+        "heading": "Forgot password",
+        "subTitle": "Enter your registered admin email to receive a password reset link.",
+        "emailLabel": "Administrator email",
+        "emailPlaceholder": "name@psrchemicals.in",
+        "sendReset": "Send reset link",
+        "continueReset": "Continue to reset password"
+    }
+}

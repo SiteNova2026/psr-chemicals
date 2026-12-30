@@ -203,7 +203,7 @@
         position: absolute;
         right: -60px;
         bottom: 24px;
-        width: min(440px, 72%);
+        width: min(440px, 65%);
         z-index: 0;
         opacity: 0.72;
         pointer-events: none;
@@ -251,7 +251,7 @@
         display: flex;
         flex-direction: column;
         gap: 18px;
-        padding: 28px;
+        padding: 30px;
         border: 1px solid var(--al-line);
         border-radius: 14px;
         background: #fff;
@@ -336,56 +336,6 @@
 
         &:hover {
             text-decoration-color: currentColor;
-        }
-    }
-
-    // ---------- checkbox ----------
-    .admin-check {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: fit-content;
-        font-size: 13px;
-        color: var(--al-muted);
-        cursor: pointer;
-
-        input {
-            position: absolute;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .admin-check-box {
-            width: 18px;
-            height: 18px;
-            display: grid;
-            place-items: center;
-            border: 1.5px solid #b8c1bc;
-            border-radius: 5px;
-            background: #fff;
-            color: #fff;
-            transition: background 0.15s, border-color 0.15s;
-
-            svg {
-                width: 13px;
-                height: 13px;
-                stroke-width: 3;
-                opacity: 0;
-            }
-        }
-
-        input:checked+.admin-check-box {
-            background: var(--al-green);
-            border-color: var(--al-green);
-
-            svg {
-                opacity: 1;
-            }
-        }
-
-        input:focus-visible+.admin-check-box {
-            outline: 3px solid rgba(15, 61, 46, 0.3);
-            outline-offset: 2px;
         }
     }
 
