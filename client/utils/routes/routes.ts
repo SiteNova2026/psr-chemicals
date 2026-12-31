@@ -9,7 +9,15 @@ export const ROUTES = {
 GETLOGINPAGE :"/login",
 GETFORGOTPASSWORD :"/forgot-password",
 GETDASHBOARDPAGE :"/admin/dashboard",
-GETHOME: "/"
+GETHOME: "/",
+GETPRODUCTPAGE: "/admin/products",
+GETCATEGORIESPAGE:"/admin/categories",
+GETENQUIRIESPAGE: "/admin/enquiries",
+GETPROFILESETTINGS:"/admin/profile-settings",
+GETADDPRODUCTS:"/admin/products/new",
+GETADDCATEGORIES:"/admin/categories/new"
+
+
 
 
 }

@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useState } from "react";
+import api from "../../../lib/axios";
 import type { AuthenticatedUser } from "../../../lib/auth";
+import { useNavigation } from "../../../utils/navigation/useNavigation";
+import { ROUTES } from "../../../utils/routes/routes";
 import "../../styles/admin/AdminWorkspace.scss";
 
 type Props = {
@@ -13,11 +16,11 @@ type Props = {
 };
 
 const navigation = [
-    { label: "Dashboard", href: "/admin/dashboard", icon: "grid", group: "Overview" },
-    { label: "Products", href: "/admin/products", icon: "box", group: "Catalogue" },
-    { label: "Categories", href: "/admin/categories", icon: "shapes", group: "Catalogue" },
-    { label: "Enquiries", href: "/admin/enquiries", icon: "inbox", group: "Operations" },
-    { label: "Profile & Settings", href: "/admin/profile-settings", icon: "settings", group: "Operations" },
+    { label: "Dashboard", href: ROUTES.GETDASHBOARDPAGE, icon: "grid", group: "Overview", description: "Operations Overview" },
+    { label: "Products", href: ROUTES.GETPRODUCTPAGE, icon: "box", group: "Catalogue", description: "Catalogue Management" },
+    { label: "Categories", href: ROUTES.GETCATEGORIESPAGE, icon: "shapes", group: "Catalogue", description: "Product Classification" },
+    { label: "Enquiries", href: ROUTES.GETENQUIRIESPAGE, icon: "inbox", group: "Operations", description: "Quote Requests & Follow-ups" },
+    { label: "Profile & Settings", href: ROUTES.GETPROFILESETTINGS, icon: "settings", group: "Operations", description: "Account & Office Config" },
 ];
 
 function Icon({ name }: { name: string }) {
@@ -38,19 +41,19 @@ function Icon({ name }: { name: string }) {
 
 export default function AdminWorkspace({ admin, children }: Props) {
     const pathname = usePathname();
-    const router = useRouter();
+    const { goToLogin } = useNavigation();
     const [signingOut, setSigningOut] = useState(false);
     const [noticeOpen, setNoticeOpen] = useState(false);
     const currentPage = navigation.find((item) => item.href === pathname);
     const initials = admin.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
-    const isStandaloneCreatePage = pathname === "/admin/products/new" || pathname === "/admin/categories/new";
+    const isStandaloneCreatePage = pathname === ROUTES.GETADDPRODUCTS || pathname === ROUTES.GETADDCATEGORIES;
 
     const signOut = async () => {
         setSigningOut(true);
         try {
-            await fetch("/api/admin/logout", { method: "POST" });
+            await api.post(ROUTES.LOGOUT);
         } finally {
-            router.replace("/login");
+            goToLogin();
         }
     };
 
@@ -61,7 +64,7 @@ export default function AdminWorkspace({ admin, children }: Props) {
     return (
         <div className="admin-workspace">
             <aside className="admin-sidebar">
-                <Link className="admin-brand" href="/admin/dashboard" aria-label="PSR Chemicals dashboard">
+                <Link className="admin-brand" href={ROUTES.GETDASHBOARDPAGE} aria-label="PSR Chemicals dashboard">
                     <span className="admin-brand-mark"><Icon name="flask" /></span>
                     <span className="admin-brand-copy"><strong>PSR Chemicals</strong><small>Control Centre</small></span>
                 </Link>
@@ -85,7 +88,7 @@ export default function AdminWorkspace({ admin, children }: Props) {
             </aside>
             <div className="admin-main-column">
                 <header className="admin-topbar">
-                    <div className="admin-breadcrumb"><strong>{currentPage?.label ?? "Dashboard"}</strong><span>/</span><small>{breadcrumbCopy[pathname] ?? "Operations Overview"}</small></div>
+                    <div className="admin-breadcrumb"><strong>{currentPage?.label ?? "Dashboard"}</strong><span>/</span><small>{currentPage?.description ?? "Operations Overview"}</small></div>
                     <div className="admin-top-actions">
                         <button className="admin-navbar-signout" type="button" onClick={signOut} disabled={signingOut} aria-label="Sign out">
                             <Icon name="logout" /><span>{signingOut ? "Signing out..." : "Sign out"}</span>
@@ -105,10 +108,3 @@ export default function AdminWorkspace({ admin, children }: Props) {
     );
 }
 
-const breadcrumbCopy: Record<string, string> = {
-    "/admin/dashboard": "Operations Overview",
-    "/admin/products": "Catalogue Management",
-    "/admin/categories": "Product Classification",
-    "/admin/enquiries": "Quote Requests & Follow-ups",
-    "/admin/profile-settings": "Account & Office Config",
-};
