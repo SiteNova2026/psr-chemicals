@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ACCESS_COOKIE } from "../client/lib/auth-cookies";
-import { verifyAccessToken } from "../client/lib/jwt";
+import { ACCESS_COOKIE } from "./lib/auth-cookies";
+import { verifyAccessToken } from "./lib/jwt";
 
 export async function proxy(request: NextRequest) {
     const loginUrl = new URL("/login", request.url);
