@@ -10,28 +10,23 @@
     "categories": [
       {
         "name": "Water & Effluent",
-        "image": "/images/home-hero.jpg",
-        "description": "Water and effluent operations rely on coagulants, pH-control agents, and membrane-conditioning chemicals to support reliable treatment."
+        "image": "/images/home-hero.jpg"
       },
       {
         "name": "Metals & Automotive",
-        "image": "/images/industry_textile.jpg",
-        "description": "Metal finishing and automotive processes use mineral acids, alkaline cleaners, and conditioning agents for surface preparation and process control."
+        "image": "/images/industry_textile.jpg"
       },
       {
         "name": "Chemicals & Fertilisers",
-        "image": "/images/chemical.jpg",
-        "description": "Chemical and fertiliser manufacturing relies on bulk acids, alkalis, and process chemicals for production, neutralisation, and cleaning."
+        "image": "/images/chemical.jpg"
       },
       {
         "name": "Power, Paper & Heavy",
-        "image": "/images/division-02.jpg",
-        "description": "Power, paper, and heavy industries use process acids, alkalis, and supporting chemicals for utility circuits, treatment, and production."
+        "image": "/images/division-02.jpg"
       },
       {
         "name": "Pharma, Beverage & Agro",
-        "image": "/images/solution.jpg",
-        "description": "Pharmaceutical, beverage, and agro-processing operations need consistent chemicals for cleaning, process control, and treatment."
+        "image": "/images/solution.jpg"
       }
     ],
     "industries": [
@@ -39,9 +34,6 @@
         "id": "electroplating",
         "name": "Electroplating Industries",
         "category": "Metals & Automotive",
-        "description": "All types of electroplating lines rely on high-purity mineral acids for surface pickling, alkaline cleaners for degreasing, and effluent conditioning chemicals.",
-        "image": "/images/industry_textile.jpg",
-        "imageAlt": "Industrial stainless steel process lines and equipment",
         "products": [
           "Hydrochloric Acid",
           "Sulphuric Acid",

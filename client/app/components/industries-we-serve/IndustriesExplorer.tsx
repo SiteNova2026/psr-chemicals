@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import industriesData from "../../../public/data/industries/industries-we-serve.json";
+import electroplatingIndustry from "../../../public/data/industries/details/electroplating.json";
 import IndustryCard from "./IndustryCard";
 import "../../styles/industries-we-serve/IndustriesExplorer.scss";
 
@@ -12,8 +13,6 @@ export default function IndustriesExplorer() {
   const categoriesByName = Object.fromEntries(categories.map((category) => [category.name, category]));
   const [search, setSearch] = useState("");
 
-  const selectedIndustry = industries[0];
-  const selectedCategoryData = categoriesByName[selectedIndustry.category] ?? categories[0];
   const filteredIndustries = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
 
@@ -26,16 +25,9 @@ export default function IndustriesExplorer() {
     });
   }, [industries, search]);
 
-  const selectedCard = {
-    ...selectedIndustry,
-    description: selectedIndustry.description ?? selectedCategoryData.description,
-    image: selectedIndustry.image ?? selectedCategoryData.image,
-    imageAlt: selectedIndustry.imageAlt ?? `${selectedIndustry.category} industrial facility`,
-  };
-
   return (
     <section className="industry max-w-screen" aria-label="Industrial applications">
-      <IndustryCard industry={selectedCard} />
+      <IndustryCard industry={electroplatingIndustry} />
 
       <section className="industry-directory" aria-labelledby="industry-directory-title">
         <div className="industry-directory-header">
@@ -67,7 +59,7 @@ export default function IndustriesExplorer() {
                 aria-hidden="true"
                 className="industry-directory-thumbnail"
                 height={40}
-                src={industry.image ?? categoriesByName[industry.category]?.image ?? categories[0].image}
+                src={categoriesByName[industry.category]?.image ?? categories[0].image}
                 width={40}
               />
               <span className="industry-directory-item-copy">
