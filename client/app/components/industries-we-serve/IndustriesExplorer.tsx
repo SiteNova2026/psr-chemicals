@@ -12,18 +12,20 @@ export default function IndustriesExplorer() {
   const { categories, industries } = industriesData.industryDirectory;
   const categoriesByName = Object.fromEntries(categories.map((category) => [category.name, category]));
   const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   const filteredIndustries = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
 
     return industries.filter((industry) => {
+      const matchesCategory = !selectedCategory || industry.category === selectedCategory;
       const matchesSearch =
         !normalizedSearch ||
         [industry.name, industry.category, ...industry.products].join(" ").toLowerCase().includes(normalizedSearch);
 
-      return matchesSearch;
+      return matchesCategory && matchesSearch;
     });
-  }, [industries, search]);
+  }, [industries, search, selectedCategory]);
 
   return (
     <section className="industry max-w-screen" aria-label="Industrial applications">
@@ -33,7 +35,7 @@ export default function IndustriesExplorer() {
         <div className="industry-directory-header">
           <div>
             <h2 id="industry-directory-title">Industries We Serve</h2>
-            <p>Browse 25 supported industries and the chemicals relevant to each.</p>
+            <p>Select any of the {industries.length} supported industries below to inspect its chemical supply.</p>
           </div>
           <label className="industry-directory-search">
             <span aria-hidden="true" className="industry-directory-search-icon" />
@@ -47,11 +49,37 @@ export default function IndustriesExplorer() {
           </label>
         </div>
 
+        <div className="industry-directory-filters" aria-label="Filter by category">
+          <button
+            aria-pressed={selectedCategory === null}
+            className={selectedCategory === null ? "is-active" : ""}
+            onClick={() => setSelectedCategory(null)}
+            type="button"
+          >
+            All Industries ({industries.length})
+          </button>
+          {categories.map((category) => {
+            const count = industries.filter((industry) => industry.category === category.name).length;
+
+            return (
+              <button
+                aria-pressed={selectedCategory === category.name}
+                className={selectedCategory === category.name ? "is-active" : ""}
+                key={category.name}
+                onClick={() => setSelectedCategory(category.name)}
+                type="button"
+              >
+                {category.name} ({count})
+              </button>
+            );
+          })}
+        </div>
+
         <div className="industry-directory-grid" aria-live="polite">
           {filteredIndustries.map((industry) => (
             <Link
               className="industry-directory-item"
-              href="/industries-we-serve/electroplating"
+              href={`/industries-we-serve/${industry.id}`}
               key={industry.id}
             >
               <Image

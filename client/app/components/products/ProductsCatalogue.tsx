@@ -101,7 +101,7 @@ export default function ProductsCatalogue() {
 
           <div className="products-toolbar">
             <span className="products-filter">
-              {searchParams.get("industry") ?? (category === "All Products" ? "All Industrial Applications" : category)}
+             All Industrial Applications
             </span>
             <select
               aria-label="Sort products"

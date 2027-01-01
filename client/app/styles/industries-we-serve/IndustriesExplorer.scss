@@ -11,8 +11,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border-dark);
 
   h2 {
     margin: 0;
@@ -25,6 +23,34 @@
     margin: 4px 0 0;
     color: var(--primary-light);
     font-size: var(--font-xs);
+  }
+}
+
+.industry-directory-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--border-dark);
+
+  button {
+    min-height: 36px;
+    padding: 6px 16px;
+    border: 1px solid var(--border-dark);
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--black);
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--font-xs);
+    font-weight: 600;
+    line-height: 1.25;
+
+    &.is-active {
+      border-color: var(--green);
+      background: var(--green);
+      color: var(--white);
+    }
   }
 }
 

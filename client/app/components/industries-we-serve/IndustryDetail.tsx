@@ -3,11 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import commonProcess from "../../../public/data/industries/details/common-process.json";
 import "../../styles/industries-we-serve/IndustryDetail.scss";
 import ProcessStages from "./ProcessStages";
 import RecommendedChemicals from "./RecommendedChemicals";
 
-type IndustryDetailData = {
+export type IndustryDetailData = {
   id: string;
   name: string;
   category: string;
@@ -35,10 +36,10 @@ type IndustryDetailProps = {
 
 export default function IndustryDetail({ industry, industries }: IndustryDetailProps) {
   const [selectedIndustry, setSelectedIndustry] = useState(industry);
-  const catalogueHref = `/products?${new URLSearchParams({
-    industry: selectedIndustry.name,
-    products: selectedIndustry.products.join("|"),
-  }).toString()}`;
+  const catalogueHref = `/products`;
+  const recommendedSpecifications =
+    selectedIndustry.recommendedSpecifications ?? commonProcess.recommendedSpecifications;
+  const processGuidance = selectedIndustry.processGuidance ?? commonProcess.processGuidance;
 
   async function handleIndustryChange(industryId: string) {
     const response = await fetch(`/data/industries/details/${industryId}.json`);
@@ -97,9 +98,9 @@ export default function IndustryDetail({ industry, industries }: IndustryDetailP
       <RecommendedChemicals
         industryName={selectedIndustry.name}
         products={selectedIndustry.products}
-        specifications={selectedIndustry.recommendedSpecifications ?? {}}
+        specifications={recommendedSpecifications}
       />
-      {selectedIndustry.processGuidance && <ProcessStages guidance={selectedIndustry.processGuidance} />}
+      {processGuidance && <ProcessStages guidance={processGuidance} />}
     </main>
   );
 }
