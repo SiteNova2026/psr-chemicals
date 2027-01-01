@@ -1,0 +1,14 @@
+{
+  "id": "tanneries",
+  "name": "Tanneries",
+  "category": "Power, Paper & Heavy",
+  "products": [
+    "Hydrochloric Acid",
+    "Caustic Soda Flakes",
+    "Hydrogen Peroxide",
+    "Sodium Metabisulphite"
+  ],
+  "description": "Power, paper, and heavy industries use process acids, alkalis, and supporting chemicals for utility circuits, treatment, and production.",
+  "image": "/images/division-02.jpg",
+  "imageAlt": "Power, Paper & Heavy industrial facility"
+}

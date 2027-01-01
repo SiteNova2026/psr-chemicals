@@ -1,0 +1,73 @@
+{
+  "id": "electroplating",
+  "name": "Electroplating Industries",
+  "category": "Metals & Automotive",
+  "description": "All types of electroplating lines rely on high-purity mineral acids for surface pickling, alkaline cleaners for degreasing, and effluent conditioning chemicals.",
+  "image": "/images/industry_textile.jpg",
+  "imageAlt": "Industrial stainless steel process lines and equipment",
+  "products": [
+    "Hydrochloric Acid",
+    "Sulphuric Acid",
+    "Nitric Acid",
+    "Caustic Soda Flakes",
+    "Sodium Metabisulphite"
+  ],
+  "recommendedSpecifications": {
+    "Hydrochloric Acid": {
+      "grade": "30–33% Commercial / AR",
+      "packaging": "Tanker / 200L Drum",
+      "application": "Acid pickling, scale removal, and pH correction"
+    },
+    "Sulphuric Acid": {
+      "grade": "98% Technical / Battery",
+      "packaging": "Tanker / 50L Carboy",
+      "application": "Anodizing, electrolyte preparation, and acidulation"
+    },
+    "Nitric Acid": {
+      "grade": "60–68% Technical",
+      "packaging": "35L / 200L HDPE Drum",
+      "application": "Bright dipping, passivation, and CIP cleaning"
+    },
+    "Caustic Soda Flakes": {
+      "grade": "99% Minimum Purity",
+      "packaging": "50kg HDPE Bag",
+      "application": "Alkaline degreasing, saponification, and pH boost"
+    },
+    "Sodium Metabisulphite": {
+      "grade": "97% Food & Technical",
+      "packaging": "25kg / 50kg Bag",
+      "application": "Dechlorination and hexavalent chromium reduction"
+    }
+  },
+  "processGuidance": {
+    "subtitle": "Key operational stages supported by our bulk and drum supply",
+    "stages": [
+      {
+        "title": "Primary Process & Surface Prep",
+        "description": "Hydrochloric Acid and Sulphuric Acid delivered in consistent industrial concentrations."
+      },
+      {
+        "title": "pH Control & Conditioning",
+        "description": "Nitric Acid for stable reaction kinetics, cleaning, or neutralization."
+      },
+      {
+        "title": "Effluent & Water Recovery",
+        "description": "Supporting ETP, WWTP, and RO/ZLD compliance with Sodium Metabisulphite."
+      },
+      {
+        "title": "Flexible Packaging & Logistics",
+        "description": "Available in 25kg/50kg bags, 35L–200L HDPE drums, IBC totes, and bulk tanker loads."
+      }
+    ],
+    "assurance": {
+      "eyebrow": "Supply Assurance",
+      "title": "Chennai Hub Dispatch",
+      "points": [
+        "Bulk tanker loads, IBC totes, 200L HDPE drums, and 25/50kg bags",
+        "Batch-verified Certificate of Analysis (COA) and safety sheets",
+        "Scheduled recurring plant replenishment across Tamil Nadu"
+      ],
+      "actionLabel": "Schedule Bulk Enquiry"
+    }
+  }
+}

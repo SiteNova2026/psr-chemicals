@@ -1,0 +1,14 @@
+{
+  "id": "water-treatment",
+  "name": "Water Treatment Plants (WTP)",
+  "category": "Water & Effluent",
+  "products": [
+    "Poly Aluminium Chloride",
+    "Alum Powder (Non Ferric)",
+    "Hydrated Lime Powder",
+    "RO Antiscalant"
+  ],
+  "description": "Water and effluent operations rely on coagulants, pH-control agents, and membrane-conditioning chemicals to support reliable treatment.",
+  "image": "/images/home-hero.jpg",
+  "imageAlt": "Water & Effluent industrial facility"
+}

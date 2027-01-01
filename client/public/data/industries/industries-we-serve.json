@@ -6,175 +6,325 @@
   "description": "Explore chemical products relevant to different industrial applications.",
   "moleculeIcon": "/svg/Vector.svg",
   "pattern": "naphthalene",
-  "applications": [
-    {
-      "number": "01",
-      "name": "Manufacturing",
-      "description": "Manufacturing operations require consistent access to fundamental acids, alkalis, and mineral fillers for surface treatment, pH adjustment, cleaning, and formulation workflows.",
-      "image": "/images/about-us.jpg",
-      "imageAlt": "Chemical drums and packaged products in a manufacturing warehouse",
-      "products": [
-        {
-          "name": "Hydrochloric Acid",
-          "catalogueName": "Hydrochloric Acid"
-        },
-        {
-          "name": "Caustic Soda Flakes",
-          "catalogueName": "Caustic Soda Flakes"
-        },
-        {
-          "name": "Caustic Soda Lye",
-          "catalogueName": "Caustic Soda"
-        },
-        {
-          "name": "Soda Ash"
-        },
-        {
-          "name": "Dolomite Powder"
-        }
-      ]
-    },
-    {
-      "number": "02",
-      "name": "Chemical Processing",
-      "description": "Chemical processing and blending operations rely on consistent bulk acids, caustic alkalis, nitrogen sources, and oxidizing agents.",
-      "image": "/images/solution.jpg",
-      "imageAlt": "Chemical containers and sample bottles in a processing laboratory",
-      "products": [
-        {
-          "name": "Nitric Acid",
-          "catalogueName": "Nitric Acid"
-        },
-        {
-          "name": "Sulphuric Acid",
-          "catalogueName": "Sulphuric Acid"
-        },
-        {
-          "name": "Phosphoric Acid",
-          "catalogueName": "Phosphoric Acid"
-        },
-        {
-          "name": "Urea (Technical Grade)",
-          "catalogueName": "Urea (Technical Grade)"
-        },
-        {
-          "name": "Hydrogen Peroxide",
-          "catalogueName": "Hydrogen Peroxide"
-        }
-      ]
-    },
-    {
-      "number": "03",
-      "name": "Industrial Processing",
-      "description": "Continuous and batch industrial processing facilities utilize neutralizing agents, defoaming auxiliaries, and oxidizers across varied process lines.",
-      "image": "/images/home-hero.jpg",
-      "imageAlt": "Large industrial processing tanks and pipework",
-      "products": [
-        {
-          "name": "Defoamer"
-        },
-        {
-          "name": "Sulphuric Acid",
-          "catalogueName": "Sulphuric Acid"
-        },
-        {
-          "name": "Phosphoric Acid",
-          "catalogueName": "Phosphoric Acid"
-        },
-        {
-          "name": "Caustic Soda Lye",
-          "catalogueName": "Caustic Soda"
-        },
-        {
-          "name": "Hydrated Lime Powder",
-          "catalogueName": "Hydrated Lime Powder"
-        }
-      ]
-    },
-    {
-      "number": "04",
-      "name": "Textile Industry",
-      "description": "Textile wet-processing stages, including scouring, bleaching, dyeing bath pH regulation, and process conditioning, utilize alkalis, peroxides, acids, and defoamers.",
-      "image": "/images/industry_textile.jpg",
-      "imageAlt": "Industrial chemical dosing equipment and storage tanks",
-      "products": [
-        {
-          "name": "Hydrogen Peroxide",
-          "catalogueName": "Hydrogen Peroxide"
-        },
-        {
-          "name": "Caustic Soda Flakes",
-          "catalogueName": "Caustic Soda Flakes"
-        },
-        {
-          "name": "Soda Ash"
-        },
-        {
-          "name": "Defoamer"
-        },
-        {
-          "name": "Citric Acid",
-          "catalogueName": "Citric Acid"
-        }
-      ]
-    },
-    {
-      "number": "05",
-      "name": "Effluent & Process Conditioning",
-      "description": "Industrial utility circuits and effluent equalization systems use ferric and aluminium coagulants, hydrated lime, and reducing agents for solids separation and pH control.",
-      "image": "/images/chemical.jpg",
-      "imageAlt": "Laboratory sample cylinders used for process and effluent testing",
-      "products": [
-        {
-          "name": "Poly Aluminium Chloride",
-          "catalogueName": "Poly Aluminium Chloride"
-        },
-        {
-          "name": "Ferric Chloride",
-          "catalogueName": "Ferric Chloride"
-        },
-        {
-          "name": "Alum Powder (Non Ferric)",
-          "catalogueName": "Alum Powder (Non Ferric)"
-        },
-        {
-          "name": "Hydrated Lime Powder",
-          "catalogueName": "Hydrated Lime Powder"
-        },
-        {
-          "name": "Sodium Metabisulphite",
-          "catalogueName": "Sodium Metabisulphite"
-        }
-      ]
-    },
-    {
-      "number": "06",
-      "name": "RO & Membrane Systems",
-      "description": "Industrial reverse osmosis installations utilize antiscalants, metabisulphite dechlorinators, and acidic or alkaline CIP cleaners to protect membrane performance.",
-      "image": "/images/sodium-tank.jpg",
-      "imageAlt": "Industrial reverse osmosis and membrane treatment equipment",
-      "products": [
-        {
-          "name": "RO Antiscalant",
-          "catalogueName": "RO Antiscalant"
-        },
-        {
-          "name": "Sodium Metabisulphite",
-          "catalogueName": "Sodium Metabisulphite"
-        },
-        {
-          "name": "Citric Acid",
-          "catalogueName": "Citric Acid"
-        },
-        {
-          "name": "Hydrochloric Acid",
-          "catalogueName": "Hydrochloric Acid"
-        },
-        {
-          "name": "Caustic Soda Lye",
-          "catalogueName": "Caustic Soda"
-        }
-      ]
-    }
-  ]
+  "industryDirectory": {
+    "categories": [
+      {
+        "name": "Water & Effluent",
+        "image": "/images/home-hero.jpg",
+        "description": "Water and effluent operations rely on coagulants, pH-control agents, and membrane-conditioning chemicals to support reliable treatment."
+      },
+      {
+        "name": "Metals & Automotive",
+        "image": "/images/industry_textile.jpg",
+        "description": "Metal finishing and automotive processes use mineral acids, alkaline cleaners, and conditioning agents for surface preparation and process control."
+      },
+      {
+        "name": "Chemicals & Fertilisers",
+        "image": "/images/chemical.jpg",
+        "description": "Chemical and fertiliser manufacturing relies on bulk acids, alkalis, and process chemicals for production, neutralisation, and cleaning."
+      },
+      {
+        "name": "Power, Paper & Heavy",
+        "image": "/images/division-02.jpg",
+        "description": "Power, paper, and heavy industries use process acids, alkalis, and supporting chemicals for utility circuits, treatment, and production."
+      },
+      {
+        "name": "Pharma, Beverage & Agro",
+        "image": "/images/solution.jpg",
+        "description": "Pharmaceutical, beverage, and agro-processing operations need consistent chemicals for cleaning, process control, and treatment."
+      }
+    ],
+    "industries": [
+      {
+        "id": "electroplating",
+        "name": "Electroplating Industries",
+        "category": "Metals & Automotive",
+        "description": "All types of electroplating lines rely on high-purity mineral acids for surface pickling, alkaline cleaners for degreasing, and effluent conditioning chemicals.",
+        "image": "/images/industry_textile.jpg",
+        "imageAlt": "Industrial stainless steel process lines and equipment",
+        "products": [
+          "Hydrochloric Acid",
+          "Sulphuric Acid",
+          "Nitric Acid",
+          "Caustic Soda Flakes",
+          "Sodium Metabisulphite"
+        ]
+      },
+      {
+        "id": "pigment-manufacturers",
+        "name": "Pigment Manufacturers",
+        "category": "Chemicals & Fertilisers",
+        "products": [
+          "Sulphuric Acid",
+          "Nitric Acid",
+          "Caustic Soda Flakes",
+          "Hydrogen Peroxide",
+          "Sodium Metabisulphite"
+        ]
+      },
+      {
+        "id": "amines-manufacturing",
+        "name": "Amines Manufacturing",
+        "category": "Chemicals & Fertilisers",
+        "products": [
+          "Hydrochloric Acid",
+          "Sulphuric Acid",
+          "Caustic Soda Lye",
+          "Hydrogen Peroxide"
+        ]
+      },
+      {
+        "id": "power-plants",
+        "name": "Power Plants",
+        "category": "Power, Paper & Heavy",
+        "products": [
+          "Hydrochloric Acid",
+          "Caustic Soda Lye",
+          "Hydrated Lime Powder",
+          "RO Antiscalant"
+        ]
+      },
+      {
+        "id": "pharmaceuticals",
+        "name": "Pharmaceuticals",
+        "category": "Pharma, Beverage & Agro",
+        "products": [
+          "Hydrochloric Acid",
+          "Sulphuric Acid",
+          "Caustic Soda Flakes",
+          "Hydrogen Peroxide",
+          "Citric Acid"
+        ]
+      },
+      {
+        "id": "breweries-distilleries",
+        "name": "Breweries and Distilleries",
+        "category": "Pharma, Beverage & Agro",
+        "products": [
+          "Phosphoric Acid",
+          "Caustic Soda Lye",
+          "Hydrogen Peroxide",
+          "Sodium Metabisulphite",
+          "Citric Acid"
+        ]
+      },
+      {
+        "id": "paper-pulp",
+        "name": "Paper and Pulp Industry",
+        "category": "Power, Paper & Heavy",
+        "products": [
+          "Caustic Soda Flakes",
+          "Hydrogen Peroxide",
+          "Sodium Metabisulphite",
+          "Alum Powder (Non Ferric)",
+          "Defoamer"
+        ]
+      },
+      {
+        "id": "effluent-treatment",
+        "name": "Effluent Treatment Plants (ETP)",
+        "category": "Water & Effluent",
+        "products": [
+          "Poly Aluminium Chloride",
+          "Ferric Chloride",
+          "Hydrated Lime Powder",
+          "Sodium Metabisulphite",
+          "Defoamer"
+        ]
+      },
+      {
+        "id": "water-treatment",
+        "name": "Water Treatment Plants (WTP)",
+        "category": "Water & Effluent",
+        "products": [
+          "Poly Aluminium Chloride",
+          "Alum Powder (Non Ferric)",
+          "Hydrated Lime Powder",
+          "RO Antiscalant"
+        ]
+      },
+      {
+        "id": "wastewater-treatment",
+        "name": "Wastewater Treatment Plants (WWTP)",
+        "category": "Water & Effluent",
+        "products": [
+          "Ferric Chloride",
+          "Poly Aluminium Chloride",
+          "Hydrated Lime Powder",
+          "Alum Powder (Non Ferric)",
+          "Defoamer"
+        ]
+      },
+      {
+        "id": "zero-liquid-discharge",
+        "name": "Zero Liquid Discharge (ZLD)",
+        "category": "Water & Effluent",
+        "products": [
+          "RO Antiscalant",
+          "Sodium Metabisulphite",
+          "Caustic Soda Lye",
+          "Hydrochloric Acid",
+          "Citric Acid"
+        ]
+      },
+      {
+        "id": "agro-refineries",
+        "name": "Agro Refineries",
+        "category": "Pharma, Beverage & Agro",
+        "products": [
+          "Sulphuric Acid",
+          "Phosphoric Acid",
+          "Caustic Soda Lye",
+          "Hydrogen Peroxide",
+          "Citric Acid"
+        ]
+      },
+      {
+        "id": "galvanising",
+        "name": "Galvanising Industries",
+        "category": "Metals & Automotive",
+        "products": [
+          "Hydrochloric Acid",
+          "Sulphuric Acid",
+          "Nitric Acid",
+          "Caustic Soda Flakes"
+        ]
+      },
+      {
+        "id": "speciality-chemicals",
+        "name": "Speciality Chemicals Manufacturing",
+        "category": "Chemicals & Fertilisers",
+        "products": [
+          "Hydrochloric Acid",
+          "Sulphuric Acid",
+          "Nitric Acid",
+          "Caustic Soda Flakes",
+          "Hydrogen Peroxide"
+        ]
+      },
+      {
+        "id": "detergent-industries",
+        "name": "Detergent Industries",
+        "category": "Pharma, Beverage & Agro",
+        "products": [
+          "Caustic Soda Flakes",
+          "Soda Ash",
+          "Citric Acid",
+          "Hydrogen Peroxide"
+        ]
+      },
+      {
+        "id": "sewage-treatment",
+        "name": "Sewage Treatment",
+        "category": "Water & Effluent",
+        "products": [
+          "Poly Aluminium Chloride",
+          "Ferric Chloride",
+          "Hydrated Lime Powder",
+          "Alum Powder (Non Ferric)"
+        ]
+      },
+      {
+        "id": "tanneries",
+        "name": "Tanneries",
+        "category": "Power, Paper & Heavy",
+        "products": [
+          "Hydrochloric Acid",
+          "Caustic Soda Flakes",
+          "Hydrogen Peroxide",
+          "Sodium Metabisulphite"
+        ]
+      },
+      {
+        "id": "barium-manufacturers",
+        "name": "Barium Manufacturers",
+        "category": "Chemicals & Fertilisers",
+        "products": [
+          "Sulphuric Acid",
+          "Hydrochloric Acid",
+          "Soda Ash",
+          "Caustic Soda Flakes"
+        ]
+      },
+      {
+        "id": "automotive-battery",
+        "name": "Automotive Battery Manufacturing",
+        "category": "Metals & Automotive",
+        "products": [
+          "Sulphuric Acid",
+          "Hydrochloric Acid",
+          "Caustic Soda Flakes",
+          "Sodium Metabisulphite"
+        ]
+      },
+      {
+        "id": "automotive-parts",
+        "name": "Automotive Parts Industry",
+        "category": "Metals & Automotive",
+        "products": [
+          "Hydrochloric Acid",
+          "Sulphuric Acid",
+          "Nitric Acid",
+          "Caustic Soda Flakes"
+        ]
+      },
+      {
+        "id": "beverage-industries",
+        "name": "Beverage Industries",
+        "category": "Pharma, Beverage & Agro",
+        "products": [
+          "Citric Acid",
+          "Phosphoric Acid",
+          "Caustic Soda Lye",
+          "Sodium Metabisulphite"
+        ]
+      },
+      {
+        "id": "rubber-industry",
+        "name": "Rubber Industry",
+        "category": "Power, Paper & Heavy",
+        "products": [
+          "Sulphuric Acid",
+          "Caustic Soda Flakes",
+          "Dolomite Powder",
+          "Defoamer"
+        ]
+      },
+      {
+        "id": "fertiliser-manufacturers",
+        "name": "Fertiliser Manufacturers",
+        "category": "Chemicals & Fertilisers",
+        "products": [
+          "Sulphuric Acid",
+          "Phosphoric Acid",
+          "Nitric Acid",
+          "Urea (Technical Grade)",
+          "Caustic Soda Flakes"
+        ]
+      },
+      {
+        "id": "cement-manufacturers",
+        "name": "Cement Manufacturers",
+        "category": "Power, Paper & Heavy",
+        "products": [
+          "Hydrochloric Acid",
+          "Sulphuric Acid",
+          "Soda Ash",
+          "Hydrated Lime Powder"
+        ]
+      },
+      {
+        "id": "iron-steel",
+        "name": "Iron and Steel Industry",
+        "category": "Metals & Automotive",
+        "products": [
+          "Hydrochloric Acid",
+          "Sulphuric Acid",
+          "Nitric Acid",
+          "Caustic Soda Flakes",
+          "Dolomite Powder"
+        ]
+      }
+    ]
+  }
 }

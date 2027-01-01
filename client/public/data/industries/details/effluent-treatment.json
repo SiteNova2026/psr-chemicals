@@ -1,0 +1,15 @@
+{
+  "id": "effluent-treatment",
+  "name": "Effluent Treatment Plants (ETP)",
+  "category": "Water & Effluent",
+  "products": [
+    "Poly Aluminium Chloride",
+    "Ferric Chloride",
+    "Hydrated Lime Powder",
+    "Sodium Metabisulphite",
+    "Defoamer"
+  ],
+  "description": "Water and effluent operations rely on coagulants, pH-control agents, and membrane-conditioning chemicals to support reliable treatment.",
+  "image": "/images/home-hero.jpg",
+  "imageAlt": "Water & Effluent industrial facility"
+}

@@ -1,0 +1,185 @@
+.industry {
+    width: 100%;
+    display: grid;
+    gap: 24px;
+    padding: 40px 0px;
+
+    .industry-card {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(280px, 40%) minmax(0, 1fr);
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        background: var(--white);
+    }
+
+    .industry-card-image {
+        position: relative;
+        min-height: 315px;
+
+        img {
+            object-fit: cover;
+        }
+    }
+
+    .industry-card-content {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 26px 28px;
+    }
+
+    .industry-card-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        color: var(--primary-light);
+        font-size: var(--font-xs);
+
+        span:first-child {
+            color: var(--green);
+            font-weight: 700;
+        }
+    }
+
+    .industry-card-content h2 {
+        margin: 10px 0 0;
+        color: var(--black);
+        font-family: var(--font-family-heading);
+        font-size: var(--font-xl);
+        line-height: 1.2;
+    }
+
+    .industry-card-description {
+        margin: 8px 0 16px;
+        color: var(--primary-light);
+        font-size: var(--font-sm);
+        line-height: 1.6;
+    }
+
+    .industry-card-products {
+        h3 {
+            margin: 0 0 6px;
+            color: var(--primary-light);
+            font-size: var(--font-xs);
+            font-weight: 500;
+        }
+    }
+
+    .industry-card-product-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 28px;
+
+        a {
+            min-width: 0;
+            min-height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-dark);
+            color: var(--black);
+            font-size: var(--font-sm);
+            text-decoration: none;
+
+            &:hover {
+                color: var(--green);
+            }
+
+            span:first-child {
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            img {
+                flex: 0 0 auto;
+                filter: brightness(0) saturate(100%) invert(18%) sepia(17%) saturate(1827%) hue-rotate(124deg) brightness(91%) contrast(94%);
+            }
+        }
+    }
+
+    .industry-card-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        margin-top: auto;
+        padding-top: 18px;
+
+        a {
+            font-size: var(--font-sm);
+            font-weight: 700;
+            text-decoration: none;
+        }
+    }
+
+    .industry-card-enquire {
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 16px;
+        border-radius: 5px;
+        background: var(--green);
+        color: var(--white);
+
+        &:hover {
+            background: var(--dark-green);
+        }
+    }
+
+    .industry-card-filter {
+        color: var(--black);
+
+        &:hover {
+            color: var(--green);
+        }
+    }
+
+    @media (min-width:900px) {
+        &{
+            padding:48px 0;
+        }
+    }
+     @media (min-width:900px) and (max-width: 1200px) {
+        &{
+            padding:48px;
+        }
+    }
+
+    @media (max-width: 760px) {
+        &{
+            gap: 18px;
+            padding: 0 32px;
+            grid-template-columns: 1fr;
+        }
+
+        .industry-card-image {
+            min-height: 250px;
+        }
+
+        .industry-card-content {
+            padding: 22px 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .industry-card-product-list {
+            grid-template-columns: 1fr;
+        }
+
+        .industry-card-actions {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .industry-card-enquire {
+            width: 100%;
+        }
+    }
+}

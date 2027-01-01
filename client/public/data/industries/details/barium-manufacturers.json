@@ -1,0 +1,14 @@
+{
+  "id": "barium-manufacturers",
+  "name": "Barium Manufacturers",
+  "category": "Chemicals & Fertilisers",
+  "products": [
+    "Sulphuric Acid",
+    "Hydrochloric Acid",
+    "Soda Ash",
+    "Caustic Soda Flakes"
+  ],
+  "description": "Chemical and fertiliser manufacturing relies on bulk acids, alkalis, and process chemicals for production, neutralisation, and cleaning.",
+  "image": "/images/chemical.jpg",
+  "imageAlt": "Chemicals & Fertilisers industrial facility"
+}

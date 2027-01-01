@@ -1,0 +1,14 @@
+{
+  "id": "beverage-industries",
+  "name": "Beverage Industries",
+  "category": "Pharma, Beverage & Agro",
+  "products": [
+    "Citric Acid",
+    "Phosphoric Acid",
+    "Caustic Soda Lye",
+    "Sodium Metabisulphite"
+  ],
+  "description": "Pharmaceutical, beverage, and agro-processing operations need consistent chemicals for cleaning, process control, and treatment.",
+  "image": "/images/solution.jpg",
+  "imageAlt": "Pharma, Beverage & Agro industrial facility"
+}

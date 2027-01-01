@@ -1,0 +1,14 @@
+{
+  "id": "sewage-treatment",
+  "name": "Sewage Treatment",
+  "category": "Water & Effluent",
+  "products": [
+    "Poly Aluminium Chloride",
+    "Ferric Chloride",
+    "Hydrated Lime Powder",
+    "Alum Powder (Non Ferric)"
+  ],
+  "description": "Water and effluent operations rely on coagulants, pH-control agents, and membrane-conditioning chemicals to support reliable treatment.",
+  "image": "/images/home-hero.jpg",
+  "imageAlt": "Water & Effluent industrial facility"
+}

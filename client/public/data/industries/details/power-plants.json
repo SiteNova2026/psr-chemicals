@@ -1,0 +1,14 @@
+{
+  "id": "power-plants",
+  "name": "Power Plants",
+  "category": "Power, Paper & Heavy",
+  "products": [
+    "Hydrochloric Acid",
+    "Caustic Soda Lye",
+    "Hydrated Lime Powder",
+    "RO Antiscalant"
+  ],
+  "description": "Power, paper, and heavy industries use process acids, alkalis, and supporting chemicals for utility circuits, treatment, and production.",
+  "image": "/images/division-02.jpg",
+  "imageAlt": "Power, Paper & Heavy industrial facility"
+}

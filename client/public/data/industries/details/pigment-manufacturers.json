@@ -1,0 +1,15 @@
+{
+  "id": "pigment-manufacturers",
+  "name": "Pigment Manufacturers",
+  "category": "Chemicals & Fertilisers",
+  "products": [
+    "Sulphuric Acid",
+    "Nitric Acid",
+    "Caustic Soda Flakes",
+    "Hydrogen Peroxide",
+    "Sodium Metabisulphite"
+  ],
+  "description": "Chemical and fertiliser manufacturing relies on bulk acids, alkalis, and process chemicals for production, neutralisation, and cleaning.",
+  "image": "/images/chemical.jpg",
+  "imageAlt": "Chemicals & Fertilisers industrial facility"
+}

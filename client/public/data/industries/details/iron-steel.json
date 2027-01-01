@@ -1,0 +1,15 @@
+{
+  "id": "iron-steel",
+  "name": "Iron and Steel Industry",
+  "category": "Metals & Automotive",
+  "products": [
+    "Hydrochloric Acid",
+    "Sulphuric Acid",
+    "Nitric Acid",
+    "Caustic Soda Flakes",
+    "Dolomite Powder"
+  ],
+  "description": "Metal finishing and automotive processes use mineral acids, alkaline cleaners, and conditioning agents for surface preparation and process control.",
+  "image": "/images/industry_textile.jpg",
+  "imageAlt": "Metals & Automotive industrial facility"
+}

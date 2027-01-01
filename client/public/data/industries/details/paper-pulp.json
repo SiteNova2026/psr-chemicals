@@ -1,0 +1,15 @@
+{
+  "id": "paper-pulp",
+  "name": "Paper and Pulp Industry",
+  "category": "Power, Paper & Heavy",
+  "products": [
+    "Caustic Soda Flakes",
+    "Hydrogen Peroxide",
+    "Sodium Metabisulphite",
+    "Alum Powder (Non Ferric)",
+    "Defoamer"
+  ],
+  "description": "Power, paper, and heavy industries use process acids, alkalis, and supporting chemicals for utility circuits, treatment, and production.",
+  "image": "/images/division-02.jpg",
+  "imageAlt": "Power, Paper & Heavy industrial facility"
+}

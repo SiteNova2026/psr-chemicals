@@ -1,0 +1,15 @@
+{
+  "id": "zero-liquid-discharge",
+  "name": "Zero Liquid Discharge (ZLD)",
+  "category": "Water & Effluent",
+  "products": [
+    "RO Antiscalant",
+    "Sodium Metabisulphite",
+    "Caustic Soda Lye",
+    "Hydrochloric Acid",
+    "Citric Acid"
+  ],
+  "description": "Water and effluent operations rely on coagulants, pH-control agents, and membrane-conditioning chemicals to support reliable treatment.",
+  "image": "/images/home-hero.jpg",
+  "imageAlt": "Water & Effluent industrial facility"
+}

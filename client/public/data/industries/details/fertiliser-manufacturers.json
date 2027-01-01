@@ -1,0 +1,15 @@
+{
+  "id": "fertiliser-manufacturers",
+  "name": "Fertiliser Manufacturers",
+  "category": "Chemicals & Fertilisers",
+  "products": [
+    "Sulphuric Acid",
+    "Phosphoric Acid",
+    "Nitric Acid",
+    "Urea (Technical Grade)",
+    "Caustic Soda Flakes"
+  ],
+  "description": "Chemical and fertiliser manufacturing relies on bulk acids, alkalis, and process chemicals for production, neutralisation, and cleaning.",
+  "image": "/images/chemical.jpg",
+  "imageAlt": "Chemicals & Fertilisers industrial facility"
+}

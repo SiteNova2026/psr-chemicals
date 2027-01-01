@@ -1,0 +1,15 @@
+{
+  "id": "breweries-distilleries",
+  "name": "Breweries and Distilleries",
+  "category": "Pharma, Beverage & Agro",
+  "products": [
+    "Phosphoric Acid",
+    "Caustic Soda Lye",
+    "Hydrogen Peroxide",
+    "Sodium Metabisulphite",
+    "Citric Acid"
+  ],
+  "description": "Pharmaceutical, beverage, and agro-processing operations need consistent chemicals for cleaning, process control, and treatment.",
+  "image": "/images/solution.jpg",
+  "imageAlt": "Pharma, Beverage & Agro industrial facility"
+}

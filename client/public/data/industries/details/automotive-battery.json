@@ -1,0 +1,14 @@
+{
+  "id": "automotive-battery",
+  "name": "Automotive Battery Manufacturing",
+  "category": "Metals & Automotive",
+  "products": [
+    "Sulphuric Acid",
+    "Hydrochloric Acid",
+    "Caustic Soda Flakes",
+    "Sodium Metabisulphite"
+  ],
+  "description": "Metal finishing and automotive processes use mineral acids, alkaline cleaners, and conditioning agents for surface preparation and process control.",
+  "image": "/images/industry_textile.jpg",
+  "imageAlt": "Metals & Automotive industrial facility"
+}

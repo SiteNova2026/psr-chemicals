@@ -1,0 +1,14 @@
+{
+  "id": "amines-manufacturing",
+  "name": "Amines Manufacturing",
+  "category": "Chemicals & Fertilisers",
+  "products": [
+    "Hydrochloric Acid",
+    "Sulphuric Acid",
+    "Caustic Soda Lye",
+    "Hydrogen Peroxide"
+  ],
+  "description": "Chemical and fertiliser manufacturing relies on bulk acids, alkalis, and process chemicals for production, neutralisation, and cleaning.",
+  "image": "/images/chemical.jpg",
+  "imageAlt": "Chemicals & Fertilisers industrial facility"
+}

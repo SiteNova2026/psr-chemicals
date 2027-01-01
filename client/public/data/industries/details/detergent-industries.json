@@ -1,0 +1,14 @@
+{
+  "id": "detergent-industries",
+  "name": "Detergent Industries",
+  "category": "Pharma, Beverage & Agro",
+  "products": [
+    "Caustic Soda Flakes",
+    "Soda Ash",
+    "Citric Acid",
+    "Hydrogen Peroxide"
+  ],
+  "description": "Pharmaceutical, beverage, and agro-processing operations need consistent chemicals for cleaning, process control, and treatment.",
+  "image": "/images/solution.jpg",
+  "imageAlt": "Pharma, Beverage & Agro industrial facility"
+}

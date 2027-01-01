@@ -1,0 +1,15 @@
+{
+  "id": "pharmaceuticals",
+  "name": "Pharmaceuticals",
+  "category": "Pharma, Beverage & Agro",
+  "products": [
+    "Hydrochloric Acid",
+    "Sulphuric Acid",
+    "Caustic Soda Flakes",
+    "Hydrogen Peroxide",
+    "Citric Acid"
+  ],
+  "description": "Pharmaceutical, beverage, and agro-processing operations need consistent chemicals for cleaning, process control, and treatment.",
+  "image": "/images/solution.jpg",
+  "imageAlt": "Pharma, Beverage & Agro industrial facility"
+}
