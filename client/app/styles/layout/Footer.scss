@@ -3,6 +3,7 @@
     color: var(--white);
     position: relative;
     z-index: 2;
+    padding: 0 20px;
 
     @media (min-width: 900px) {
         padding: 0 48px;
@@ -12,11 +13,6 @@
     .footer-divider {
         border: 0;
         border-top: 0.8px solid #184B42;
-    }
-
-    .footer-divider-top {
-        width: 100%;
-        max-width: none;
     }
 
     .footer-main {
@@ -191,7 +187,7 @@
     @media (max-width: 640px) {
 
         .footer-main {
-            padding: 48px 20px 36px;
+            padding: 48px 0 36px;
             grid-template-columns: 1fr;
             gap: 30px;
         }

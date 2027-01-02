@@ -2,7 +2,7 @@
     width: 100%;
     display: grid;
     gap: 24px;
-    padding: 40px 0px;
+    padding: 20px 0px;
 
     .industry-card {
         width: 100%;
@@ -145,19 +145,20 @@
 
     @media (min-width:900px) {
         &{
-            padding:48px 0;
+            padding:20px 0;
+            gap:30px;
         }
     }
-     @media (min-width:900px) and (max-width: 1200px) {
+     @media (min-width:900px) and (max-width: 1300px) {
         &{
-            padding:48px;
+            padding:20px 48px !important;
         }
     }
 
     @media (max-width: 760px) {
-        &{
+        .industry-card{
             gap: 18px;
-            padding: 0 32px;
+            // padding: 0 32px;
             grid-template-columns: 1fr;
         }
 
