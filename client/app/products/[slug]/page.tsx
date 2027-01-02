@@ -30,6 +30,7 @@ type CatalogueProduct = {
   form: string;
   description: string;
   image: string;
+  relatedProducts?: string[];
 };
 
 function getData(): {
@@ -104,11 +105,17 @@ async function ProductDetailContent({
     quoteLabel: `Get a Quote for ${catalogueProduct.name}`,
   };
 
-  const sameCategory = products.filter(
-    (item) => item.category === product.category && slugify(item.name) !== normalizedSlug,
-  );
-  const fallback = products.filter((item) => slugify(item.name) !== normalizedSlug);
-  const relevantProducts = [...sameCategory, ...fallback]
+  const configuredRelatedProducts = (catalogueProduct.relatedProducts ?? [])
+    .map((relatedProductName) =>
+      products.find((item) => item.name === relatedProductName),
+    )
+    .filter(
+      (item): item is CatalogueProduct =>
+        item !== undefined && slugify(item.name) !== normalizedSlug,
+    );
+  const relevantProducts = [
+    ...configuredRelatedProducts,
+  ]
     .filter(
       (item, index, items) =>
         items.findIndex((candidate) => candidate.name === item.name) === index,
