@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import industriesData from "../../../public/data/industries/industries-we-serve.json";
 import industryDetails from "../../data/industries/industryDetails";
 import IndustryDetail from "../../components/industries-we-serve/IndustryDetail";
@@ -11,7 +12,23 @@ export function generateStaticParams() {
   return industries.map(({ id }) => ({ industryId: id }));
 }
 
-export default async function IndustryPage({
+export default function IndustryPage({
+  params,
+}: {
+  params: Promise<{ industryId: string }>;
+}) {
+  return (
+    <>
+      <Header />
+      <Suspense fallback={null}>
+        <IndustryPageContent params={params} />
+      </Suspense>
+      <Footer />
+    </>
+  );
+}
+
+async function IndustryPageContent({
   params,
 }: {
   params: Promise<{ industryId: string }>;
@@ -22,11 +39,5 @@ export default async function IndustryPage({
 
   const industryLinks = industries.map(({ id, name }) => ({ id, name }));
 
-  return (
-    <>
-      <Header />
-      <IndustryDetail industry={industry} industries={industryLinks} />
-      <Footer />
-    </>
-  );
+  return <IndustryDetail industry={industry} industries={industryLinks} />;
 }
